@@ -13,6 +13,7 @@ import { cn } from "@/utils/cn";
 import { MediaQueriesDebug } from "@/components/debug/media-queries";
 import { ReactNode } from "react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { SchemaOrg } from "@/components/SchemaOrg";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -108,6 +109,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         )}
       >
         <NextIntlClientProvider messages={messages}>
+          <SchemaOrg locale={locale} />
           <GoogleTagManager gtmId="GTM-5C4XTNHM" />
           <Providers>
             <Header />

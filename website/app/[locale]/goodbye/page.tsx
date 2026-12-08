@@ -31,6 +31,7 @@ export const generateMetadata = async ({
         title: t("title") + " | " + appInfo("appName"),
         description: t("description"),
         type: "website",
+      siteName: appInfo("appName"),
       },
     };
   } catch (e) {
