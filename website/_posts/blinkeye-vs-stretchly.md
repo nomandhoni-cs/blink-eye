@@ -22,7 +22,7 @@ ogImage:
   url: "/blogs-banner/blinkeye-vs-stretchly.jpg"
 promotion:
   title: "Try Blink Eye on your own screen"
-  description: "A free full-screen break timer with a 20 second countdown. Add screen time reports, 22 break scenes and task reminders with one licence."
+  description: "A free full-screen break timer with a 20 second countdown. Add screen time reports, 22 break scenes and task reminders with one license."
   buttonText: "Download Blink Eye"
   buttonHref: "/en/download"
 faq:
@@ -31,7 +31,7 @@ faq:
   - question: "Is Stretchly free?"
     answer: "Stretchly is free and open source, with no paid tier. Blink Eye has a free core and an optional paid license for extra features such as reminder theme customization, screen time tracking, the task list and workday setup. A license is not required to use the basic break reminder."
   - question: "Do I need an account to use Blink Eye?"
-    answer: "No. Blink Eye does not ask for an account, an email sign in or a cloud profile. You install it, set your interval and start taking breaks. The optional licence is a key you enter once, and the free app works without it. Settings and usage history stay on your computer."
+    answer: "No. Blink Eye does not ask for an account, an email sign in or a cloud profile. You install it, set your interval and start taking breaks. The optional license is a key you enter once, and the free app works without it. Settings and usage history stay on your computer."
   - question: "Do Blink Eye and Stretchly both work on Windows, macOS and Linux?"
     answer: "Both apps publish builds for Windows, macOS and Linux. Blink Eye ships an installer or package for each system, and Stretchly lists downloads for the three platforms on its own site."
   - question: "Does Stretchly track screen time?"
@@ -44,11 +44,11 @@ faq:
 
 # Blink Eye vs Stretchly: Which Break Reminder Fits Your Workday
 
-Short answer: both apps remind you to look away from the screen, and both are small desktop tools you can leave running all day. The difference is what happens around the reminder. Blink Eye treats the break as part of a wider routine: it records how long you actually used the computer, runs a Pomodoro timer, keeps a task list, stays quiet outside your work hours, and takes over the screen with a visible countdown, in one of 22 break scenes if you licence it. Stretchly keeps the reminder simple, free and open source, with break ideas and strict mode.
+Short answer: both apps remind you to look away from the screen, and both are small desktop tools you can leave running all day. The difference is what happens around the reminder. Blink Eye treats the break as part of a wider routine: it records how long you actually used the computer, runs a Pomodoro timer, keeps a task list, stays quiet outside your work hours, and takes over the screen with a visible countdown, in one of 22 break scenes if you license it. Stretchly keeps the reminder simple, free and open source, with break ideas and strict mode.
 
 If you want proof of your habits and a single place for breaks, focus and tasks, Blink Eye is the better fit. If you want a free timer that asks almost nothing of you, Stretchly is enough, and this comparison will say so plainly.
 
-This is a comparison, not a hands-on benchmark of every version. Details come from each project's public documentation and the apps' own settings, checked in December 2026. Both projects ship updates, so confirm current behaviour on the [Blink Eye download page](https://blinkeye.app/en/download) and the [Stretchly site](https://hovancik.net/stretchly/about/) before you install.
+This is a comparison, not a hands-on benchmark of every version. Details come from each project's public documentation and the apps' own settings, checked in December 2026. Both projects ship updates, so confirm current behavior on the [Blink Eye download page](https://blinkeye.app/en/download) and the [Stretchly site](https://hovancik.net/stretchly/about/) before you install.
 
 ## The short version
 
@@ -56,16 +56,16 @@ This is a comparison, not a hands-on benchmark of every version. Details come fr
 | --- | --- | --- |
 | Price | Free core, optional paid license from $9.99 a year or $28.99 once for one device | Free and open source, no paid tier |
 | Platforms | Windows, macOS, Linux | Windows, macOS, Linux |
-| Licence | GPL v3 with a commercial addendum | Open source |
+| License | GPL v3 with a commercial addendum | Open source |
 | Break rhythm | You set the interval and break length in seconds or minutes | Mini break every 10 minutes for 20 seconds, long break every 30 minutes for 5 minutes, all adjustable |
-| Break prompt | Full-screen scene with a visible countdown. The free app shows the default screen, the licence adds 22 themed scenes | Break window with skip and postpone |
+| Break prompt | Full-screen scene with a visible countdown. The free app shows the default screen, the license adds 22 themed scenes | Break window with skip and postpone |
 | Strict mode | Yes | Yes |
 | Break ideas and tips | A built-in break cue on every break screen, your own reminder message, and 20-20-20 guidance while you set the interval | A library of break ideas shown during breaks, and you can add your own |
-| Screen time reports | Daily, weekly, monthly, yearly and all time, on the licence | Not offered |
+| Screen time reports | Daily, weekly, monthly, yearly and all time, on the license | Not offered |
 | Pomodoro timer | Yes | Not offered |
-| Task list and pending task reminders | Yes, on the licence | Not offered |
-| Work hours | Yes, on the licence | Break settings, not a work hours schedule |
-| Multiple monitors | Yes, on the licence | Yes |
+| Task list and pending task reminders | Yes, on the license | Not offered |
+| Work hours | Yes, on the license | Break settings, not a work hours schedule |
+| Multiple monitors | Yes, on the license | Yes |
 | Interface languages | 38 | Community translations |
 | Account or sign in | Not required, free or paid | Not required |
 
@@ -93,13 +93,13 @@ Why that matters: a reminder can tell you a break is due, but it cannot tell you
 
 ### 2. The break screen is something you will actually look at
 
-Every break in Blink Eye is a full-screen scene with a visible 20 second countdown, so the instruction is not "take a break" but "look at this for 20 seconds, then get back to work". The free app uses one clean default screen. The licence opens 22 scenes, from a plain gradient to an aurora sky, a star field or a slow particle wave, and the trial lets you try all of them for 7 days.
+Every break in Blink Eye is a full-screen scene with a visible 20 second countdown, so the instruction is not "take a break" but "look at this for 20 seconds, then get back to work". The free app uses one clean default screen. The license opens 22 scenes, from a plain gradient to an aurora sky, a star field or a slow particle wave, and the trial lets you try all of them for 7 days.
 
 The countdown is the part that matters. Without it, most people glance away for four seconds and return to the screen. A visible number gives the break a shape and an end, which makes it far easier to keep.
 
 ![A laptop showing a full-screen Blink Eye break scene with a countdown ring, while the person at the desk looks toward the window](/blogs-banner/blinkeye-break-screen-scene.webp)
 
-Once the licence is active you can also write your own reminder message and choose the sound, so the prompt can say something more useful than "take a break", such as "look out the window, 20 feet, 20 seconds".
+Once the license is active you can also write your own reminder message and choose the sound, so the prompt can say something more useful than "take a break", such as "look out the window, 20 feet, 20 seconds".
 
 There is always something to do with the break. If you never write your own line, the break screen still shows a built-in cue ("Pause! Look into the distance, and walk if you can"), and the setup screen spells out the 20-20-20 rule using your own interval and break length. During longer breaks the screen can show the tasks you planned for today, so the pause turns into a minute of progress instead of a minute of scrolling.
 
@@ -107,7 +107,7 @@ Stretchly approaches the same idea from the other direction: it ships a library 
 
 ### 3. Your workday has an end
 
-Workday setup, part of the licence, lets you define the hours when reminders should appear. A 19:00 reminder while you are cooking dinner is how people uninstall a break app in week two. Keeping prompts inside the working day means fewer interruptions and a better chance you keep the app installed for months.
+Workday setup, part of the license, lets you define the hours when reminders should appear. A 19:00 reminder while you are cooking dinner is how people uninstall a break app in week two. Keeping prompts inside the working day means fewer interruptions and a better chance you keep the app installed for months.
 
 ### 4. Focus, breaks and tasks in one window
 
@@ -115,17 +115,17 @@ Blink Eye includes a Pomodoro timer and a task list with pending task reminders.
 
 ### 5. It speaks your language, and it stays on your machine
 
-The interface is translated into 38 languages, which is unusual for a utility this size. Settings and usage history are stored locally. There is no account to create at any tier: the optional licence is a key you enter once, and no profile is attached to it. The reminder itself does not depend on a connection either, so it still works on a locked down work laptop or a plane.
+The interface is translated into 38 languages, which is unusual for a utility this size. Settings and usage history are stored locally. There is no account to create at any tier: the optional license is a key you enter once, and no profile is attached to it. The reminder itself does not depend on a connection either, so it still works on a locked down work laptop or a plane.
 
 ### 6. Free where it counts, paid where it costs work
 
-The core reminder is free. The paid licence adds the parts that took the most work to build: the 22 break scenes, custom sounds, screen time tracking, the task list, pending task reminders, workday setup, multi-monitor breaks and the animated screen savers. There is a 7 day trial of the premium features, so you can decide with your own week rather than a feature list. Current prices are on the [pricing page](https://blinkeye.app/en/pricing).
+The core reminder is free. The paid license adds the parts that took the most work to build: the 22 break scenes, custom sounds, screen time tracking, the task list, pending task reminders, workday setup, multi-monitor breaks and the animated screen savers. There is a 7 day trial of the premium features, so you can decide with your own week rather than a feature list. Current prices are on the [pricing page](https://blinkeye.app/en/pricing).
 
 ## Where Stretchly is the better choice
 
 Being honest about this makes the comparison useful.
 
-**It is free, with nothing held back.** No licence key, no trial countdown, no premium nudge. If your budget for a break reminder is zero, Stretchly ends the conversation.
+**It is free, with nothing held back.** No license key, no trial countdown, no premium nudge. If your budget for a break reminder is zero, Stretchly ends the conversation.
 
 **Break ideas are built in.** Its break window can show short suggestions for what to do with those 20 seconds, and you can add your own. If you want a stretch prompt or a breathing cue rather than a countdown, that is a real advantage.
 
@@ -141,7 +141,7 @@ If your only goal is "remind me to look away, for free, forever", install Stretc
 
 **A designer or editor who works in long focus sessions.** Stretchly can work well here, because a 20 second prompt every 10 minutes may break your flow. A longer interval with fewer, longer breaks suits deep work, and Stretchly handles that without extra software.
 
-**A student on a shared or older laptop.** Stretchly. It is light, free and has no licence step. Add a browser based Pomodoro if you need one.
+**A student on a shared or older laptop.** Stretchly. It is light, free and has no license step. Add a browser based Pomodoro if you need one.
 
 **Someone managing eye strain on medical advice.** Blink Eye, but only as a habit aid. The countdown makes it easy to hold a 20 second distance break, and the reports give you something concrete to describe at an appointment. Neither app replaces an eye exam.
 

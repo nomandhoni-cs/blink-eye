@@ -1,7 +1,22 @@
 ---
 title: "Understanding CVS, RSI, and Why Eye Care is Crucial in the Digital Age"
-excerpt: "Digital eye strain, CVS, and RSI are becoming more prevalent with increased screen time. Learn how they affect your eyes and health, and why it's essential to protect your vision and well-being."
-keywords: Digital eye strain, Computer Vision Syndrome (CVS), Repetitive Strain Injuries (RSI), Eye care in the digital age, Protect your eyes from screen time, Preventing CVS and RSI, Blue light protection, Screen time and eye health, Tips for eye health during screen use, How to avoid digital eye strain, Healthy habits for eye care, Digital wellness for eyes, Reduce screen fatigue, Best practices for eye care, Eye exercises for screen users.
+excerpt: "What computer vision syndrome and repetitive strain injury are, how screen time causes them, and the habits that protect your eyes and posture."
+keywords:
+  - Digital eye strain
+  - Computer Vision Syndrome (CVS)
+  - Repetitive Strain Injuries (RSI)
+  - Eye care in the digital age
+  - Protect your eyes from screen time
+  - Preventing CVS and RSI
+  - Blue light protection
+  - Screen time and eye health
+  - Tips for eye health during screen use
+  - How to avoid digital eye strain
+  - Healthy habits for eye care
+  - Digital wellness for eyes
+  - Reduce screen fatigue
+  - Best practices for eye care
+  - Eye exercises for screen users.
 coverImage: "https://utfs.io/f/93hqarYp4cDdLCxxfARNqGpChfTslFLyAoEai9twkUOcB1W6"
 date: "2024-12-09T10:00:00Z"
 author:
@@ -9,6 +24,15 @@ author:
   picture: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdZT8ddjm1DAJj4rLcIU0t8PKSXMxTZOyQYdbC"
 ogImage:
   url: "https://utfs.io/f/93hqarYp4cDdLCxxfARNqGpChfTslFLyAoEai9twkUOcB1W6"
+faq:
+  - question: "What is computer vision syndrome?"
+    answer: "Computer vision syndrome, also called digital eye strain, is the group of eye and vision symptoms that appear after long sessions looking at screens. Typical complaints are eye fatigue, dry eyes, blurred vision, headaches and neck or back pain."
+  - question: "What are the symptoms of CVS?"
+    answer: "The common signs are eye fatigue, dryness, blurred vision, headaches, and neck or back pain. They appear because sustained near focus asks more of the eyes than reading print, especially with glare and pixelated text."
+  - question: "Can too much screen time cause RSI?"
+    answer: "Repetitive strain injury comes from repeated motion or sustained posture, which is exactly what typing and mouse work involve. It most often affects the hands, wrists, elbows and shoulders, and can also reach the neck and back."
+  - question: "How often should I take a break from the screen?"
+    answer: "The 20-20-20 rule is the usual starting point: every 20 minutes, look at something 20 feet away for at least 20 seconds. Add longer breaks for movement and stretching, since short eye breaks do not undo hours of sitting still."
 ---
 
 # Understanding CVS, RSI, and Why Eye Care is Crucial in the Digital Age
@@ -106,7 +130,7 @@ By incorporating the Blink Eye app into your daily routine, you can make a signi
 
 ## Conclusion
 
-Taking care of your eyes and posture isn't just a trend—it's essential for long-term health, productivity, and well-being. By being proactive about eye care and preventing RSI, you can safeguard your health and enjoy a more comfortable digital experience. So, make sure to **take breaks**, **adjust your screen settings**, and **maintain proper posture** to keep your eyes and body in optimal condition. Your future self will thank you!
+Taking care of your eyes and posture is not a passing trend. It matters for long-term health, productivity and well-being. By being proactive about eye care and preventing RSI, you can safeguard your health and enjoy a more comfortable digital experience. So, make sure to **take breaks**, **adjust your screen settings**, and **maintain proper posture** to keep your eyes and body in optimal condition. Your future self will thank you!
 
 Remember, a few small adjustments today can make a world of difference tomorrow.
 

@@ -22,6 +22,8 @@ cn("px-2 bg-neutral-100 py-2 bg-neutral-200");
 
 ## Blog posts and release notes
 
+The full standard for article structure, front matter, voice, FAQ, images and the pre-publish checklist lives in [BLOG_STANDARD.md](./BLOG_STANDARD.md). Read that first, then come back here for the build details.
+
 Blog posts live in `_posts/*.md` and use YAML front matter for their metadata. Add a Markdown file there, then run the website build; the post is statically generated at `/en/posts/<filename>` and appears in the blog listings. Blog articles and GitHub release notes are English-only, so they are published once under `/en` rather than duplicated under every translated locale. Localized homepages link to the canonical English content. The sitemap follows the same rule.
 
 Each post automatically gets a product promotion card at the end. Customize it in that post's front matter, or set `promotion: false` to omit it:

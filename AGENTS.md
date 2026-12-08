@@ -54,6 +54,21 @@ interface ReturnType {
 - Update the Table of Contents when adding new commands.
 - Update the command count in the Architecture Overview table when adding/removing commands.
 
+## Blog Posts
+
+Any file added to `website/_posts/` must follow [`website/BLOG_STANDARD.md`](./website/BLOG_STANDARD.md). Read it before writing.
+
+Non-negotiables, repeated here because they are easy to miss:
+
+- **No em dashes or en dashes** anywhere in an article. Use commas, colons or full stops.
+- **The FAQ goes in front matter**, never in the Markdown body. The post template renders it as a collapsible section and emits `FAQPage` structured data from the same entries.
+- **Do not write the same content twice** (FAQ, intro answer, title) across body and metadata.
+- **Do not claim a feature the app does not have**, and never describe a licence-only feature as free. Check `src/components/window/` and `website/components/pricing-section.tsx` first.
+- **State the date and the product relationship** in the closing italic line.
+- Cover images are JPG under `website/public/blogs-banner/`, inline images are WebP, neither carries baked-in text.
+
+Build with `cd website && npm run build` before calling the work done.
+
 ## Database Interactions
 
 When writing/reading config or settings from the frontend, use Rust commands that access `appconfig.db` instead of Tauri store JSON files.
