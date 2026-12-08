@@ -30,6 +30,8 @@ faq:
     answer: "Yes, if you want more than a timer. Blink Eye covers the same core job, showing a break reminder at an interval you choose, and adds screen time reports, a Pomodoro timer, a task list, work hours and 22 full-screen break scenes. Stretchly stays the simpler and completely free option."
   - question: "Is Stretchly free?"
     answer: "Stretchly is free and open source, with no paid tier. Blink Eye has a free core and an optional paid license for extra features such as reminder theme customization, screen time tracking, the task list and workday setup. A license is not required to use the basic break reminder."
+  - question: "Do I need an account to use Blink Eye?"
+    answer: "No. Blink Eye does not ask for an account, an email sign in or a cloud profile. You install it, set your interval and start taking breaks. The optional licence is a key you enter once, and the free app works without it. Settings and usage history stay on your computer."
   - question: "Do Blink Eye and Stretchly both work on Windows, macOS and Linux?"
     answer: "Both apps publish builds for Windows, macOS and Linux. Blink Eye ships an installer or package for each system, and Stretchly lists downloads for the three platforms on its own site."
   - question: "Does Stretchly track screen time?"
@@ -65,7 +67,7 @@ This is a comparison, not a hands-on benchmark of every version. Details come fr
 | Work hours | Yes, on the licence | Break settings, not a work hours schedule |
 | Multiple monitors | Yes, on the licence | Yes |
 | Interface languages | 38 | Community translations |
-| Account needed | No, settings stay on your machine | No |
+| Account or sign in | Not required, free or paid | Not required |
 
 Two things in that table matter more than the rest: the screen time reports and the break scenes. Everything else is close or easy to live without.
 
@@ -77,7 +79,7 @@ It is worth saying what neither app gets wrong, because the basics are where mos
 
 **Breaks are hard to miss.** A notification in the corner is easy to swipe away. Both apps can take over the screen, which is the only way a 20 second eye break actually happens.
 
-**Nothing is forced through an account.** No sign up, no cloud profile. Your settings live on your computer.
+**Nothing is forced through an account.** No sign up, no email, no cloud profile. You install the app and your settings live on your computer.
 
 **They run on the three desktop systems.** Windows, macOS and Linux are all covered, so a routine you build at work survives a move to a new laptop or a different operating system.
 
@@ -109,7 +111,7 @@ Blink Eye includes a Pomodoro timer and a task list with pending task reminders.
 
 ### 5. It speaks your language, and it stays on your machine
 
-The interface is translated into 38 languages, which is unusual for a utility this size. Settings and usage history are stored locally. The paid licence needs a one time activation check, but the reminder itself does not depend on a connection, so it still works on a locked down work laptop or a plane.
+The interface is translated into 38 languages, which is unusual for a utility this size. Settings and usage history are stored locally. There is no account to create at any tier: the optional licence is a key you enter once, and no profile is attached to it. The reminder itself does not depend on a connection either, so it still works on a locked down work laptop or a plane.
 
 ### 6. Free where it counts, paid where it costs work
 
@@ -175,6 +177,10 @@ Yes, if you want more than a timer. Blink Eye covers the same core job, a break 
 ### Is Stretchly free?
 
 Stretchly is free and open source, with no paid tier. Blink Eye has a free core and an optional paid licence for features such as the 22 break scenes, custom sounds, screen time tracking, the task list, task reminders, workday setup and multi-monitor breaks. The basic full-screen reminder with a countdown does not need a licence.
+
+### Do I need an account to use Blink Eye?
+
+No. Blink Eye does not ask for an account, an email sign in or a cloud profile. You install it, set your interval and start taking breaks. The optional licence is a key you enter once, and the free app works without it. Settings and usage history stay on your computer.
 
 ### Do Blink Eye and Stretchly both work on Windows, macOS and Linux?
 
