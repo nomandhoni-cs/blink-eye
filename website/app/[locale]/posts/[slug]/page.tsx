@@ -15,6 +15,7 @@ import { TableOfContents } from "@/app/_components/table-of-contents";
 import { SidebarPromotion } from "@/app/_components/sidebar-promotion";
 import { getReleases } from "@/lib/releases";
 import { getDownloadLinks } from "@/utils/getReleaseData";
+import { englishOnlyAlternates } from "@/lib/seo";
 
 function removeLeadingH1(markdown: string) {
   const lines = markdown.split(/\r?\n/);
@@ -53,7 +54,7 @@ export default async function Post(props: Params) {
   const content = await markdownToHtml(articleMarkdown);
   const stats = readingTime(articleMarkdown);
   const toc = extractToc(articleMarkdown);
-  const canonicalUrl = `${SEO.url}/en/posts/${post.slug}`;
+  const canonicalUrl = englishOnlyAlternates(`posts/${post.slug}`).canonical;
 
   // BlogPosting data mirrors the visible article and helps crawlers identify
   // the canonical URL, author, publisher, publication date, and lead image.
@@ -66,7 +67,7 @@ export default async function Post(props: Params) {
     },
     headline: post.title,
     description: post.excerpt,
-    image: [post.ogImage.url],
+    image: [new URL(post.ogImage.url, SEO.url).toString()],
     datePublished: post.date,
     ...(post.dateModified ? { dateModified: post.dateModified } : {}),
     author: {
@@ -83,8 +84,43 @@ export default async function Post(props: Params) {
         url: `${SEO.url}/logo.png`,
       },
     },
+    ...(post.keywords
+      ? {
+          keywords: Array.isArray(post.keywords)
+            ? post.keywords.join(", ")
+            : post.keywords,
+        }
+      : {}),
   };
-  const jsonLdText = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
+  // A breadcrumb trail gives search and answer engines a plain path back to
+  // the blog index and the homepage.
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SEO.url}/en` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SEO.url}/en/blogs` },
+      { "@type": "ListItem", position: 3, name: post.title, item: canonicalUrl },
+    ],
+  };
+
+  // Question and answer pairs are declared in the post front matter so the
+  // visible FAQ and the structured data can never drift apart.
+  const faqLd = post.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faq.map((entry) => ({
+          "@type": "Question",
+          name: entry.question,
+          acceptedAnswer: { "@type": "Answer", text: entry.answer },
+        })),
+      }
+    : null;
+
+  const structuredData = [jsonLd, breadcrumbLd, ...(faqLd ? [faqLd] : [])];
+  const jsonLdText = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 
   return (
     <main className="min-h-screen">
@@ -149,19 +185,24 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     namespace: "Metadata",
   });
   const title = `${post.title} | ${t("appName")}`;
-  const canonicalUrl = `${SEO.url}/en/posts/${post.slug}`;
+  const alternates = englishOnlyAlternates(`posts/${post.slug}`);
+  const canonicalUrl = alternates.canonical;
+  const keywords = Array.isArray(post.keywords)
+    ? post.keywords
+    : post.keywords
+      ? [post.keywords]
+      : undefined;
 
   return {
     title,
     description: post.excerpt,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    keywords,
+    alternates,
     openGraph: {
       type: "article",
       title,
       description: post.excerpt,
-      images: [{ url: post.ogImage.url, alt: post.title }],
+      images: [{ url: new URL(post.ogImage.url, SEO.url).toString(), alt: post.title }],
       siteName: t("appName"),
       url: canonicalUrl,
       publishedTime: post.date,
@@ -172,7 +213,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description: post.excerpt,
-      images: [post.ogImage.url],
+      images: [new URL(post.ogImage.url, SEO.url).toString()],
     },
   };
 }

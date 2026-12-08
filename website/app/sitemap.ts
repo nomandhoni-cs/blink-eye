@@ -1,8 +1,8 @@
 import { routing } from "@/i18n/routing";
 import type { MetadataRoute } from "next";
-import { SEO } from "@/configs/seo";
 import { getAllPosts } from "@/lib/api";
 import { getReleases } from "@/lib/releases";
+import { absoluteUrl, pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -24,10 +24,18 @@ const localizedRoutes = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [releases, posts] = await Promise.all([getReleases(), getAllPosts()]);
 
+  // Each translated page lists its language alternates, matching the hreflang
+  // tags on the page itself. Without this the sitemap only advertises one
+  // locale at a time and crawlers keep rediscovering the rest on their own.
   const localizedPages: MetadataRoute.Sitemap = routing.locales.flatMap((locale) =>
-    localizedRoutes.map((route) => ({
-      url: `${SEO.url}/${locale}${route}`,
-    })),
+    localizedRoutes.map((route) => {
+      const alternates = pageAlternates(locale, route || "/");
+
+      return {
+        url: alternates.canonical,
+        alternates: { languages: alternates.languages },
+      };
+    }),
   );
 
   const latestPostDate = posts.reduce<Date | undefined>((latest, post) => {
@@ -41,22 +49,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const englishContentPages: MetadataRoute.Sitemap = [
     {
-      url: `${SEO.url}/en/blogs`,
+      url: absoluteUrl("/en/blogs"),
       ...(latestPostDate ? { lastModified: latestPostDate } : {}),
     },
     {
-      url: `${SEO.url}/en/changelog`,
+      url: absoluteUrl("/en/changelog"),
       ...(latestReleaseDate ? { lastModified: latestReleaseDate } : {}),
     },
   ];
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${SEO.url}/en/posts/${post.slug}`,
+    url: absoluteUrl(`/en/posts/${post.slug}`),
     lastModified: new Date(post.dateModified || post.date),
   }));
 
   const releaseRoutes: MetadataRoute.Sitemap = releases.map((release) => ({
-    url: `${SEO.url}/en/changelog/release/${release.tag_name}`,
+    url: absoluteUrl(`/en/changelog/release/${release.tag_name}`),
     lastModified: new Date(release.published_at),
   }));
 

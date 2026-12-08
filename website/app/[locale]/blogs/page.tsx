@@ -1,7 +1,7 @@
 import Blogs from "@/components/Blogs";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SEO } from "@/configs/seo";
+import { englishOnlyAlternates } from "@/lib/seo";
 
 // Blog index content is English-only; do not emit duplicate locale routes.
 export function generateStaticParams() {
@@ -21,16 +21,17 @@ export const generateMetadata = async ({
     // Await getTranslations to fetch translations for the current locale
     const t = await getTranslations({ locale, namespace: "blogsPage" });
     const appInfo = await getTranslations({ locale, namespace: "Metadata" });
+    const alternates = englishOnlyAlternates("blogs");
 
     return {
       title: t("title") + " | " + appInfo("appName"),
-      alternates: { canonical: `${SEO.url}/en/blogs` },
+      alternates,
       description: t("description"),
       openGraph: {
         title: t("title") + " | " + appInfo("appName"),
         description: t("description"),
         type: "website",
-        url: `${SEO.url}/en/blogs`,
+        url: alternates.canonical,
       },
     };
   } catch (e) {
@@ -38,7 +39,7 @@ export const generateMetadata = async ({
     return {
       title: "Blogs - Blink Eye",
       description: "Read the latest news and updates from the Blink Eye team.",
-      alternates: { canonical: `${SEO.url}/en/blogs` },
+      alternates: englishOnlyAlternates("blogs"),
       openGraph: {
         title: "Blogs - Blink Eye",
         description:

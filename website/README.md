@@ -34,7 +34,17 @@ promotion:
   buttonHref: "/en/download"
 ```
 
-Omit `promotion` to use the default Blink Eye download card. Release metadata and release-specific pages share the build-cached GitHub fetch helpers in `lib/releases.ts`; the static export updates them on the next build.
+Omit `promotion` to use the default Blink Eye download card.
+
+Posts can also declare a question and answer list. The questions render as the FAQ section and are emitted as `FAQPage` structured data, so answer engines can quote them without guessing:
+
+```yaml
+faq:
+  - question: "Is Stretchly free?"
+    answer: "Stretchly is free and open source, with no paid tier."
+```
+
+Each post page also publishes `BlogPosting` and `BreadcrumbList` structured data, a self-referential canonical URL and a `keywords` meta tag taken from the front matter. Keep `excerpt` under about 155 characters so it works as a search snippet. Release metadata and release-specific pages share the build-cached GitHub fetch helpers in `lib/releases.ts`; the static export updates them on the next build.
 
 ## License
 
