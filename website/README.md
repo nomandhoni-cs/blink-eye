@@ -36,7 +36,7 @@ promotion:
 
 Omit `promotion` to use the default Blink Eye download card.
 
-Posts can also declare a question and answer list. The questions render as the FAQ section and are emitted as `FAQPage` structured data, so answer engines can quote them without guessing:
+Posts can also declare a question and answer list. The post page renders these itself as a collapsible FAQ (plain `<details>` elements, first answer open, section heading `FAQ`), so the answers exist in the HTML for crawlers and no JavaScript is required. Do not repeat the same questions in the Markdown body. Each entry is emitted as `FAQPage` structured data as well:
 
 ```yaml
 faq:

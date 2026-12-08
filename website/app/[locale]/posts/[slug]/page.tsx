@@ -13,6 +13,7 @@ import readingTime from "reading-time";
 import { extractToc } from "@/lib/toc";
 import { TableOfContents } from "@/app/_components/table-of-contents";
 import { SidebarPromotion } from "@/app/_components/sidebar-promotion";
+import { PostFaq } from "@/app/_components/post-faq";
 import { getReleases } from "@/lib/releases";
 import { getDownloadLinks } from "@/utils/getReleaseData";
 import { englishOnlyAlternates } from "@/lib/seo";
@@ -53,7 +54,11 @@ export default async function Post(props: Params) {
   const articleMarkdown = removeLeadingH1(post.content || "");
   const content = await markdownToHtml(articleMarkdown);
   const stats = readingTime(articleMarkdown);
-  const toc = extractToc(articleMarkdown);
+  // The FAQ lives in front matter, so the table of contents gets its entry
+  // from here instead of from a markdown heading.
+  const toc = post.faq?.length
+    ? [...extractToc(articleMarkdown), { id: "faq", text: "FAQ", level: 2 }]
+    : extractToc(articleMarkdown);
   const canonicalUrl = englishOnlyAlternates(`posts/${post.slug}`).canonical;
 
   // BlogPosting data mirrors the visible article and helps crawlers identify
@@ -149,6 +154,7 @@ export default async function Post(props: Params) {
             </div>
 
             <PostBody content={content} />
+            {post.faq?.length ? <PostFaq entries={post.faq} /> : null}
             <PostPromotion promotion={post.promotion} downloads={downloadLinks} />
           </article>
 

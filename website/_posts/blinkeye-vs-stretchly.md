@@ -58,9 +58,9 @@ This is a comparison, not a hands-on benchmark of every version. Details come fr
 | Platforms | Windows, macOS, Linux | Windows, macOS, Linux |
 | Licence | GPL v3 with a commercial addendum | Open source |
 | Break rhythm | You set the interval and break length in seconds or minutes | Mini break every 10 minutes for 20 seconds, long break every 30 minutes for 5 minutes, all adjustable |
-| Break prompt | Full-screen scene with a visible countdown. The free app shows the default screen, the licence adds 22 themed scenes | Break window with skip, postpone and break ideas |
+| Break prompt | Full-screen scene with a visible countdown. The free app shows the default screen, the licence adds 22 themed scenes | Break window with skip and postpone |
 | Strict mode | Yes | Yes |
-| Break ideas and tips | No | Yes, and you can add your own |
+| Break ideas and tips | A built-in break cue on every break screen, your own reminder message, and 20-20-20 guidance while you set the interval | A library of break ideas shown during breaks, and you can add your own |
 | Screen time reports | Daily, weekly, monthly, yearly and all time, on the licence | Not offered |
 | Pomodoro timer | Yes | Not offered |
 | Task list and pending task reminders | Yes, on the licence | Not offered |
@@ -100,6 +100,10 @@ The countdown is the part that matters. Without it, most people glance away for 
 ![A laptop showing a full-screen Blink Eye break scene with a countdown ring, while the person at the desk looks toward the window](/blogs-banner/blinkeye-break-screen-scene.webp)
 
 Once the licence is active you can also write your own reminder message and choose the sound, so the prompt can say something more useful than "take a break", such as "look out the window, 20 feet, 20 seconds".
+
+There is always something to do with the break. If you never write your own line, the break screen still shows a built-in cue ("Pause! Look into the distance, and walk if you can"), and the setup screen spells out the 20-20-20 rule using your own interval and break length. During longer breaks the screen can show the tasks you planned for today, so the pause turns into a minute of progress instead of a minute of scrolling.
+
+Stretchly approaches the same idea from the other direction: it ships a library of break ideas and lets you add your own, so a stretch or breathing suggestion appears on the break screen. If you want a different idea on every break, that is its edge. If you would rather write the one instruction you actually follow, Blink Eye's custom message is the stronger setup.
 
 ### 3. Your workday has an end
 
@@ -167,36 +171,6 @@ Three habits make a break timer stick:
 - **Do not snooze by default.** If you skip a break several times in an hour, the interval is wrong for that task. Change it in settings instead of fighting it every ten minutes.
 
 If this is the first time you are dealing with screen related discomfort, the [guide to computer vision syndrome and RSI](https://blinkeye.app/en/posts/cvs-rsi-eye-care-prevent-screen-strain) covers symptoms and prevention in more detail, and the [desktop break reminder comparison](https://blinkeye.app/en/posts/break-reminder-apps-windows-macos-linux) covers Workrave, Safe Eyes and Time Out as well.
-
-## FAQ
-
-### Is Blink Eye a good alternative to Stretchly?
-
-Yes, if you want more than a timer. Blink Eye covers the same core job, a break reminder at an interval you choose, and a licence adds screen time reports, a Pomodoro timer, a task list, work hours and 22 full-screen break scenes. Stretchly stays the simpler and completely free option.
-
-### Is Stretchly free?
-
-Stretchly is free and open source, with no paid tier. Blink Eye has a free core and an optional paid licence for features such as the 22 break scenes, custom sounds, screen time tracking, the task list, task reminders, workday setup and multi-monitor breaks. The basic full-screen reminder with a countdown does not need a licence.
-
-### Do I need an account to use Blink Eye?
-
-No. Blink Eye does not ask for an account, an email sign in or a cloud profile. You install it, set your interval and start taking breaks. The optional licence is a key you enter once, and the free app works without it. Settings and usage history stay on your computer.
-
-### Do Blink Eye and Stretchly both work on Windows, macOS and Linux?
-
-Both publish builds for the three desktop platforms. Blink Eye offers an installer or package for each system, and Stretchly lists downloads for Windows, macOS and Linux on its own site.
-
-### Does Stretchly track screen time?
-
-Stretchly focuses on break scheduling, break ideas and settings such as strict mode and Do Not Disturb. It does not offer a screen time dashboard. Blink Eye records daily, weekly, monthly and all time usage, which makes it easier to notice when long sessions creep back.
-
-### Can I run Blink Eye and Stretchly at the same time?
-
-You can, but you should not. Two timers firing on different rhythms interrupt each other and train you to dismiss both. Pick one, run it for a week, then adjust the interval and break length instead of adding a second app.
-
-### Which app is better for the 20-20-20 rule?
-
-Both can run a 20 minute interval with a 20 second break. Blink Eye shows a full-screen scene with a visible countdown, so the 20 seconds are easy to follow with your eyes off the screen. Stretchly shows its break window with skipping, postponing and break ideas.
 
 ## Sources and what this comparison covers
 
