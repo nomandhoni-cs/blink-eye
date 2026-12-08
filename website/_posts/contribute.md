@@ -1,7 +1,14 @@
 ---
 title: "Contribute"
 excerpt: "If you want to contribute to Blink Eye, please follow these steps. Contributions are welcome! Feel free to open issues or submit pull requests."
-keywords: "contribute, issues, pull requests, contribute to blink eye, contribute to website, contribute to dashboard, contribute to notifier"
+keywords:
+  - contribute
+  - issues
+  - pull requests
+  - contribute to blink eye
+  - contribute to website
+  - contribute to dashboard
+  - contribute to notifier
 coverImage: "https://utfs.io/f/93hqarYp4cDde9Yt7jnAGUrMQKVoXBI75tih4E9gWPzmLdf1"
 date: "2024-03-16T05:35:07.322Z"
 author:
@@ -9,6 +16,13 @@ author:
   picture: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdZT8ddjm1DAJj4rLcIU0t8PKSXMxTZOyQYdbC"
 ogImage:
   url: "https://utfs.io/f/93hqarYp4cDde9Yt7jnAGUrMQKVoXBI75tih4E9gWPzmLdf1"
+faq:
+  - question: "Do I need to know Rust to contribute to Blink Eye?"
+    answer: "Not for every contribution. The desktop app needs Rust, Cargo and Bun, and the website needs Node or Bun, but translations, documentation and design feedback need none of those. Start with the area you already know."
+  - question: "Can I help with translations?"
+    answer: "Yes, and translation work is one of the most requested contributions. The app and the website both ship locale files, so you can add a language or improve existing strings without touching application code."
+  - question: "Do I need to open an issue before a pull request?"
+    answer: "It is not required. The guide asks you to fork the repository, create a branch, commit your changes and open a pull request. Issues are still useful for bugs and larger ideas so the approach can be discussed first."
 ---
 
 ## Contributing to Blink Eye

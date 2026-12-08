@@ -5,6 +5,7 @@ import { SEO } from "@/configs/seo";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageAlternates } from "@/lib/seo";
 import { fetchGithubStats } from "@/utils/fetch-github-release";
 import Link from "next/link";
 import {
@@ -33,15 +34,17 @@ export const generateMetadata = async ({
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "downloadPage" });
     const appInfo = await getTranslations({ locale, namespace: "Metadata" });
+    const alternates = pageAlternates(locale, "/download");
 
     return {
       title: t("title") + " | " + appInfo("appName"),
       description: t("description"),
       applicationName: appInfo("appName"),
+      alternates,
       openGraph: {
         title: t("title") + " | " + appInfo("appName"),
         description: t("description"),
-        url: "https://blinkeye.app/en/download",
+        url: alternates.canonical,
         type: "website",
         images: [
           {

@@ -22,14 +22,17 @@ export function LocaleToggle() {
   const handleLocaleChange = (newLocale: string) => {
     if (!pathname) return;
 
-    // Get the current path segments after the locale
-    const pathSegments = pathname.split("/").slice(2);
+    // Drop empty segments so a trailing slash can never produce a double
+    // slash URL such as /no//download. Search Console was crawling those.
+    const pathSegments = pathname.split("/").filter(Boolean).slice(1);
     // Blog posts and release notes exist only in English. Switching locales
     // from one of these routes returns to the selected locale's home page.
     const englishOnlySections = ["blogs", "posts", "changelog"];
-    const newPath = englishOnlySections.includes(pathSegments[0])
+    const newPath = englishOnlySections.includes(pathSegments[0] ?? "")
       ? `/${newLocale}`
-      : `/${newLocale}/${pathSegments.join("/")}`;
+      : pathSegments.length > 0
+        ? `/${newLocale}/${pathSegments.join("/")}`
+        : `/${newLocale}`;
     router.push(newPath);
   };
 

@@ -10,12 +10,44 @@ import { fetchGithubStats } from "@/utils/fetch-github-release";
 import { routing } from "@/i18n/routing";
 import TimerDemo from "@/components/TimerDemo";
 import Command from "@/components/Command";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { SEO } from "@/configs/seo";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+// The homepage is generated once per locale, so it states its own canonical
+// URL and language alternates instead of inheriting the layout defaults.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const alternates = pageAlternates(locale);
+  const title = `${t("appName")} - ${t("title")}`;
+
+  return {
+    title,
+    description: t("description"),
+    alternates,
+    openGraph: {
+      title,
+      description: t("description"),
+      url: alternates.canonical,
+      siteName: t("appName"),
+      locale,
+      type: "website",
+      images: [{ url: SEO.thumb, width: 1280, height: 720, alt: title }],
+    },
+  };
 }
 
 const RootPage = async () => {
