@@ -1,10 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "//": "blinkeye.app is served by Cloudflare. This deployment is the old host and must not compete with it, so every path points at the canonical domain. Previews redirect as well; delete this file if the Vercel project is retired.",
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.blinkeye.app" }],
-      "destination": "https://blinkeye.app/:path*",
+      "source": "/(.*)",
+      "destination": "https://blinkeye.app/$1",
       "permanent": true
     }
   ]

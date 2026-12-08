@@ -1,0 +1,10 @@
+# Cloudflare Pages / Workers static redirects.
+#
+# The site is published on Cloudflare, so the canonical host is the apex
+# domain. www still answers on the same deployment, which is why the vercel.json
+# rule never fired: those requests never reach Vercel.
+#
+# Keep this file in sync with lib/seo.ts, which builds every canonical URL from
+# https://blinkeye.app.
+
+https://www.blinkeye.app/* https://blinkeye.app/:splat 301!
