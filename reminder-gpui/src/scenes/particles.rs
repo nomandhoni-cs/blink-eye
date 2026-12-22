@@ -79,8 +79,8 @@ impl Scene for Starry {
             }
             s.y += s.dy * steps(dt);
             let blur = self.rng.range(3., 15.).floor();
-            let halo = [s.color[0], s.color[1], s.color[2], 0.35];
-            batch.glow((s.x, s.y), s.radius, blur / 2., halo);
+            let halo = [s.color[0], s.color[1], s.color[2], 0.22];
+            batch.glow((s.x, s.y), s.radius, blur / 4., halo);
             batch.dot((s.x, s.y), s.radius + 0.5, s.color);
             batch.dot((s.x, s.y), (s.radius - 0.5).max(0.), [1., 1., 1., 0.5]);
         }

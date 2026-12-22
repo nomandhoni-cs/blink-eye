@@ -46,10 +46,14 @@ pub fn create(style: &str, gpu: &Arc<Gpu>, dark: bool) -> Result<Option<Box<dyn 
     let page = gpui_kit::Rgba::from(Theme::new(dark).background);
     let page = [page.r, page.g, page.b];
     Ok(match style {
-        "aurora" => Some(Box::new(fields::Field::aurora(gpu, page, dark))),
+        "aurora" => Some(Box::new(fields::Field::aurora(gpu, dark))),
         "gradient" => Some(Box::new(fields::Field::gradient(gpu, page, dark))),
         "beamoflife" => Some(Box::new(beams::BeamOfLife::new(gpu, page))),
-        "freesprit" => Some(Box::new(beams::FreeSpirit::new(gpu, page))),
+        // `bg-white dark:bg-black`.
+        "freesprit" => {
+            let page = if dark { [0.; 3] } else { [1.; 3] };
+            Some(Box::new(beams::FreeSpirit::new(gpu, page)))
+        }
         "starry" => Some(Box::new(particles::Starry::new(gpu, page))),
         "meteor" => Some(Box::new(particles::Meteors::new(gpu, page))),
         "particles" => Some(Box::new(particles::Network::new(gpu, page))),

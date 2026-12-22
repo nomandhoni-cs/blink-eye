@@ -119,7 +119,9 @@ pub struct Field {
 }
 
 impl Field {
-    pub fn aurora(gpu: &Arc<Gpu>, background: [f32; 3], dark: bool) -> Self {
+    pub fn aurora(gpu: &Arc<Gpu>, dark: bool) -> Self {
+        // The component paints its own `bg-zinc-900` / `bg-zinc-50`.
+        let background = super::hex(if dark { 0x18181b } else { 0xfafafa });
         Self { canvas: Canvas::field(gpu, AURORA), background, dark, time: 0., speed: 1., ratio: 0.5 }
     }
 
