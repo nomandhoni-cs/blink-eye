@@ -1,0 +1,32 @@
+[package]
+name = "blink-eye-reminder"
+version = "0.1.0"
+edition = "2024"
+description = "Native GPUI break reminder screens for Blink Eye"
+license-file = "../LICENSE"
+publish = false
+
+[dependencies]
+# GPUI Kit pins gpui 0.3.0; `web-threads` is dropped because this is desktop only.
+gpui-kit = { version = "=1.1.0", default-features = false, features = ["gpui-pre", "component", "assets", "x11"] }
+# Same wgpu major version GPUI's own renderer uses.
+wgpu = { version = "31", default-features = false, features = ["wgsl", "spirv", "dx12", "metal"] }
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+half = "2"
+image = { version = "0.25", default-features = false }
+pollster = "0.4"
+rodio = { version = "0.20", default-features = false, features = ["symphonia-mp3"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smallvec = "1"
+
+# Keep the workspace separate from src-tauri.
+[workspace]
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+strip = true

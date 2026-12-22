@@ -1,13 +1,45 @@
 name: GPUI reminder
+
 on:
   push:
-    branches: ['arena/14d4eb83-blink-eye']
-    paths: ['.github/workflows/gpui-reminder.yml', 'reminder-gpui/**']
+    paths:
+      - ".github/workflows/gpui-reminder.yml"
+      - "reminder-gpui/**"
+
 permissions:
   contents: read
+
 jobs:
-  probe:
+  linux:
     runs-on: ubuntu-24.04
     steps:
-      - run: |
-          echo "::notice::$(rustc --version) / $(cargo --version) / $(google-chrome --version) / $(nproc) cpus"
+      - uses: actions/checkout@v4
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb1-dev libx11-xcb-dev \
+            libfontconfig-dev libfreetype-dev libasound2-dev libssl-dev libzstd-dev libvulkan1 mesa-vulkan-drivers \
+            xvfb xdotool imagemagick
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: reminder-gpui
+          cache-on-failure: true
+      - name: Test
+        working-directory: reminder-gpui
+        run: cargo test --color never 2>&1 | tee ../build.log; exit ${PIPESTATUS[0]}
+      - name: Build
+        working-directory: reminder-gpui
+        run: cargo build --color never 2>&1 | tee ../build.log; exit ${PIPESTATUS[0]}
+      - name: Screenshots
+        run: reminder-gpui/ci/screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reminder-screenshots
+          path: screenshots/
+      # Build logs and artifacts are not reachable from every review
+      # environment, so surface errors and a contact sheet as annotations.
+      - name: Report
+        if: always()
+        run: reminder-gpui/ci/report.sh

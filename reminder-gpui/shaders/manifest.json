@@ -1,0 +1,3838 @@
+{
+ "iridescence": {
+  "textures": [
+   "uField"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uResolution",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColor",
+    "offset": 16,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouse",
+    "offset": 32,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAmplitude",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScale",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotation",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDetail",
+    "offset": 52,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uWarp",
+    "offset": 56,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHue",
+    "offset": 60,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSaturation",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBrightness",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uContrast",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGrain",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSeed",
+    "offset": 80,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFade",
+    "offset": 84,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 88,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStir",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPointer",
+    "offset": 96,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSheen",
+    "offset": 108,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSwirls",
+    "offset": 112,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 6
+   }
+  ]
+ },
+ "galaxy": {
+  "textures": [],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uTime",
+    "offset": 0,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uResolution",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFocal",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotation",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGloss",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDepth",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDensity",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHueShift",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpeed",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouse",
+    "offset": 56,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStarGlow",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlareGain",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSquash",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSaturation",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseRepulsion",
+    "offset": 80,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTwinkleIntensity",
+    "offset": 84,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotationAngle",
+    "offset": 88,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRepulsionStrength",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseActiveFactor",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAutoCenterRepulsion",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLayers",
+    "offset": 104,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uColors",
+    "offset": 112,
+    "stride": 16,
+    "components": 3,
+    "kind": "f",
+    "count": 4
+   },
+   {
+    "name": "uColorCount",
+    "offset": 176,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uWarp",
+    "offset": 180,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReveal",
+    "offset": 184,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMode",
+    "offset": 188,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBackground",
+    "offset": 192,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 204,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "galaxy_repel": {
+  "textures": [],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uTime",
+    "offset": 0,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uResolution",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFocal",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotation",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGloss",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDepth",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDensity",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHueShift",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpeed",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouse",
+    "offset": 56,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStarGlow",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlareGain",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSquash",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSaturation",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseRepulsion",
+    "offset": 80,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTwinkleIntensity",
+    "offset": 84,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotationAngle",
+    "offset": 88,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRepulsionStrength",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseActiveFactor",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAutoCenterRepulsion",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLayers",
+    "offset": 104,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uColors",
+    "offset": 112,
+    "stride": 16,
+    "components": 3,
+    "kind": "f",
+    "count": 4
+   },
+   {
+    "name": "uColorCount",
+    "offset": 176,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uWarp",
+    "offset": 180,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReveal",
+    "offset": 184,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMode",
+    "offset": 188,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBackground",
+    "offset": 192,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 204,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "galaxy_warp": {
+  "textures": [],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uTime",
+    "offset": 0,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uResolution",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFocal",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotation",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGloss",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDepth",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDensity",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHueShift",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpeed",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouse",
+    "offset": 56,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStarGlow",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlareGain",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSquash",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSaturation",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseRepulsion",
+    "offset": 80,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTwinkleIntensity",
+    "offset": 84,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotationAngle",
+    "offset": 88,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRepulsionStrength",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseActiveFactor",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAutoCenterRepulsion",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLayers",
+    "offset": 104,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uColors",
+    "offset": 112,
+    "stride": 16,
+    "components": 3,
+    "kind": "f",
+    "count": 4
+   },
+   {
+    "name": "uColorCount",
+    "offset": 176,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uWarp",
+    "offset": 180,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReveal",
+    "offset": 184,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMode",
+    "offset": 188,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBackground",
+    "offset": 192,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 204,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "galaxy_repel_warp": {
+  "textures": [],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uTime",
+    "offset": 0,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uResolution",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFocal",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotation",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGloss",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDepth",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDensity",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHueShift",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpeed",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouse",
+    "offset": 56,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStarGlow",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlareGain",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSquash",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSaturation",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseRepulsion",
+    "offset": 80,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTwinkleIntensity",
+    "offset": 84,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRotationAngle",
+    "offset": 88,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRepulsionStrength",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseActiveFactor",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAutoCenterRepulsion",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLayers",
+    "offset": 104,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uColors",
+    "offset": 112,
+    "stride": 16,
+    "components": 3,
+    "kind": "f",
+    "count": 4
+   },
+   {
+    "name": "uColorCount",
+    "offset": 176,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uWarp",
+    "offset": 180,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReveal",
+    "offset": 184,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMode",
+    "offset": 188,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBackground",
+    "offset": 192,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 204,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "floatinglines": {
+  "textures": [],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uResolution",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRatio",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWave",
+    "offset": 16,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 3
+   },
+   {
+    "name": "uShape",
+    "offset": 64,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 3
+   },
+   {
+    "name": "uParallax",
+    "offset": 112,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 3
+   },
+   {
+    "name": "uCount",
+    "offset": 160,
+    "stride": 16,
+    "components": 1,
+    "kind": "i",
+    "count": 3
+   },
+   {
+    "name": "uLine",
+    "offset": 208,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 72
+   },
+   {
+    "name": "uLineColor",
+    "offset": 1360,
+    "stride": 16,
+    "components": 3,
+    "kind": "f",
+    "count": 72
+   },
+   {
+    "name": "uMouseWarp",
+    "offset": 2512,
+    "stride": 16,
+    "components": 2,
+    "kind": "f",
+    "count": 3
+   },
+   {
+    "name": "uHaloReach",
+    "offset": 2560,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWidth",
+    "offset": 2564,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGlow",
+    "offset": 2568,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBrightness",
+    "offset": 2572,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFocus",
+    "offset": 2576,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uEdgeFade",
+    "offset": 2580,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouse",
+    "offset": 2592,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBendRadius",
+    "offset": 2608,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBendStrength",
+    "offset": 2612,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uClicks",
+    "offset": 2624,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 3
+   },
+   {
+    "name": "uLight",
+    "offset": 2672,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpaque",
+    "offset": 2676,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBackground",
+    "offset": 2688,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 2700,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStyle",
+    "offset": 2704,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpacing",
+    "offset": 2708,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "acidsquares": {
+  "textures": [],
+  "vertex": [
+   {
+    "name": "uRipples",
+    "offset": 0,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 8
+   },
+   {
+    "name": "uWave",
+    "offset": 128,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSquare",
+    "offset": 144,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uClock",
+    "offset": 148,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSwell",
+    "offset": 160,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHover",
+    "offset": 176,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uIntro",
+    "offset": 192,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uViewProj",
+    "offset": 208,
+    "stride": 64,
+    "components": 16,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uArea",
+    "offset": 272,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   }
+  ],
+  "fragment": [
+   {
+    "name": "uRipples",
+    "offset": 0,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 8
+   },
+   {
+    "name": "uWave",
+    "offset": 128,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSquare",
+    "offset": 144,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uClock",
+    "offset": 148,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSwell",
+    "offset": 160,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHover",
+    "offset": 176,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uIntro",
+    "offset": 192,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uEye",
+    "offset": 208,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColor",
+    "offset": 224,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAccent",
+    "offset": 240,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSecond",
+    "offset": 256,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLightA",
+    "offset": 272,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLightB",
+    "offset": 288,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTile",
+    "offset": 300,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAngle",
+    "offset": 304,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGap",
+    "offset": 308,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRound",
+    "offset": 312,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSoftness",
+    "offset": 316,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBulge",
+    "offset": 320,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGloss",
+    "offset": 324,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRange",
+    "offset": 328,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBrightness",
+    "offset": 336,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGrain",
+    "offset": 340,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGrainScale",
+    "offset": 344,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLightMode",
+    "offset": 348,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 352,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReveal",
+    "offset": 368,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uView",
+    "offset": 384,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFade",
+    "offset": 392,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFrame",
+    "offset": 396,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "antigravity": {
+  "textures": [
+   "uPalette"
+  ],
+  "vertex": [
+   {
+    "name": "uSize",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPixel",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCursor",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRing",
+    "offset": 24,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBand",
+    "offset": 28,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uParticle",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAmbient",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPulse",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uVariance",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDepth",
+    "offset": 52,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uShape",
+    "offset": 56,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColorMode",
+    "offset": 60,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStops",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHue",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReveal",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStreak",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCharge",
+    "offset": 80,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ],
+  "fragment": [
+   {
+    "name": "uShape",
+    "offset": 0,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColorMode",
+    "offset": 4,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "balatro_field": {
+  "textures": [
+   "uPrev"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uSize",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCss",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFrom",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTo",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPush",
+    "offset": 32,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRadius",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDecay",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "balatro_paint": {
+  "textures": [
+   "uField"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uCss",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCanvas",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBlock",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlow",
+    "offset": 20,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpin",
+    "offset": 24,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOffset",
+    "offset": 32,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColor1",
+    "offset": 48,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColor2",
+    "offset": 64,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColor3",
+    "offset": 80,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uContrast",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLighting",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSwirl",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScale",
+    "offset": 104,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDetail",
+    "offset": 108,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uFieldOn",
+    "offset": 112,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTwirls",
+    "offset": 128,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 4
+   },
+   {
+    "name": "uReveal",
+    "offset": 192,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLight",
+    "offset": 196,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 200,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "balatro_screen": {
+  "textures": [
+   "uPaint"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uCanvas",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSource",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDevice",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCrt",
+    "offset": 20,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "ballpit": {
+  "textures": [],
+  "vertex": [
+   {
+    "name": "uProj",
+    "offset": 0,
+    "stride": 64,
+    "components": 16,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCameraZ",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPixel",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ],
+  "fragment": [
+   {
+    "name": "uProj",
+    "offset": 0,
+    "stride": 64,
+    "components": 16,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLightPos",
+    "offset": 64,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLight",
+    "offset": 80,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uExposure",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uShadow",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSurface",
+    "offset": 112,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uExtra",
+    "offset": 128,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "crtwarp_content": {
+  "textures": [
+   "uPrevious"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uGrid",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uAmplitude",
+    "offset": 12,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFrequency",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLevels",
+    "offset": 20,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDecay",
+    "offset": 24,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReveal",
+    "offset": 28,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRise",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSeed",
+    "offset": 48,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "crtwarp_glow": {
+  "textures": [
+   "uContent"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uSize",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "crtwarp_blur": {
+  "textures": [
+   "uSource"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uSize",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDirection",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSigma",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "crtwarp_display": {
+  "textures": [
+   "uContent",
+   "uGlow"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uGrid",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uResolution",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPixel",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 20,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColor",
+    "offset": 32,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBackground",
+    "offset": 48,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpaque",
+    "offset": 60,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLight",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLines",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScanline",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCurve",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCorners",
+    "offset": 80,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMaskType",
+    "offset": 84,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uMask",
+    "offset": 88,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBloom",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBrightness",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uNoise",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlicker",
+    "offset": 104,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uInterference",
+    "offset": 108,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uVignette",
+    "offset": 112,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uShift",
+    "offset": 116,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWarm",
+    "offset": 120,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFocus",
+    "offset": 124,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStatic",
+    "offset": 128,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRoll",
+    "offset": 132,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTear",
+    "offset": 136,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGain",
+    "offset": 140,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMagnet",
+    "offset": 144,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPurity",
+    "offset": 160,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "darkveil_field": {
+  "textures": [],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uView",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScale",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uZoom",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTurn",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlow",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWarp",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSeed",
+    "offset": 48,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPointer",
+    "offset": 64,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDrag",
+    "offset": 80,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uUnfold",
+    "offset": 88,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDither",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "darkveil_composite": {
+  "textures": [
+   "uField"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uResolution",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTexel",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uColor",
+    "offset": 16,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uInk",
+    "offset": 32,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGain",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSheen",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGlow",
+    "offset": 52,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPresence",
+    "offset": 56,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGrain",
+    "offset": 60,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFade",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 68,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 72,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLightMode",
+    "offset": 76,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLight",
+    "offset": 80,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "dither_wave": {
+  "textures": [],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uResolution",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCell",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 12,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWaveSpeed",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWaveFrequency",
+    "offset": 20,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWaveAmplitude",
+    "offset": 24,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScale",
+    "offset": 28,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uContrast",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBrightness",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uEffect",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uRadius",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStrength",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTrail",
+    "offset": 64,
+    "stride": 16,
+    "components": 3,
+    "kind": "f",
+    "count": 16
+   },
+   {
+    "name": "uTrailCount",
+    "offset": 320,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uRipples",
+    "offset": 336,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 4
+   },
+   {
+    "name": "uRippleCount",
+    "offset": 400,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uIntro",
+    "offset": 404,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uReach",
+    "offset": 408,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "dither": {
+  "textures": [
+   "uField"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uFieldSize",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uCellDevice",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMode",
+    "offset": 12,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uColorNum",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWave",
+    "offset": 32,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBackground",
+    "offset": 48,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPalette",
+    "offset": 64,
+    "stride": 16,
+    "components": 3,
+    "kind": "f",
+    "count": 8
+   },
+   {
+    "name": "uPaletteCount",
+    "offset": 192,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uTransparent",
+    "offset": 196,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "dotgrid": {
+  "textures": [],
+  "vertex": [
+   {
+    "name": "uResolution",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSize",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSwell",
+    "offset": 12,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStretch",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGlow",
+    "offset": 20,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ],
+  "fragment": [
+   {
+    "name": "uResolution",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBase",
+    "offset": 16,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uActive",
+    "offset": 32,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGlow",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFade",
+    "offset": 52,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uShape",
+    "offset": 56,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   }
+  ]
+ },
+ "faultyterminal_cell": {
+  "textures": [
+   "uPrev0",
+   "uPrev1"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "iTime",
+    "offset": 0,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGridMul",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uNoiseAmp",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScale",
+    "offset": 20,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouse",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseStrength",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uUseMouse",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPageLoadProgress",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uUsePageLoadAnimation",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOrigin",
+    "offset": 48,
+    "stride": 8,
+    "components": 2,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uDecay",
+    "offset": 56,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFresh",
+    "offset": 60,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uHover",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "faultyterminal": {
+  "textures": [
+   "uRings0",
+   "uRings1"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "iTime",
+    "offset": 0,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "iResolution",
+    "offset": 16,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScale",
+    "offset": 28,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGridMul",
+    "offset": 32,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDigitSize",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScanlineIntensity",
+    "offset": 44,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGlitchAmount",
+    "offset": 48,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlickerAmount",
+    "offset": 52,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uChromaticAberration",
+    "offset": 56,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDither",
+    "offset": 60,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCurvature",
+    "offset": 64,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTint",
+    "offset": 80,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBrightness",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLightMode",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOrigin",
+    "offset": 104,
+    "stride": 8,
+    "components": 2,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uCellCount",
+    "offset": 112,
+    "stride": 8,
+    "components": 2,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uGlyphs",
+    "offset": 120,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uGlow",
+    "offset": 124,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uScramble",
+    "offset": 128,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMouseGlow",
+    "offset": 132,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uVignette",
+    "offset": 136,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uClicks",
+    "offset": 144,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 4
+   },
+   {
+    "name": "uClickMode",
+    "offset": 208,
+    "stride": 4,
+    "components": 1,
+    "kind": "i",
+    "count": 1
+   },
+   {
+    "name": "uClickSeconds",
+    "offset": 212,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uClock",
+    "offset": 216,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "ferrofluid_sim": {
+  "textures": [
+   "uState"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uGridOrigin",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCell",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDt",
+    "offset": 12,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 16,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFlow",
+    "offset": 24,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTurbulence",
+    "offset": 32,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMagnetism",
+    "offset": 36,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFieldScale",
+    "offset": 40,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSeed",
+    "offset": 48,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCursor",
+    "offset": 64,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPulse",
+    "offset": 80,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPulseSpeed",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPulseWidth",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uIntro",
+    "offset": 112,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpikeHeight",
+    "offset": 124,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMound",
+    "offset": 128,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStiffness",
+    "offset": 132,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uDamping",
+    "offset": 136,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSettle",
+    "offset": 140,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "ferrofluid_bound": {
+  "textures": [
+   "uState"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uGridOrigin",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCell",
+    "offset": 8,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStateSize",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBoundCell",
+    "offset": 24,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ },
+ "ferrofluid": {
+  "textures": [
+   "uField",
+   "uBound"
+  ],
+  "vertex": [],
+  "fragment": [
+   {
+    "name": "uGridOrigin",
+    "offset": 0,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uGridSpan",
+    "offset": 8,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBoundSpan",
+    "offset": 16,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCellSize",
+    "offset": 24,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uResolution",
+    "offset": 32,
+    "stride": 8,
+    "components": 2,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCamera",
+    "offset": 48,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uForward",
+    "offset": 64,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uUpward",
+    "offset": 80,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTanHalf",
+    "offset": 92,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uPixelAngle",
+    "offset": 96,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFar",
+    "offset": 100,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFogStart",
+    "offset": 104,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTop",
+    "offset": 108,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBottom",
+    "offset": 112,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uTime",
+    "offset": 116,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uCursor",
+    "offset": 128,
+    "stride": 16,
+    "components": 4,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uMound",
+    "offset": 144,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uRound",
+    "offset": 148,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uSpan",
+    "offset": 152,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uExponent",
+    "offset": 156,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uWarp",
+    "offset": 160,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uKey",
+    "offset": 176,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uStrip",
+    "offset": 192,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uFill",
+    "offset": 208,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uExposure",
+    "offset": 220,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uLight",
+    "offset": 224,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpaque",
+    "offset": 228,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uBase",
+    "offset": 240,
+    "stride": 12,
+    "components": 3,
+    "kind": "f",
+    "count": 1
+   },
+   {
+    "name": "uOpacity",
+    "offset": 252,
+    "stride": 4,
+    "components": 1,
+    "kind": "f",
+    "count": 1
+   }
+  ]
+ }
+}

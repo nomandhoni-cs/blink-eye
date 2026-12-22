@@ -1,0 +1,7 @@
+{
+  "name": "reminder-shadergen",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node translate.mjs" },
+  "devDependencies": { "@webgpu/glslang": "0.0.15" }
+}
