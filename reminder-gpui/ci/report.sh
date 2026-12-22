@@ -21,8 +21,8 @@ done
 for png in screenshots/*.png; do
   [ -f "$png" ] || continue
   name=$(basename "$png" .png)
-  for quality in 82 65 45 30; do
-    convert "$png" -resize 960x540 -quality $quality frame.jpg
+  for setting in 960x540:82 960x540:65 960x540:45 960x540:30 640x360:55 480x270:50; do
+    convert "$png" -resize "${setting%:*}" -quality "${setting#*:}" frame.jpg
     base64 -w0 frame.jpg >frame.b64
     [ "$(wc -c <frame.b64)" -lt 65000 ] && break
   done
