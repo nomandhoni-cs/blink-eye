@@ -1,0 +1,13 @@
+name: GPUI reminder
+on:
+  push:
+    branches: ['arena/14d4eb83-blink-eye']
+    paths: ['.github/workflows/gpui-reminder.yml', 'reminder-gpui/**']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo "::notice::$(rustc --version) / $(cargo --version) / $(google-chrome --version) / $(nproc) cpus"
