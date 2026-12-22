@@ -2,8 +2,10 @@
 //! matching `src/components/backgrounds/react-bits/*.tsx`; the props come from
 //! the matching `src/reminder-*.tsx` entry.
 
+mod balatro;
 mod beams;
 mod canvas2d;
+mod crt_warp;
 mod dark_veil;
 mod dither;
 mod fields;
@@ -52,6 +54,8 @@ pub fn create(style: &str, gpu: &Arc<Gpu>, dark: bool) -> Result<Option<Box<dyn 
         "meteor" => Some(Box::new(particles::Meteors::new(gpu, page))),
         "particles" => Some(Box::new(particles::Network::new(gpu, page))),
         "canvas" => Some(Box::new(particles::Shapes::new(gpu))),
+        "balatro" => Some(Box::new(balatro::Balatro::new(gpu, dark)?)),
+        "crtwarp" => Some(Box::new(crt_warp::CrtWarp::new(gpu, dark)?)),
         "darkveil" => Some(Box::new(dark_veil::DarkVeil::new(gpu, dark)?)),
         "dither" => Some(Box::new(dither::Dither::new(gpu, dark)?)),
         "iridescence" => Some(Box::new(iridescence::Iridescence::new(gpu, dark)?)),
@@ -81,6 +85,8 @@ const STYLES: &[&str] = &[
     "floatinglines",
     "darkveil",
     "dither",
+    "balatro",
+    "crtwarp",
 ];
 
 #[cfg(test)]
