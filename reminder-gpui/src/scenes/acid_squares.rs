@@ -303,7 +303,8 @@ impl Scene for AcidSquares {
         p.run(Draw {
             targets: &[target],
             clear: Some([r, g, b, 1.]),
-            blend: false,
+            // Gaps are transparent; the grid is drawn far to near.
+            blend: true,
             textures: &[],
             buffers: &[&self.points],
             indices: Some(&self.indices),
