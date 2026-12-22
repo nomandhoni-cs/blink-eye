@@ -8,6 +8,8 @@ mod canvas2d;
 mod crt_warp;
 mod dark_veil;
 mod dither;
+mod faulty_terminal;
+mod ferrofluid;
 mod fields;
 mod floating_lines;
 mod galaxy;
@@ -61,6 +63,8 @@ pub fn create(style: &str, gpu: &Arc<Gpu>, dark: bool) -> Result<Option<Box<dyn 
         "balatro" => Some(Box::new(balatro::Balatro::new(gpu, dark)?)),
         "crtwarp" => Some(Box::new(crt_warp::CrtWarp::new(gpu, dark)?)),
         "darkveil" => Some(Box::new(dark_veil::DarkVeil::new(gpu, dark)?)),
+        "faultyterminal" => Some(Box::new(faulty_terminal::FaultyTerminal::new(gpu, dark)?)),
+        "ferrofluid" => Some(Box::new(ferrofluid::Ferrofluid::new(gpu, dark)?)),
         "dither" => Some(Box::new(dither::Dither::new(gpu, dark)?)),
         "iridescence" => Some(Box::new(iridescence::Iridescence::new(gpu, dark)?)),
         "galaxy" => Some(Box::new(galaxy::Galaxy::new(gpu, dark)?)),
@@ -91,6 +95,8 @@ const STYLES: &[&str] = &[
     "dither",
     "balatro",
     "crtwarp",
+    "faultyterminal",
+    "ferrofluid",
 ];
 
 #[cfg(test)]

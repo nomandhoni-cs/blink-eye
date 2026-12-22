@@ -13,3 +13,5 @@ darkveil
 dither
 balatro
 crtwarp
+faultyterminal
+ferrofluid
