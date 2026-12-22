@@ -315,6 +315,7 @@ impl Texture {
             format,
             usage,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         let view = texture.create_view(&Default::default());
         Self { texture, view, width, height }
@@ -379,7 +380,7 @@ pub fn read_back(gpu: &Gpu, target: &Texture) -> Result<Vec<u8>> {
         let _ = sender.send(result);
     });
     gpu.device.poll(wgpu::PollType::Wait {
-        submission_index: Some(submission),
+        submission_index: submission,
         timeout: Some(std::time::Duration::from_secs(5)),
     })?;
     receiver.recv()??;

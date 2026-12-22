@@ -106,14 +106,11 @@ fn main() -> Result<()> {
                 };
                 let config = config.clone();
                 let background = background(&config);
-                let opened = cx.open_window(options, |window, cx| {
+                cx.open_window(options, |window, cx| {
                     window.activate_window();
                     cx.new(|cx| ReminderView::new(config, index > 0, background, cx))
-                });
-                if let Err(error) = opened {
-                    eprintln!("could not open reminder window: {error}");
-                    cx.quit();
-                }
+                })
+                .detach_and_log_err(cx);
             }
             cx.activate(true);
         });
