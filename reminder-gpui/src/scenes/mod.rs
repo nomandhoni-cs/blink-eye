@@ -4,6 +4,8 @@
 
 mod beams;
 mod canvas2d;
+mod dark_veil;
+mod dither;
 mod fields;
 mod floating_lines;
 mod galaxy;
@@ -50,6 +52,8 @@ pub fn create(style: &str, gpu: &Arc<Gpu>, dark: bool) -> Result<Option<Box<dyn 
         "meteor" => Some(Box::new(particles::Meteors::new(gpu, page))),
         "particles" => Some(Box::new(particles::Network::new(gpu, page))),
         "canvas" => Some(Box::new(particles::Shapes::new(gpu))),
+        "darkveil" => Some(Box::new(dark_veil::DarkVeil::new(gpu, dark)?)),
+        "dither" => Some(Box::new(dither::Dither::new(gpu, dark)?)),
         "iridescence" => Some(Box::new(iridescence::Iridescence::new(gpu, dark)?)),
         "galaxy" => Some(Box::new(galaxy::Galaxy::new(gpu, dark)?)),
         "floatinglines" => Some(Box::new(floating_lines::FloatingLines::new(gpu, dark)?)),
@@ -75,6 +79,8 @@ const STYLES: &[&str] = &[
     "iridescence",
     "galaxy",
     "floatinglines",
+    "darkveil",
+    "dither",
 ];
 
 #[cfg(test)]
