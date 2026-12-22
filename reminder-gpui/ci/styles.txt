@@ -15,3 +15,7 @@ balatro
 crtwarp
 faultyterminal
 ferrofluid
+dotgrid
+antigravity
+ballpit
+acidsquares
