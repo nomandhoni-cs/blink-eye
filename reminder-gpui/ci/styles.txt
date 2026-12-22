@@ -1,0 +1,15 @@
+aurora
+gradient
+beamoflife
+freesprit
+starry
+meteor
+particles
+canvas
+iridescence
+galaxy
+floatinglines
+darkveil
+dither
+balatro
+crtwarp

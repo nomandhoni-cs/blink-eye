@@ -53,3 +53,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: reminder-gpui/ci/report.sh
+
+  # The same backgrounds rendered by the React app, for side-by-side review.
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          npm ci --ignore-scripts
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Screenshots
+        run: node reminder-gpui/ci/reference.mjs
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: reminder-gpui/ci/report.sh ref

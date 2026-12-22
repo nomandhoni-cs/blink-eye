@@ -17,6 +17,8 @@ for f in screenshots/failures.txt screenshots/*.log; do
   [ -s "$f" ] && echo "::warning title=$(basename "$f")::$(head -c 1500 "$f" | escape)"
 done
 
+prefix=${1:-frame}
+
 # One check run per frame: its output text holds the JPEG as base64 (64 KB).
 for png in screenshots/*.png; do
   [ -f "$png" ] || continue
@@ -26,7 +28,7 @@ for png in screenshots/*.png; do
     base64 -w0 frame.jpg >frame.b64
     [ "$(wc -c <frame.b64)" -lt 65000 ] && break
   done
-  jq -n --arg name "frame $name" --arg sha "$GITHUB_SHA" --rawfile text frame.b64 \
+  jq -n --arg name "$prefix $name" --arg sha "$GITHUB_SHA" --rawfile text frame.b64 \
     '{name: $name, head_sha: $sha, conclusion: "neutral", output: {title: $name, summary: "screenshot", text: $text}}' |
     gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - >/dev/null
 done

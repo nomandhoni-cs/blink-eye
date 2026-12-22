@@ -29,16 +29,20 @@ use view::{Background, ReminderView};
 struct Args {
     config: Config,
     windowed: Option<(f32, f32)>,
+    /// Background only, like `?minimal=true`.
+    minimal: bool,
 }
 
 fn parse_args() -> Result<Args> {
     let mut config = Config::default();
     let mut windowed = None;
+    let mut minimal = false;
     let mut args = std::env::args().skip(1);
     while let Some(flag) = args.next() {
         let mut value = || args.next().with_context(|| format!("{flag} needs a value"));
         match flag.as_str() {
             "--config" => config = serde_json::from_str(&value()?)?,
+            "--minimal" => minimal = true,
             "--style" => config.background_style = value()?,
             "--timer" => config.timer_style = value()?,
             "--theme" => config.theme = value()?,
@@ -50,7 +54,7 @@ fn parse_args() -> Result<Args> {
             other => bail!("unknown argument {other}"),
         }
     }
-    Ok(Args { config, windowed })
+    Ok(Args { config, windowed, minimal })
 }
 
 fn background(config: &Config) -> Option<Background> {
@@ -65,7 +69,7 @@ fn background(config: &Config) -> Option<Background> {
 }
 
 fn main() -> Result<()> {
-    let Args { config, windowed } = parse_args()?;
+    let Args { config, windowed, minimal: background_only } = parse_args()?;
     gpui_kit::platform::application()
         .with_assets(gpui_kit::assets::AllAssets)
         .with_quit_mode(QuitMode::LastWindowClosed)
@@ -106,7 +110,7 @@ fn main() -> Result<()> {
                 };
                 let config = config.clone();
                 let background = background(&config);
-                let minimal = index > 0;
+                let minimal = background_only || index > 0;
                 cx.open_window(options, move |window, cx| {
                     window.activate_window();
                     cx.new(|cx| ReminderView::new(config, minimal, background, cx))
