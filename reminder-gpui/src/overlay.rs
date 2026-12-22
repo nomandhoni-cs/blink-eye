@@ -282,7 +282,7 @@ impl ReminderView {
                         .flex_col()
                         .items_center()
                         .max_w(px(width * 0.8))
-                        .child(numerals(&clock, last_clock.as_deref(), size, since, foreground).h(px(size * 0.8)))
+                        .child(numerals(&clock, last_clock.as_deref(), size, since, foreground).my(px(-size * 0.1)))
                         .child(self.message(message_size).mt(px(height * 0.04)).max_w(px(width * 0.6)).text_center())
                         .child(self.status_row(18., 0.6).mt(px(height * 0.025)).mb(px(height * 0.035)))
                         .children(self.glass_skip_button(cx)),

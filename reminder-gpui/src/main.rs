@@ -67,7 +67,7 @@ fn background(config: &Config) -> Option<Background> {
 fn main() -> Result<()> {
     let Args { config, windowed } = parse_args()?;
     gpui_kit::platform::application()
-        .with_assets(gpui_kit::assets::Assets)
+        .with_assets(gpui_kit::assets::AllAssets)
         .with_quit_mode(QuitMode::LastWindowClosed)
         .run(move |cx: &mut App| {
             gpui_kit::init(cx);
