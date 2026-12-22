@@ -106,9 +106,10 @@ fn main() -> Result<()> {
                 };
                 let config = config.clone();
                 let background = background(&config);
-                cx.open_window(options, |window, cx| {
+                let minimal = index > 0;
+                cx.open_window(options, move |window, cx| {
                     window.activate_window();
-                    cx.new(|cx| ReminderView::new(config, index > 0, background, cx))
+                    cx.new(|cx| ReminderView::new(config, minimal, background, cx))
                 })
                 .detach_and_log_err(cx);
             }
