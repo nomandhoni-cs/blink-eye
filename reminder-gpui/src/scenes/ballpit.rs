@@ -472,7 +472,8 @@ impl Scene for Ballpit {
             rest
         };
         let follow = 1. - (-dt / 0.08).exp();
-        add_scaled(&mut self.light, sub(light, self.light), follow);
+        let toward = sub(light, self.light);
+        add_scaled(&mut self.light, toward, follow);
         self.flash *= (-dt / 0.3).exp();
         if dt > 1e-4 {
             let steps = ((dt * 180.).ceil() as usize).clamp(1, 6);
