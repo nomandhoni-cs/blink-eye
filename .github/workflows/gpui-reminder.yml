@@ -12,14 +12,19 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: System libraries
+        timeout-minutes: 12
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb1-dev libx11-xcb-dev \
-            libfontconfig-dev libfreetype-dev libasound2-dev libssl-dev libzstd-dev libvulkan1 mesa-vulkan-drivers \
-            xvfb xdotool imagemagick
+          # man-db triggers and stalled mirrors can hang hosted runners.
+          sudo rm -f /var/lib/man-db/auto-update
+          apt="sudo timeout 300 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
+          $apt update || $apt update
+          $apt install -y --no-install-recommends libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb1-dev \
+            libx11-xcb-dev libfontconfig-dev libfreetype-dev libasound2-dev libssl-dev libzstd-dev libvulkan1 \
+            mesa-vulkan-drivers xvfb xauth xdotool imagemagick
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
