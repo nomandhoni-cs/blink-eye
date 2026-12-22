@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   linux:
@@ -44,7 +45,9 @@ jobs:
           name: reminder-screenshots
           path: screenshots/
       # Build logs and artifacts are not reachable from every review
-      # environment, so surface errors and a contact sheet as annotations.
+      # environment, so surface errors as annotations and frames as check runs.
       - name: Report
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: reminder-gpui/ci/report.sh

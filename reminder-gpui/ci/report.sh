@@ -17,14 +17,17 @@ for f in screenshots/failures.txt screenshots/*.log; do
   [ -s "$f" ] && echo "::warning title=$(basename "$f")::$(head -c 1500 "$f" | escape)"
 done
 
-if [ -f screenshots/sheet.jpg ]; then
-  base64 -w0 screenshots/sheet.jpg >sheet.b64
-  split -b 60000 sheet.b64 part_
-  i=0
-  for f in part_*; do
-    echo "::notice title=sheet $i::$(cat "$f")"
-    i=$((i + 1))
-    [ $i -ge 9 ] && break
+# One check run per frame: its output text holds the JPEG as base64 (64 KB).
+for png in screenshots/*.png; do
+  [ -f "$png" ] || continue
+  name=$(basename "$png" .png)
+  for quality in 82 65 45 30; do
+    convert "$png" -resize 960x540 -quality $quality frame.jpg
+    base64 -w0 frame.jpg >frame.b64
+    [ "$(wc -c <frame.b64)" -lt 65000 ] && break
   done
-fi
+  jq -n --arg name "frame $name" --arg sha "$GITHUB_SHA" --rawfile text frame.b64 \
+    '{name: $name, head_sha: $sha, conclusion: "neutral", output: {title: $name, summary: "screenshot", text: $text}}' |
+    gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - >/dev/null
+done
 exit 0

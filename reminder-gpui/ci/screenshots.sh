@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the reminder under Xvfb (software Vulkan) and captures every ported
-# scene and timer style, then tiles them into one contact sheet.
+# scene and timer style.
 set -u
 mkdir -p screenshots
 export DISPLAY=:99
@@ -29,4 +29,4 @@ shot floatinglines-vertical --style floatinglines --timer vertical
 shot default-bar-light --style default --timer bar --theme light
 
 kill $XVFB
-montage -label '%t' screenshots/*.png -tile 2x -geometry 480x270+2+2 -quality 62 screenshots/sheet.jpg
+[ ! -s screenshots/failures.txt ]
