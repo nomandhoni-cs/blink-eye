@@ -20,14 +20,18 @@ done
 prefix=${1:-frame}
 
 # One check run per frame: its output text holds the JPEG as base64 (64 KB).
-for png in screenshots/*.png; do
-  [ -f "$png" ] || continue
-  name=$(basename "$png" .png)
-  for setting in 960x540:82 960x540:65 960x540:45 960x540:30 640x360:55 480x270:50; do
-    convert "$png" -resize "${setting%:*}" -quality "${setting#*:}" frame.jpg
-    base64 -w0 frame.jpg >frame.b64
-    [ "$(wc -c <frame.b64)" -lt 65000 ] && break
-  done
+for image in screenshots/*.png screenshots/*.jpg; do
+  [ -f "$image" ] || continue
+  name=$(basename "${image%.*}")
+  if [[ $image == *.jpg ]]; then
+    base64 -w0 "$image" >frame.b64 # already sized by reference.mjs
+  else
+    for setting in 960x540:82 960x540:65 960x540:45 960x540:30 640x360:55 480x270:50; do
+      convert "$image" -resize "${setting%:*}" -quality "${setting#*:}" frame.jpg
+      base64 -w0 frame.jpg >frame.b64
+      [ "$(wc -c <frame.b64)" -lt 65000 ] && break
+    done
+  fi
   jq -n --arg name "$prefix $name" --arg sha "$GITHUB_SHA" --rawfile text frame.b64 \
     '{name: $name, head_sha: $sha, conclusion: "neutral", output: {title: $name, summary: "screenshot", text: $text}}' |
     gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - >/dev/null
