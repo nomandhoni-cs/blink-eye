@@ -5,6 +5,8 @@ on:
     paths:
       - ".github/workflows/gpui-reminder.yml"
       - "reminder-gpui/**"
+      - "src/components/backgrounds/**"
+      - "src/i18n/locales/**"
 
 permissions:
   contents: read

@@ -27,6 +27,10 @@ shot iridescence-circle --style iridescence --timer circle
 shot galaxy-dial --style galaxy --timer dial
 shot floatinglines-vertical --style floatinglines --timer vertical
 shot default-bar-light --style default --timer bar --theme light
+for style in aurora gradient beamoflife freesprit starry meteor particles canvas; do
+  shot "$style" --style "$style"
+done
+shot aurora-light --style aurora --theme light
 
 kill $XVFB
 [ ! -s screenshots/failures.txt ]

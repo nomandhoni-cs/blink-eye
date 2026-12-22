@@ -12,7 +12,7 @@ use anyhow::{Context as _, Result};
 include!(concat!(env!("OUT_DIR"), "/shaders.rs"));
 
 const MANIFEST: &str = include_str!("../shaders/manifest.json");
-const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Bgra8Unorm;
+pub const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Bgra8Unorm;
 
 pub struct Gpu {
     pub device: wgpu::Device,
@@ -305,6 +305,10 @@ pub struct Texture {
 }
 
 impl Texture {
+    pub fn view(&self) -> &wgpu::TextureView {
+        &self.view
+    }
+
     fn new(gpu: &Gpu, width: u32, height: u32, format: wgpu::TextureFormat, usage: wgpu::TextureUsages) -> Self {
         let texture = gpu.device.create_texture(&wgpu::TextureDescriptor {
             label: None,
