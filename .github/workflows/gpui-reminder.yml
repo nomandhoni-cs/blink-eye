@@ -65,6 +65,8 @@ jobs:
           node-version: 22
       - name: Install
         run: |
+          sudo timeout 300 apt-get install -y --no-install-recommends imagemagick ||
+            { sudo timeout 300 apt-get update && sudo timeout 300 apt-get install -y --no-install-recommends imagemagick; }
           npm ci --ignore-scripts
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
