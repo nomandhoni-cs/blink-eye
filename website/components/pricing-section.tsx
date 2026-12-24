@@ -189,7 +189,7 @@ export default function PricingSection() {
       : plan.checkoutLink.lifetime;
 
     return (
-      <div className={`relative ${plan.isRecommended ? 'scale-105 z-10' : ''}`}>
+      <div className={`relative ${plan.isRecommended ? 'z-10 md:scale-105' : ''}`}>
         {plan.isRecommended && (
           <div className="absolute -top-5 left-0 right-0 bg-gradient-to-r from-[#FE4C55] to-[#FF6B73] text-white text-center py-2 px-4 rounded-t-xl text-sm font-heading font-semibold">
             RECOMMENDED
