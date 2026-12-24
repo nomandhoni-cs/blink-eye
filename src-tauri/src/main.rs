@@ -12,5 +12,11 @@ fn main() {
         std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
     }
 
+    // The native break screen is this same executable; it must branch off before
+    // Tauri, its plugins and the schedulers start.
+    if let Some(code) = blink_eye_lib::run_child_if_requested() {
+        std::process::exit(code);
+    }
+
     blink_eye_lib::run()
 }

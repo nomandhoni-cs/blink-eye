@@ -151,6 +151,22 @@ pub async fn get_weekly_break_report(app_handle: AppHandle) -> Result<WeeklyBrea
     })
 }
 
+/// Whether the next break may offer a skip button.
+pub async fn can_snooze_now(
+    app_handle: &AppHandle,
+    scheduler: &ReminderScheduler,
+) -> Result<bool, String> {
+    let pool = open_app_config_pool(app_handle).await?;
+    ensure_snooze_defaults(&pool).await?;
+    reset_daily_counter_if_needed(&pool).await?;
+
+    Ok(can_snooze(
+        scheduler.session_snooze_count().await,
+        read_u32_config(&pool, "snoozeCountDay").await?,
+        &read_limits(&pool).await?,
+    ))
+}
+
 /// Records a user snooze (skip) and enforces session/day limits.
 pub async fn record_snooze(
     app_handle: &AppHandle,

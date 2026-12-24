@@ -33,6 +33,8 @@ tokio = { version = "1", features = ["time"] }
 chrono = "0.4"
 ring = "0.17"
 zip = "2.2"
+# Native (GPUI) break screen, opt-in.
+blink-eye-reminder = { path = "../reminder-gpui" }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gio = "0.18"

@@ -265,6 +265,9 @@
   },
   "reminderSettings": {
     "title": "Reminder Settings",
+    "nativeRenderer": "Native break screen (beta)",
+    "nativeRendererDesc": "Smoother animations, drawn directly on the GPU. Previews still use the standard screen.",
+    "couldNotSaveNativeRenderer": "Could not save the break screen choice",
     "breakFrequency": "Break frequency",
     "breakFrequencyDesc": "How often you get a break reminder",
     "breakDuration": "Break duration",

@@ -96,6 +96,8 @@ struct ReminderSettings {
     workday: WorkdayConfig,
     /// Whether the user has premium access.
     is_premium: bool,
+    /// Draw breaks with the native GPUI renderer (opt-in).
+    use_native_renderer: bool,
 }
 
 impl Default for ReminderSettings {
@@ -112,6 +114,7 @@ impl Default for ReminderSettings {
             is_workday_enabled: false,
             workday: default_workday_config(),
             is_premium: false,
+            use_native_renderer: false,
         }
     }
 }
@@ -300,10 +303,11 @@ impl ReminderScheduler {
                 // Safety net: if the reminder windows are gone but the break
                 // was never finished (e.g. overlay crashed), reset the state
                 // so the scheduler doesn't stay stuck on "Break in progress".
-                let windows_open = app_handle
-                    .webview_windows()
-                    .keys()
-                    .any(|label| label.starts_with("reminder_monitor_"));
+                let windows_open = crate::native_reminder::is_running()
+                    || app_handle
+                        .webview_windows()
+                        .keys()
+                        .any(|label| label.starts_with("reminder_monitor_"));
                 if !windows_open {
                     let interval = state.settings.interval_secs;
                     state.seconds_since_last_break = 0;
@@ -406,11 +410,102 @@ impl ReminderScheduler {
             is_update_available: settings.is_update_available,
         };
 
-        spawn_reminder_windows(
-            app_handle,
-            &config,
-            settings.is_multi_monitor_enabled && settings.is_premium,
-        )
+        let use_all_monitors = settings.is_multi_monitor_enabled && settings.is_premium;
+
+        if settings.use_native_renderer {
+            match self
+                .start_native_break(app_handle, &config, use_all_monitors)
+                .await
+            {
+                Ok(()) => return Ok(()),
+                Err(error) => eprintln!("[ReminderScheduler] {error}; using the webview"),
+            }
+        }
+
+        spawn_reminder_windows(app_handle, &config, use_all_monitors)
+    }
+
+    /// Shows the break with the GPUI renderer. The webview screen takes over if
+    /// the child fails at any point.
+    async fn start_native_break(
+        &self,
+        app_handle: &AppHandle,
+        config: &ReminderWindowConfig,
+        use_all_monitors: bool,
+    ) -> Result<(), String> {
+        let json = self
+            .native_config(app_handle, config, use_all_monitors)
+            .await?;
+        let handle = app_handle.clone();
+        let fallback = config.clone();
+
+        crate::native_reminder::start(&json, move |outcome| {
+            // Runs on the supervisor's own thread, so blocking keeps events in
+            // order (a ticked task before the skip that follows it).
+            tauri::async_runtime::block_on(handle_native_outcome(
+                handle.clone(),
+                outcome,
+                fallback.clone(),
+                use_all_monitors,
+            ));
+        })
+    }
+
+    /// The webview config plus what the webview page would fetch for itself.
+    async fn native_config(
+        &self,
+        app_handle: &AppHandle,
+        config: &ReminderWindowConfig,
+        use_all_monitors: bool,
+    ) -> Result<String, String> {
+        let pool = self.open_sqlite_pool("appconfig.db", true).await?;
+        let language = read_config_string(&pool, "appLanguage")
+            .await
+            .unwrap_or_else(|| "en".to_string());
+        if crate::native_reminder::is_right_to_left(&language) {
+            return Err(format!("No right-to-left layout for `{language}` yet"));
+        }
+        let theme = match read_config_string(&pool, "appTheme").await.as_deref() {
+            Some("light") => "light",
+            Some("system") => match app_handle
+                .get_webview_window("main")
+                .and_then(|window| window.theme().ok())
+            {
+                Some(tauri::Theme::Light) => "light",
+                _ => "dark",
+            },
+            // `dark`, or never chosen: the break pages default to dark.
+            _ => "dark",
+        };
+
+        // A break must still appear when these cannot be read.
+        let can_snooze = crate::snooze_tracker::can_snooze_now(app_handle, self)
+            .await
+            .unwrap_or(true);
+        let tasks = crate::task_reminders::break_tasks(&self.app_data_dir)
+            .await
+            .unwrap_or_default();
+        let sound_path = app_handle
+            .path()
+            .resource_dir()
+            .ok()
+            .map(|dir| dir.join("done.mp3"));
+
+        let entry = entry_for_style(&config.background_style);
+        let mut json = serde_json::to_value(config).map_err(|error| error.to_string())?;
+        let extras = serde_json::json!({
+            "backgroundStyle": crate::native_reminder::scene_for_entry(entry),
+            "language": language,
+            "theme": theme,
+            "canSnooze": can_snooze,
+            "tasks": tasks,
+            "soundPath": sound_path,
+            "allDisplays": use_all_monitors,
+        });
+        if let (Some(json), serde_json::Value::Object(extras)) = (json.as_object_mut(), extras) {
+            json.extend(extras);
+        }
+        Ok(json.to_string())
     }
 
     /// Reads all configuration from `appconfig.db` and theme JSON into a `ReminderSettings` struct.
@@ -446,6 +541,10 @@ impl ReminderScheduler {
             }
         }
 
+        settings.use_native_renderer =
+            read_config_string(&app_pool, crate::native_reminder::RENDERER_KEY)
+                .await
+                .is_some_and(|value| value == "native");
         settings.is_multi_monitor_enabled =
             read_config_bool(&app_pool, "isMultiMonitorEnabled", false).await;
         settings.is_strict_mode = read_config_bool(&app_pool, "usingStrictMode", false).await;
@@ -603,10 +702,51 @@ enum ReminderAction {
 
 /// Closes all open reminder windows (labels starting with "reminder_monitor_").
 pub fn close_all_reminder_windows(app_handle: &AppHandle) {
+    crate::native_reminder::stop();
     for (label, window) in app_handle.webview_windows() {
         if label.starts_with("reminder_monitor_") {
             let _ = window.close();
         }
+    }
+}
+
+/// Applies what the native break screen reported, through the same paths the
+/// webview overlay uses.
+async fn handle_native_outcome(
+    app_handle: AppHandle,
+    outcome: crate::native_reminder::Outcome,
+    fallback: ReminderWindowConfig,
+    use_all_monitors: bool,
+) {
+    use crate::native_reminder::Outcome;
+
+    let scheduler = app_handle.state::<Arc<ReminderScheduler>>();
+    let result = match outcome {
+        Outcome::TaskDone(task_id) => {
+            crate::task_reminders::complete_task_from_alert(app_handle.clone(), task_id).await
+        }
+        Outcome::Finished | Outcome::Skipped => {
+            let snoozed = outcome == Outcome::Skipped;
+            let result =
+                skip_reminder(app_handle.clone(), scheduler.clone(), Some(snoozed)).await;
+            // The screen is already gone, so end the break even if saving failed.
+            if result.is_err() {
+                scheduler.finish_break(&app_handle).await;
+            }
+            result
+        }
+        Outcome::Failed => {
+            if scheduler.state.lock().await.is_on_break {
+                eprintln!("[ReminderScheduler] Native break failed; using the webview");
+                spawn_reminder_windows(&app_handle, &fallback, use_all_monitors)
+            } else {
+                Ok(())
+            }
+        }
+    };
+
+    if let Err(error) = result {
+        eprintln!("[ReminderScheduler] Native break: {error}");
     }
 }
 
@@ -803,6 +943,14 @@ fn raise_window_above_menu_bar(window: &tauri::WebviewWindow, label: &str) {
     }
 }
 
+/// Vite entry for a background style key; unknown keys get the default scene.
+fn entry_for_style(style: &str) -> &'static str {
+    BACKGROUND_STYLE_TO_ENTRY
+        .iter()
+        .find(|(key, _)| *key == style)
+        .map_or("reminder-default.html", |(_, entry)| *entry)
+}
+
 /// Builds the reminder webview URL for the given background style and monitor role.
 ///
 /// The entry filename is selected from `BACKGROUND_STYLE_TO_ENTRY` (kept in sync
@@ -819,11 +967,7 @@ fn reminder_url(
     style: &str,
     is_primary: bool,
 ) -> Result<String, String> {
-    let entry = BACKGROUND_STYLE_TO_ENTRY
-        .iter()
-        .find(|(k, _)| *k == style)
-        .map(|(_, v)| *v)
-        .unwrap_or("reminder-default.html");
+    let entry = entry_for_style(style);
 
     let json = serde_json::to_string(config).map_err(|error| error.to_string())?;
     let config_param = url_encode(&json);

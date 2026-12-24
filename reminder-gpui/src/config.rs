@@ -23,6 +23,8 @@ pub struct Config {
     pub theme: String,
     pub tasks: Vec<Task>,
     pub sound_path: Option<String>,
+    /// Cover every monitor, or only the primary one.
+    pub all_displays: bool,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -50,14 +52,17 @@ impl Default for Config {
             theme: "dark".into(),
             tasks: Vec::new(),
             sound_path: None,
+            all_displays: true,
         }
     }
 }
 
 /// One JSON object per stdout line; the host applies it to its database.
-#[derive(Serialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(tag = "event", rename_all = "camelCase")]
 pub enum Event {
+    /// The windows are open; until this arrives the host may fall back.
+    Ready,
     /// The user skipped the break (`skip_reminder { snoozed: true }`).
     Skipped,
     /// The countdown ran out (`skip_reminder { snoozed: false }`).

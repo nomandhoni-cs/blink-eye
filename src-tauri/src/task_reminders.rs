@@ -574,7 +574,8 @@ fn choose_nudge<'a>(
 
 #[must_use]
 fn has_conflicting_window(app_handle: &AppHandle) -> bool {
-    app_handle.get_webview_window("before_alert").is_some()
+    crate::native_reminder::is_running()
+        || app_handle.get_webview_window("before_alert").is_some()
         || app_handle.get_webview_window("screenSaverWindow").is_some()
         || app_handle.get_webview_window("premium_nudge").is_some()
         || app_handle
@@ -745,6 +746,54 @@ pub async fn complete_task_from_alert(app_handle: AppHandle, task_id: i64) -> Re
         eprintln!("[TaskReminders] Failed to notify todo views: {error}");
     }
     Ok(())
+}
+
+/// One row of the break screen's "today's tasks" card.
+#[derive(Debug, Serialize, FromRow)]
+pub struct BreakTask {
+    id: i64,
+    title: String,
+    reminder_time: Option<String>,
+    #[serde(skip)]
+    deadline: Option<String>,
+}
+
+/// Pending tasks that are undated, due today or overdue, newest first. The same
+/// selection as `TodayTodoTasks.tsx`; the screen shows the first three.
+pub async fn break_tasks(app_data_dir: &std::path::Path) -> Result<Vec<BreakTask>, String> {
+    use std::str::FromStr;
+
+    let url = format!(
+        "sqlite://{}",
+        app_data_dir.join("UserLocalTodoList.db").display()
+    );
+    let options = SqliteConnectOptions::from_str(&url).map_err(|error| error.to_string())?;
+    let pool = SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect_with(options)
+        .await
+        .map_err(|error| error.to_string())?;
+    let tasks = sqlx::query_as::<_, BreakTask>(
+        "SELECT id, title, reminder_time, deadline FROM todos
+         WHERE status != 'done' ORDER BY id DESC",
+    )
+    .fetch_all(&pool)
+    .await
+    .map_err(|error| error.to_string())?;
+
+    let today = Local::now().date_naive();
+    Ok(tasks
+        .into_iter()
+        .filter(|task| is_due(task.deadline.as_deref(), today))
+        .take(20)
+        .collect())
+}
+
+/// An unreadable date counts as undated, as `parseDeadline` does in the webview.
+fn is_due(deadline: Option<&str>, today: NaiveDate) -> bool {
+    deadline
+        .and_then(parse_deadline_day)
+        .map_or(true, |day| day <= today)
 }
 
 #[cfg(test)]

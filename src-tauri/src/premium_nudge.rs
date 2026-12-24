@@ -278,7 +278,8 @@ pub fn labels_conflict<'label>(mut labels: impl Iterator<Item = &'label str>) ->
 /// Check live windows for conflicts with the nudge.
 #[must_use]
 fn has_conflicting_window(app_handle: &AppHandle) -> bool {
-    labels_conflict(app_handle.webview_windows().keys().map(String::as_str))
+    crate::native_reminder::is_running()
+        || labels_conflict(app_handle.webview_windows().keys().map(String::as_str))
 }
 
 /// Read the current nudge eligibility without recording anything.

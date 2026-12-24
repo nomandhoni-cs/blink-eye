@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
 
 type Theme = "dark" | "light" | "system";
 
@@ -29,6 +30,16 @@ export function ThemeProvider({
   const [theme, setTheme] = useState<Theme>(
     () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
   );
+
+  // The native break screen runs outside the webview, so it cannot read
+  // localStorage. Mirror the explicit choice into appconfig.db.
+  useEffect(() => {
+    const stored = localStorage.getItem(storageKey);
+    if (!stored || !("__TAURI_INTERNALS__" in window)) return;
+    invoke("update_reminder_setting", { key: "appTheme", value: stored }).catch(
+      (error) => console.warn("Could not save the theme:", error),
+    );
+  }, [theme, storageKey]);
 
   useEffect(() => {
     const root = window.document.documentElement;

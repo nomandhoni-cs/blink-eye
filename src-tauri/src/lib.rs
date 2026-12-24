@@ -9,6 +9,7 @@ use tokio::sync::mpsc;
 mod app_commands;
 mod crypto;
 mod data_backup;
+mod native_reminder;
 mod premium_nudge;
 mod reminder_scheduler;
 mod screen_time_tracker;
@@ -20,6 +21,7 @@ use crypto::{
     update_reminder_setting,
 };
 use data_backup::{export_user_data, import_user_data};
+pub use native_reminder::run_child_if_requested;
 use premium_nudge::{
     close_premium_nudge, debug_preview_nudge_window, get_premium_nudge_state,
     maybe_show_premium_nudge, open_activate_license, record_premium_nudge_event,

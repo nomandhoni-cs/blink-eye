@@ -30,6 +30,7 @@ import {
   IoLockClosed,
   IoAlarm,
   IoStopwatch,
+  IoSparkles,
 } from "react-icons/io5";
 import { usePremiumFeatures } from "../../contexts/PremiumFeaturesContext";
 import { useAccentColor } from "../../contexts/AccentColorContext";
@@ -127,6 +128,7 @@ const ReminderSettings = () => {
   });
   const [isStrictModeEnabled, setIsStrictModeEnabled] = useState(false);
   const [timerStyle, setTimerStyle] = useState<TimerStyle>("circle");
+  const [isNativeRenderer, setIsNativeRenderer] = useState(false);
   const [snoozesPerSession, setSnoozesPerSession] = useState(3);
   const [snoozesPerDay, setSnoozesPerDay] = useState(10);
   const [isLoading, setIsLoading] = useState(true);
@@ -181,6 +183,11 @@ const ReminderSettings = () => {
         setIsStrictModeEnabled(strictMode);
 
         setTimerStyle(await loadTimerStyle());
+
+        const renderer = await invoke<string | null>("get_config_string", {
+          key: "reminderRenderer",
+        });
+        setIsNativeRenderer(renderer === "native");
       } catch (error) {
         console.error("Failed to load reminder settings:", error);
         toast.error(t("reminderSettings.couldNotLoadSettings"), {
@@ -308,6 +315,23 @@ const ReminderSettings = () => {
     } catch (error) {
       console.error("Failed to update strict mode:", error);
       toast.error(t("reminderSettings.couldNotSaveStrictMode"), {
+        duration: 2000,
+        position: "bottom-right",
+      });
+    }
+  };
+
+  const handleNativeRendererChange = async (checked: boolean) => {
+    try {
+      await invoke("update_reminder_setting", {
+        key: "reminderRenderer",
+        value: checked ? "native" : "webview",
+      });
+      await invoke("refresh_reminder_scheduler_settings");
+      setIsNativeRenderer(checked);
+    } catch (error) {
+      console.error("Failed to update the break screen renderer:", error);
+      toast.error(t("reminderSettings.couldNotSaveNativeRenderer"), {
         duration: 2000,
         position: "bottom-right",
       });
@@ -443,6 +467,25 @@ const ReminderSettings = () => {
             value={timerStyle}
             onChange={handleTimerStyleChange}
             accentColor={accentHex}
+            disabled={isLoading}
+          />
+        </SettingRow>
+      </div>
+
+      <div className="rounded-xl border border-border bg-card">
+        <SettingRow
+          icon={
+            <SettingIconBadge color={accentHex}>
+              <IoSparkles className="size-4" />
+            </SettingIconBadge>
+          }
+          label={t("reminderSettings.nativeRenderer")}
+          description={t("reminderSettings.nativeRendererDesc")}
+        >
+          <Switch
+            id="nativeRenderer"
+            checked={isNativeRenderer}
+            onCheckedChange={handleNativeRendererChange}
             disabled={isLoading}
           />
         </SettingRow>
