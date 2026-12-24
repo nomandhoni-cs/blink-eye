@@ -10,6 +10,7 @@ import { fetchGithubStats } from "@/utils/fetch-github-release";
 import { routing } from "@/i18n/routing";
 import TimerDemo from "@/components/TimerDemo";
 import Command from "@/components/Command";
+import CompanyLogos from "@/components/CompanyLogos";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { SEO } from "@/configs/seo";
@@ -66,6 +67,9 @@ const RootPage = async () => {
 
         {/* Timer Demo */}
         <TimerDemo />
+
+        {/* Where our users work */}
+        <CompanyLogos />
 
         {/* Features */}
         <FeatureGrid />

@@ -334,3 +334,32 @@
   .countdown-digit-in { animation: none; }
   .countdown-digit-out { display: none; }
 }
+
+/* Company logo marquee: still by default, moves only if motion is welcome */
+@keyframes logo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-marquee {
+    animation: logo-marquee 90s linear infinite;
+    will-change: transform;
+  }
+  .logo-marquee-reverse {
+    animation-direction: reverse;
+  }
+  .logo-marquee:hover,
+  .logo-marquee:focus-within,
+  .logo-marquee-paused {
+    animation-play-state: paused;
+  }
+}
+
+/* Tailwind v4 ignores the old --container-* variables, so sections touched the
+   screen edges on small screens. px-* utilities on an element still override. */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}

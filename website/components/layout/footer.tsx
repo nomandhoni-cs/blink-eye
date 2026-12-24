@@ -61,7 +61,7 @@ export const Footer = () => {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-14 sm:pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-2">
 
         {/* TOP CTA SECTION */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-12 mb-12 border-b border-border/50">
@@ -167,9 +167,14 @@ export const Footer = () => {
         </div>
 
         {/* SUB-FOOTER */}
-        <div className="mt-16 pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-6 z-10 relative">
-          <div className="text-sm text-muted-foreground">
-            © {currentYear} Blink Eye. All rights reserved.
+        <div className="mt-12 pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-6 z-10 relative">
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+            <p className="flex items-center gap-2.5 rounded-full border border-border/60 bg-background/60 py-2 pl-4 pr-5 text-sm text-muted-foreground">
+              A product of
+              <img src="/dhoni-labs.svg" alt="Dhoni Labs" width={49} height={24} className="h-6 w-auto dark:hidden" />
+              <img src="/dhoni-labs-white.svg" alt="Dhoni Labs" width={49} height={24} className="hidden h-6 w-auto dark:block" />
+            </p>
+            <span className="text-sm text-muted-foreground">© {currentYear} All rights reserved.</span>
           </div>
 
           <div className="flex items-center gap-5">
@@ -214,7 +219,7 @@ export const Footer = () => {
 
         {/* GIANT WATERMARK TEXT */}
         <div
-          className="relative mt-12 flex justify-center pointer-events-none select-none overflow-visible pb-2 sm:pb-4"
+          className="relative mt-6 flex justify-center pointer-events-none select-none overflow-visible"
           aria-hidden="true"
         >
           {/* soft glow layer */}
