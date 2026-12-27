@@ -11,7 +11,7 @@ changing the behavior.
    “Ready?” splash/loading phase.
 2. **First Escape press** shows a hint toast —
    “Press Escape again to skip this break” — and arms the shortcut for
-   **2.5 seconds** (`ESCAPE_SKIP_WINDOW_MS` in
+   **1.5 seconds** (`ESCAPE_SKIP_WINDOW_MS` in
    `src/components/reminder/ReminderOverlay.tsx`).
 3. **Second Escape press within the window** skips the break by calling
    the exact same code path as the skip button
@@ -21,6 +21,19 @@ changing the behavior.
    therefore identical to clicking the button.
 4. If the window expires, the shortcut disarms silently and the hint
    toast dismisses itself.
+
+## On-screen affordance
+
+Discoverability comes from a small round **keyboard-icon button sitting
+beside the “Skip this Time” button**, rendered only where skipping is
+allowed (same gate as the button itself, on every skin). It carries the
+localized tooltip/aria-label `reminderOverlay.escapeShortcut`
+(“Escape shortcut: press Escape twice to skip”). Clicking it runs the
+identical arm/confirm cycle as the Escape key — first click arms and
+shows the hint toast, a second click (or an Escape press) inside the
+window confirms. This keeps the hint associated with the action it
+modifies, like shortcut hints on desktop buttons, without adding text
+clutter to the calm reminder layouts.
 
 ## Permissions — the shortcut must never bypass the button
 

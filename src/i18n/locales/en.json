@@ -877,7 +877,8 @@
     "skipThisTime": "Skip this Time",
     "snoozeLimit": "Snooze limit reached for this session or today.",
     "updateAvailable": "Update available!",
-    "pressEscapeAgain": "Press Escape again to skip this break"
+    "pressEscapeAgain": "Press Escape again to skip this break",
+    "escapeShortcut": "Escape shortcut: press Escape twice to skip"
   },
   "tray": {
     "dashboard": "Dashboard",

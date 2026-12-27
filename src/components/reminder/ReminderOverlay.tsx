@@ -1,4 +1,4 @@
-import React, { lazy, useEffect, useRef, useState } from "react";
+import React, { lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getCurrentWebviewWindow, WebviewWindow } from "@tauri-apps/api/webviewWindow";
 import toast, { Toaster } from "react-hot-toast";
@@ -8,7 +8,7 @@ import { Progress } from "../ui/progress";
 import CurrentTime from "../CurrentTime";
 import ScreenOnTime from "../ScreenOnTime";
 import { Button } from "../ui/button";
-import { ChevronsRight, CloudDownload } from "lucide-react";
+import { ChevronsRight, CloudDownload, Keyboard } from "lucide-react";
 import { CountdownNumerals } from "./CountdownNumerals";
 import { EdgeDialTimer } from "./EdgeDialTimer";
 import { VerticalBarTimer } from "./VerticalBarTimer";
@@ -37,7 +37,7 @@ const TodayTodoTasks = lazy(() =>
 );
 
 /** Double-Escape skip: second press must land within this window. */
-const ESCAPE_SKIP_WINDOW_MS = 2500;
+const ESCAPE_SKIP_WINDOW_MS = 1500;
 const ESCAPE_HINT_ID = "escape-skip-hint";
 
 type WindowConfig = {
@@ -139,17 +139,53 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
     finishBreakRef.current = finishBreak;
   });
 
+  const disarmEscape = useCallback(() => {
+    if (escapeTimerRef.current !== null) {
+      window.clearTimeout(escapeTimerRef.current);
+      escapeTimerRef.current = null;
+    }
+    escapeArmedRef.current = false;
+    toast.dismiss(ESCAPE_HINT_ID);
+  }, []);
+
+  const armEscape = useCallback(() => {
+    if (escapeTimerRef.current !== null) {
+      window.clearTimeout(escapeTimerRef.current);
+    }
+    escapeArmedRef.current = true;
+    toast(t("reminderOverlay.pressEscapeAgain"), {
+      id: ESCAPE_HINT_ID,
+      duration: ESCAPE_SKIP_WINDOW_MS,
+      position: "bottom-center",
+      style: {
+        background: "rgba(20, 20, 24, 0.92)",
+        color: "#fff",
+        fontFamily: '"Quicksand Variable", "Quicksand", sans-serif',
+        fontWeight: 600,
+      },
+    });
+    escapeTimerRef.current = window.setTimeout(
+      disarmEscape,
+      ESCAPE_SKIP_WINDOW_MS,
+    );
+  }, [t, disarmEscape]);
+
+  // Shared by the Escape key and the keyboard icon button beside Skip:
+  // first activation arms + shows the hint, second activation inside the
+  // window confirms the skip through the normal finish path.
+  const activateEscapeSkip = useCallback(() => {
+    if (!countdownStarted || finishingRef.current) return;
+    if (escapeArmedRef.current) {
+      finishingRef.current = true;
+      disarmEscape();
+      void finishBreakRef.current(true);
+      return;
+    }
+    armEscape();
+  }, [countdownStarted, armEscape, disarmEscape]);
+
   useEffect(() => {
     if (!countdownStarted || isStrictMode || !canSnooze) return;
-
-    const disarm = () => {
-      if (escapeTimerRef.current !== null) {
-        window.clearTimeout(escapeTimerRef.current);
-        escapeTimerRef.current = null;
-      }
-      escapeArmedRef.current = false;
-      toast.dismiss(ESCAPE_HINT_ID);
-    };
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (
@@ -157,33 +193,11 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
         event.repeat ||
         event.metaKey ||
         event.ctrlKey ||
-        event.altKey ||
-        finishingRef.current
+        event.altKey
       ) {
         return;
       }
-      if (escapeArmedRef.current) {
-        finishingRef.current = true;
-        disarm();
-        void finishBreakRef.current(true);
-        return;
-      }
-      escapeArmedRef.current = true;
-      toast(t("reminderOverlay.pressEscapeAgain"), {
-        id: ESCAPE_HINT_ID,
-        duration: ESCAPE_SKIP_WINDOW_MS,
-        position: "bottom-center",
-        style: {
-          background: "rgba(20, 20, 24, 0.92)",
-          color: "#fff",
-          fontFamily: '"Quicksand Variable", "Quicksand", sans-serif',
-          fontWeight: 600,
-        },
-      });
-      escapeTimerRef.current = window.setTimeout(
-        disarm,
-        ESCAPE_SKIP_WINDOW_MS,
-      );
+      activateEscapeSkip();
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -195,7 +209,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
       }
       toast.dismiss(ESCAPE_HINT_ID);
     };
-  }, [countdownStarted, isStrictMode, canSnooze, t]);
+  }, [countdownStarted, isStrictMode, canSnooze, activateEscapeSkip]);
 
   useEffect(() => {
     const load = async () => {
@@ -313,16 +327,38 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
   const clockLastSecond =
     lastSecond === undefined ? undefined : formatClock(lastSecond);
 
-  const glassSkipButton = !isStrictMode && canSnooze && (
-    <Button
-      onClick={handleSnooze}
-      variant="outline"
-      style={{ animationDelay: "420ms" }}
-      className="countdown-font reminder-rise mt-[clamp(1.25rem,3vmin,2rem)] rounded-full border border-white/20 bg-white/5 px-5 text-sm opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
+  // Keyboard-shortcut affordance beside Skip: a small round keyboard-icon
+  // button. Clicking it runs the same arm/confirm cycle as pressing
+  // Escape (first click arms + shows the hint, second click — or Escape
+  // itself — inside the window skips). Only rendered where skipping is
+  // allowed, next to the skip button it belongs to.
+  const escapeShortcutButton = (
+    <button
+      type="button"
+      onClick={activateEscapeSkip}
+      aria-label={t("reminderOverlay.escapeShortcut")}
+      title={t("reminderOverlay.escapeShortcut")}
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
     >
-      <ChevronsRight className="mr-1 h-4 w-4" />
-      {t("reminderOverlay.skipThisTime")}
-    </Button>
+      <Keyboard className="h-4 w-4" />
+    </button>
+  );
+
+  const glassSkipButton = !isStrictMode && canSnooze && (
+    <div
+      className="reminder-rise mt-[clamp(1.25rem,3vmin,2rem)] flex items-center gap-2"
+      style={{ animationDelay: "420ms" }}
+    >
+      <Button
+        onClick={handleSnooze}
+        variant="outline"
+        className="countdown-font rounded-full border border-white/20 bg-white/5 px-5 text-sm opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
+      >
+        <ChevronsRight className="mr-1 h-4 w-4" />
+        {t("reminderOverlay.skipThisTime")}
+      </Button>
+      {escapeShortcutButton}
+    </div>
   );
 
   // Every countdown size is derived from the live viewport, so the same
@@ -408,7 +444,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             <div className="mt-[clamp(2rem,6vmin,4rem)]">{messageBlock}</div>
             {!isStrictMode && canSnooze && (
               <div
-                className="reminder-rise mt-[clamp(1.75rem,5.5vmin,3.5rem)]"
+                className="reminder-rise mt-[clamp(1.75rem,5.5vmin,3.5rem)] flex items-center gap-2"
                 style={{ animationDelay: "280ms" }}
               >
                 <Button
@@ -425,7 +461,8 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
                     <path d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z" />
                   </svg>
                 </Button>
-              </div>
+                  {escapeShortcutButton}
+                </div>
             )}
             {metaRow("center", "mt-[clamp(1.5rem,5vmin,3.25rem)]", "420ms")}
           </div>
