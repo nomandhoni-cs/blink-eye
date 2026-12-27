@@ -504,12 +504,18 @@
   0%, 100% { opacity: 0.45; }
   50% { opacity: 0.85; }
 }
-@supports (background-clip: text) {
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
   @supports (color: color-mix(in srgb, red, blue)) {
     .escape-hint-shimmer {
       /* Gradient alpha carries the visibility here, so the element
          opacity must reset to 1 — stacking 0.55 on top of the 45%
-         dim stops made the hint nearly invisible. */
+         dim stops made the hint nearly invisible.
+         IMPORTANT: do NOT add `color: transparent` here — the gradient
+         stops use currentColor, which would then resolve to transparent
+         and the hint would render completely invisible (this was the
+         actual bug: the text never painted at all). The glyph fill is
+         hidden via -webkit-text-fill-color instead, leaving `color`
+         inherited so currentColor is the real text color. */
       opacity: 1;
       background-image: linear-gradient(
         110deg,
@@ -521,7 +527,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      color: transparent;
       animation: escape-hint-shimmer 2.8s ease-in-out infinite;
     }
   }
