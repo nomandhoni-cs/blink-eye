@@ -268,12 +268,16 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
   // One shared meta row (current time • screen-on time) for every skin, so
   // type, spacing and separator treatment stay identical everywhere. The
   // vertical skin aligns it to the start of its side column.
-  const metaRow = (align: "center" | "start" = "center", className = "") => (
+  const metaRow = (
+    align: "center" | "start" = "center",
+    className = "",
+    delay = "280ms",
+  ) => (
     <div
       className={`reminder-rise flex flex-wrap items-center gap-x-[clamp(0.75rem,1.8vmin,1.25rem)] gap-y-1 countdown-font opacity-55 ${
         align === "center" ? "justify-center" : "justify-start"
       } ${className}`}
-      style={{ fontSize: metaFontSize, fontWeight: 500, animationDelay: "280ms" }}
+      style={{ fontSize: metaFontSize, fontWeight: 500, animationDelay: delay }}
     >
       <CurrentTime />
       <span className="h-[0.32em] w-[0.32em] shrink-0 rounded-full bg-black/40 dark:bg-white/40" />
@@ -290,77 +294,63 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
     </p>
   );
 
-  const controlsBlock = (skipButton: React.ReactNode) => (
-    <div className="flex flex-col items-center">
-      {metaRow("center")}
-      {skipButton}
-    </div>
-  );
-
-  // Bar uses a three-section composition — timer (top), message
-  // (middle), controls (bottom) — so it keeps the same calm, uncrowded
-  // layout from a 1366x768 laptop up to the largest displays: the timer
-  // centers in its own zone instead of competing with the text, and
-  // zones shrink/grow with the viewport. (Dial and circle have their own
-  // reference-based placements below; vertical is a side triptych.)
-  const threeSection = (timer: React.ReactNode, controls: React.ReactNode) => (
-    <div className="grid h-full w-full grid-rows-[minmax(0,1.15fr)_auto_minmax(0,0.65fr)]">
-      <div className="flex min-h-0 items-center justify-center">{timer}</div>
-      <div className="flex items-center justify-center px-4">{messageBlock}</div>
-      <div className="flex min-h-0 flex-col items-center justify-center">
-        {controls}
-      </div>
-    </div>
-  );
-
   const renderTimer = () => {
     switch (timerStyle) {
       case "bar":
-        return threeSection(
-          <div className="reminder-pop flex flex-col items-center">
-            <div
-              className="flex items-end"
-              style={{ fontSize: digitSize.bar }}
-            >
-              <CountdownNumerals
-                value={paddedTime}
-                previous={paddedLastSecond}
-              />
-              <span
-                className="ml-[0.08em] countdown-font opacity-70"
-                style={{ fontSize: "0.24em", marginBottom: "0.34em" }}
+        // Reference cluster: digits with the "s" suffix, red progress bar
+        // directly beneath, message, skip button, then the time row —
+        // one tight centered group (gaps ≈5-6% of the short side), like
+        // dial's composition rather than a spread across the screen.
+        return (
+          <div className="flex h-full w-full flex-col items-center justify-center px-4">
+            <div className="reminder-pop flex flex-col items-center">
+              <div
+                className="flex items-end"
+                style={{ fontSize: digitSize.bar }}
               >
-                s
-              </span>
-            </div>
-            <div className="mt-[clamp(0.75rem,2vmin,1.25rem)] w-[min(20rem,50vw)]">
-              <Progress value={progressPercentage} />
-            </div>
-          </div>,
-          controlsBlock(
-            !isStrictMode &&
-              canSnooze && (
-                <div
-                  className="reminder-rise mt-[clamp(1.25rem,3vmin,2rem)]"
-                  style={{ animationDelay: "420ms" }}
+                <CountdownNumerals
+                  value={paddedTime}
+                  previous={paddedLastSecond}
+                />
+                <span
+                  className="ml-[0.08em] countdown-font opacity-70"
+                  style={{ fontSize: "0.24em", marginBottom: "0.34em" }}
                 >
-                  <Button
-                    onClick={handleSnooze}
-                    className="countdown-font flex transform items-center rounded-full bg-[#FE4C55] px-5 text-sm transition-transform hover:scale-105 hover:bg-[#e9464e]"
+                  s
+                </span>
+              </div>
+              <div className="mt-[clamp(0.5rem,1.2vmin,1rem)] w-[min(26rem,55vw)]">
+                <Progress
+                  value={progressPercentage}
+                  className="h-[clamp(0.75rem,1.6vmin,1.25rem)] bg-black/20 [&_[data-slot=progress-indicator]]:bg-[#FE4C55] dark:bg-white/15"
+                />
+              </div>
+            </div>
+
+            <div className="mt-[clamp(2rem,6vmin,4rem)]">{messageBlock}</div>
+            {!isStrictMode && canSnooze && (
+              <div
+                className="reminder-rise mt-[clamp(1.75rem,5.5vmin,3.5rem)]"
+                style={{ animationDelay: "280ms" }}
+              >
+                <Button
+                  onClick={handleSnooze}
+                  className="countdown-font flex transform items-center rounded-full bg-[#FE4C55] px-5 text-sm transition-transform hover:scale-105 hover:bg-[#e9464e]"
+                >
+                  <span>{t("reminderOverlay.skipThisTime")}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-4 w-4"
                   >
-                    <span>{t("reminderOverlay.skipThisTime")}</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="h-4 w-4"
-                    >
-                      <path d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z" />
-                    </svg>
-                  </Button>
-                </div>
-              ),
-          ),
+                    <path d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z" />
+                  </svg>
+                </Button>
+              </div>
+            )}
+            {metaRow("center", "mt-[clamp(1.5rem,5vmin,3.25rem)]", "420ms")}
+          </div>
         );
 
       case "dial":
@@ -503,7 +493,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
         {isLoading ? (
           <div
             className="countdown-font reminder-pop tracking-tight"
-            style={{ fontSize: splashFontSize }}
+            style={{ fontSize: splashFontSize, fontWeight: 700 }}
           >
             Ready?
           </div>

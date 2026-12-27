@@ -146,7 +146,7 @@ export function dialDigitSize(width: number, height: number): string {
   // ticks keep clear air around the digits on any aspect ratio.
   const byWidth = (width * 0.62) / CLOCK_WIDTH_EM;
   const byHeight = height * 0.3;
-  return `clamp(1.75rem, ${Math.min(preferred, byWidth, byHeight)}px, 24rem)`;
+  return `clamp(1.75rem, ${Math.min(preferred, byWidth, byHeight)}px, 28rem)`;
 }
 
 /** Digits for the vertical timer, sitting beside the draining bar. */
@@ -172,13 +172,13 @@ export function barDigitSize(
   glyphs = 2,
 ): string {
   const vmin = Math.min(width, height);
-  const preferred = vmin * 0.175;
+  const preferred = vmin * 0.2;
   // Digits plus the small "s" suffix stay within half the viewport width,
   // so a Pomodoro-length break (`300`) shrinks instead of overflowing.
   const stringEm = glyphs * DIGIT_ADV_EM + 0.45;
   const byWidth = (width * 0.52) / stringEm;
-  const byHeight = height * 0.27;
-  return `clamp(2rem, ${Math.min(preferred, byWidth, byHeight)}px, 18rem)`;
+  const byHeight = height * 0.3;
+  return `clamp(2rem, ${Math.min(preferred, byWidth, byHeight)}px, 24rem)`;
 }
 
 /**
@@ -193,7 +193,7 @@ export function barDigitSize(
 export function circleRingSize(width: number, height: number): number {
   const vmin = Math.min(width, height);
   return Math.round(
-    Math.min(vmin * 0.3, width * 0.52, height * 0.4, 520),
+    Math.min(vmin * 0.3, width * 0.52, height * 0.4, 640),
   );
 }
 
@@ -209,7 +209,7 @@ export function circleDigitSize(
   const preferred = ring * 0.4;
   const byWidth = (ring * 0.82) / (glyphs * DIGIT_ADV_EM);
   const byHeight = height * 0.17;
-  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 13rem)`;
+  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 16rem)`;
 }
 
 /** The "Ready?" splash shown while the overlay loads. Deliberately giant:
@@ -217,14 +217,14 @@ export function circleDigitSize(
 export function splashSize(width: number, height: number): string {
   const preferred = Math.min(width, height) * 0.16;
   const cap = Math.min(width * 0.6, height * 0.4);
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
+  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 16rem)`;
 }
 
 /** Reminder message under the timer; long copy stays readable on any screen. */
 export function messageSize(width: number, height: number): string {
   const preferred = Math.min(width, height) * 0.036;
   const cap = Math.min(width * 0.04, height * 0.06);
-  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 3rem)`;
+  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 3.75rem)`;
 }
 
 /** Current-time / screen-on-time row: well below the message in size (and
@@ -233,5 +233,5 @@ export function messageSize(width: number, height: number): string {
 export function metaSize(width: number, height: number): string {
   const preferred = Math.min(width, height) * 0.0165;
   const cap = Math.min(width * 0.016, height * 0.028);
-  return `clamp(0.875rem, ${Math.min(preferred, cap)}px, 1.25rem)`;
+  return `clamp(0.875rem, ${Math.min(preferred, cap)}px, 1.5rem)`;
 }
