@@ -239,11 +239,10 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
     <Button
       onClick={handleSnooze}
       variant="outline"
-      size="lg"
       style={{ animationDelay: "420ms" }}
-      className="countdown-font reminder-rise mt-[clamp(1.5rem,4vmin,2.75rem)] h-11 rounded-full border border-white/20 bg-white/5 px-6 text-base opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
+      className="countdown-font reminder-rise mt-[clamp(1.25rem,3vmin,2rem)] rounded-full border border-white/20 bg-white/5 px-5 text-sm opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
     >
-      <ChevronsRight className="mr-1 h-5 w-5" />
+      <ChevronsRight className="mr-1 h-4 w-4" />
       {t("reminderOverlay.skipThisTime")}
     </Button>
   );
@@ -342,20 +341,19 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             !isStrictMode &&
               canSnooze && (
                 <div
-                  className="reminder-rise mt-[clamp(1.5rem,4vmin,2.75rem)]"
+                  className="reminder-rise mt-[clamp(1.25rem,3vmin,2rem)]"
                   style={{ animationDelay: "420ms" }}
                 >
                   <Button
                     onClick={handleSnooze}
-                    size="lg"
-                    className="countdown-font flex transform items-center rounded-full bg-[#FE4C55] px-7 text-base transition-transform hover:scale-105 hover:bg-[#e9464e]"
+                    className="countdown-font flex transform items-center rounded-full bg-[#FE4C55] px-5 text-sm transition-transform hover:scale-105 hover:bg-[#e9464e]"
                   >
                     <span>{t("reminderOverlay.skipThisTime")}</span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="h-5 w-5"
+                      className="h-4 w-4"
                     >
                       <path d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z" />
                     </svg>
@@ -392,7 +390,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
               <div className="flex items-center justify-center px-4">
                 {messageBlock}
               </div>
-              <div className="flex min-h-0 flex-col items-center justify-end pb-[clamp(1.5rem,5vh,3.5rem)]">
+              <div className="flex min-h-0 flex-col items-center justify-end pb-[clamp(2.25rem,8vh,5rem)]">
                 {glassSkipButton}
                 {metaRow("center", "mt-[clamp(0.75rem,2vh,1.25rem)]")}
               </div>
