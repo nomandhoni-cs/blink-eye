@@ -8,7 +8,7 @@ import { Progress } from "../ui/progress";
 import CurrentTime from "../CurrentTime";
 import ScreenOnTime from "../ScreenOnTime";
 import { Button } from "../ui/button";
-import { ChevronsRight, CloudDownload, Lock } from "lucide-react";
+import { ChevronsRight, CloudDownload, FastForward, Hourglass, Lock } from "lucide-react";
 import { CountdownNumerals } from "./CountdownNumerals";
 import { EdgeDialTimer } from "./EdgeDialTimer";
 import { VerticalBarTimer } from "./VerticalBarTimer";
@@ -78,6 +78,12 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [countdownStarted, setCountdownStarted] = useState<boolean>(false);
   const [canSnooze, setCanSnooze] = useState(true);
+  const [skipStats, setSkipStats] = useState<{
+    snoozesSession: number;
+    snoozesAllowedPerSession: number;
+    snoozesToday: number;
+    snoozesAllowedPerDay: number;
+  } | null>(null);
   const { width: vw, height: vh } = useViewportSize();
 
   const finishBreak = async (snoozed: boolean) => {
@@ -321,8 +327,15 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
           });
         }
 
-        const stats = await invoke<{ canSnooze: boolean }>("get_break_stats");
+        const stats = await invoke<{
+          canSnooze: boolean;
+          snoozesSession: number;
+          snoozesAllowedPerSession: number;
+          snoozesToday: number;
+          snoozesAllowedPerDay: number;
+        }>("get_break_stats");
         setCanSnooze(stats.canSnooze);
+        setSkipStats(stats);
       } catch (error) {
         console.error("[ReminderOverlay] failed to load settings:", error);
       } finally {
@@ -443,6 +456,18 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
   // One shared meta row (current time • screen-on time) for every skin, so
   // type, spacing and separator treatment stay identical everywhere. The
   // vertical skin aligns it to the start of its side column.
+  const finiteSkipsRemaining = [
+    skipStats && skipStats.snoozesAllowedPerSession > 0
+      ? skipStats.snoozesAllowedPerSession - skipStats.snoozesSession
+      : null,
+    skipStats && skipStats.snoozesAllowedPerDay > 0
+      ? skipStats.snoozesAllowedPerDay - skipStats.snoozesToday
+      : null,
+  ].filter((v): v is number => v !== null);
+  const skipsRemaining = finiteSkipsRemaining.length
+    ? Math.max(0, Math.min(...finiteSkipsRemaining))
+    : null;
+
   const metaRow = (
     align: "center" | "start" = "center",
     className = "",
@@ -454,16 +479,57 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
       } ${className}`}
       style={{ fontSize: metaFontSize, fontWeight: 500, animationDelay: delay }}
     >
-      {/* Discoverability for double-Escape: a small shimmering hint just
-          above the time row, shown only while skipping is allowed
-          (hidden in Strict Mode / snooze-exhausted, like the button). */}
+      {/* Discoverability for double-Escape, just above the time row:
+          one quiet static line in three parts split by vertical
+          separators — the Esc hint, skips used this session, and skips
+          remaining — all in the same small type. Shown only while
+          skipping is allowed (hidden in Strict Mode /
+          snooze-exhausted, like the button). */}
       {countdownStarted && !isStrictMode && canSnooze && (
-        <p
-          className="escape-hint-shimmer mb-[0.8em] text-center"
-          style={{ fontSize: "0.8em", letterSpacing: "0.04em" }}
+        <div
+          className={`mb-[0.9em] flex flex-wrap items-center gap-x-[0.8em] gap-y-1 opacity-70 ${
+            align === "center" ? "justify-center" : "justify-start"
+          }`}
+          style={{
+            fontSize: "0.85em",
+            fontWeight: 600,
+            letterSpacing: "0.01em",
+          }}
         >
-          {t("reminderOverlay.escapeHintShort")}
-        </p>
+          <span>{t("reminderOverlay.escapeHintShort")}</span>
+          {skipStats && (
+            <>
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1.05em] w-px shrink-0 bg-current opacity-30"
+              />
+              <span className="inline-flex items-center gap-[0.35em]">
+                <FastForward
+                  className="h-[1.05em] w-[1.05em] shrink-0"
+                  aria-hidden="true"
+                />
+                {t("reminderOverlay.skipsDoneThisSession", {
+                  count: skipStats.snoozesSession,
+                })}
+              </span>
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1.05em] w-px shrink-0 bg-current opacity-30"
+              />
+              <span className="inline-flex items-center gap-[0.35em]">
+                <Hourglass
+                  className="h-[1em] w-[1em] shrink-0"
+                  aria-hidden="true"
+                />
+                {skipsRemaining === null
+                  ? t("reminderOverlay.skipsUnlimited")
+                  : t("reminderOverlay.skipsLeft", {
+                      count: skipsRemaining,
+                    })}
+              </span>
+            </>
+          )}
+        </div>
       )}
       <div
         className={`flex flex-wrap items-center gap-x-[clamp(0.75rem,1.8vmin,1.25rem)] gap-y-1 opacity-55 ${

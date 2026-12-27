@@ -879,6 +879,9 @@
     "updateAvailable": "Update available!",
     "pressEscapeAgain": "Press Escape again to skip this break",
     "escapeHintShort": "Press Esc twice to skip",
+    "skipsDoneThisSession": "{{count}} skipped this session",
+    "skipsLeft": "{{count}} left",
+    "skipsUnlimited": "Unlimited left",
     "lockScreen": "Lock screen",
     "pressLockAgain": "Click lock again to lock your screen",
     "lockScreenFailed": "Couldn't lock the screen on this device"

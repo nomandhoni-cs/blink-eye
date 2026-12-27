@@ -496,50 +496,10 @@
 .reminder-rise {
   animation: reminder-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
-.escape-hint-shimmer {
-  opacity: 0.55;
-  animation: escape-hint-pulse 2.8s ease-in-out infinite;
-}
-@keyframes escape-hint-pulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 0.85; }
-}
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  @supports (color: color-mix(in srgb, red, blue)) {
-    .escape-hint-shimmer {
-      /* Gradient alpha carries the visibility here, so the element
-         opacity must reset to 1 — stacking 0.55 on top of the 45%
-         dim stops made the hint nearly invisible.
-         IMPORTANT: do NOT add `color: transparent` here — the gradient
-         stops use currentColor, which would then resolve to transparent
-         and the hint would render completely invisible (this was the
-         actual bug: the text never painted at all). The glyph fill is
-         hidden via -webkit-text-fill-color instead, leaving `color`
-         inherited so currentColor is the real text color. */
-      opacity: 1;
-      background-image: linear-gradient(
-        110deg,
-        color-mix(in srgb, currentColor 45%, transparent 55%) 30%,
-        color-mix(in srgb, currentColor 100%, transparent 0%) 50%,
-        color-mix(in srgb, currentColor 45%, transparent 55%) 70%
-      );
-      background-size: 200% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: escape-hint-shimmer 2.8s ease-in-out infinite;
-    }
-  }
-}
-@keyframes escape-hint-shimmer {
-  from { background-position: 100% 0; }
-  to { background-position: 0% 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   .countdown-digit-in { animation: none; }
   .countdown-digit-out { display: none; }
   .reminder-pop, .reminder-rise { animation: none; }
-  .escape-hint-shimmer { animation: none; }
 }
 
 /* Premium nudge: the logo blinks now and then. */
