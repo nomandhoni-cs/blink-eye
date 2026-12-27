@@ -449,14 +449,31 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
     delay = "280ms",
   ) => (
     <div
-      className={`reminder-rise flex flex-wrap items-center gap-x-[clamp(0.75rem,1.8vmin,1.25rem)] gap-y-1 countdown-font opacity-55 ${
-        align === "center" ? "justify-center" : "justify-start"
+      className={`reminder-rise countdown-font flex flex-col ${
+        align === "center" ? "items-center" : "items-start"
       } ${className}`}
       style={{ fontSize: metaFontSize, fontWeight: 500, animationDelay: delay }}
     >
-      <CurrentTime />
-      <span className="h-[0.32em] w-[0.32em] shrink-0 rounded-full bg-black/40 dark:bg-white/40" />
-      <ScreenOnTime timeCount={screenTime} />
+      {/* Discoverability for double-Escape: a small shimmering hint just
+          above the time row, shown only while skipping is allowed
+          (hidden in Strict Mode / snooze-exhausted, like the button). */}
+      {countdownStarted && !isStrictMode && canSnooze && (
+        <p
+          className="escape-hint-shimmer mb-[0.8em] text-center"
+          style={{ fontSize: "0.72em", letterSpacing: "0.04em" }}
+        >
+          {t("reminderOverlay.escapeHintShort")}
+        </p>
+      )}
+      <div
+        className={`flex flex-wrap items-center gap-x-[clamp(0.75rem,1.8vmin,1.25rem)] gap-y-1 opacity-55 ${
+          align === "center" ? "justify-center" : "justify-start"
+        }`}
+      >
+        <CurrentTime />
+        <span className="h-[0.32em] w-[0.32em] shrink-0 rounded-full bg-black/40 dark:bg-white/40" />
+        <ScreenOnTime timeCount={screenTime} />
+      </div>
     </div>
   );
 

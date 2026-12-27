@@ -24,12 +24,17 @@ changing the behavior.
 
 ## On-screen affordance
 
-Deliberately none. There is no button for this shortcut: the keyboard
-icon that briefly sat beside “Skip this Time” was removed in favor of a
-lock-screen button in that spot (see [lock-screen.md](lock-screen.md)),
-and the calm reminder layouts should not carry keyboard chrome. The
-shortcut explains itself the moment it is used — the first Escape press
-shows the hint toast.
+A small, quiet hint sits **directly above the current-time /
+screen-on-time row** on every skin: “Press Esc twice to skip”
+(`reminderOverlay.escapeHintShort`), rendered at 0.72× the time-row
+size with a subtle shimmer (a slow gradient sweep where supported, a
+gentle opacity pulse otherwise; completely static under
+`prefers-reduced-motion`). It is shown **only while skipping is
+allowed** (`countdownStarted && !isStrictMode && canSnooze`) — in
+Strict Mode, or once snoozes are exhausted, it does not render at all,
+exactly like the Skip button. There is intentionally no keyboard
+button for this shortcut; the button beside Skip is the lock-screen
+action (see [lock-screen.md](lock-screen.md)).
 
 ## Permissions — the shortcut must never bypass the button
 
