@@ -8,7 +8,7 @@ import { Progress } from "../ui/progress";
 import CurrentTime from "../CurrentTime";
 import ScreenOnTime from "../ScreenOnTime";
 import { Button } from "../ui/button";
-import { ChevronsRight, CloudDownload, Keyboard } from "lucide-react";
+import { ChevronsRight, CloudDownload, Lock } from "lucide-react";
 import { CountdownNumerals } from "./CountdownNumerals";
 import { EdgeDialTimer } from "./EdgeDialTimer";
 import { VerticalBarTimer } from "./VerticalBarTimer";
@@ -39,6 +39,8 @@ const TodayTodoTasks = lazy(() =>
 /** Double-Escape skip: second press must land within this window. */
 const ESCAPE_SKIP_WINDOW_MS = 1500;
 const ESCAPE_HINT_ID = "escape-skip-hint";
+const LOCK_CONFIRM_WINDOW_MS = 1500;
+const LOCK_HINT_ID = "lock-screen-hint";
 
 type WindowConfig = {
   reminderText?: string;
@@ -211,6 +213,61 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
     };
   }, [countdownStarted, isStrictMode, canSnooze, activateEscapeSkip]);
 
+  // Lock-screen button beside Skip — see docs/lock-screen.md. Unlike the
+  // Escape shortcut, locking is NOT gated by Strict Mode / snooze rules:
+  // locking the screen respects the break instead of escaping it, so it
+  // stays available whenever a break is running. Same two-step confirm
+  // shape (first click arms + hints, second click inside the window
+  // locks), but with fully separate state — Escape never confirms a lock
+  // and the lock button never skips.
+  const lockArmedRef = useRef(false);
+  const lockTimerRef = useRef<number | null>(null);
+  const lockInFlightRef = useRef(false);
+
+  const disarmLock = useCallback(() => {
+    if (lockTimerRef.current !== null) {
+      window.clearTimeout(lockTimerRef.current);
+      lockTimerRef.current = null;
+    }
+    lockArmedRef.current = false;
+    toast.dismiss(LOCK_HINT_ID);
+  }, []);
+
+  const activateLockScreen = useCallback(async () => {
+    if (!countdownStarted || lockInFlightRef.current) return;
+    if (lockArmedRef.current) {
+      lockInFlightRef.current = true;
+      disarmLock();
+      try {
+        await invoke("lock_screen");
+      } catch (error) {
+        console.error("[ReminderOverlay] lock_screen failed:", error);
+        toast.error(t("reminderOverlay.lockScreenFailed"), {
+          duration: 3000,
+        });
+      } finally {
+        lockInFlightRef.current = false;
+      }
+      return;
+    }
+    lockArmedRef.current = true;
+    toast(t("reminderOverlay.pressLockAgain"), {
+      id: LOCK_HINT_ID,
+      duration: LOCK_CONFIRM_WINDOW_MS,
+      position: "bottom-center",
+      style: {
+        background: "rgba(20, 20, 24, 0.92)",
+        color: "#fff",
+        fontFamily: '"Quicksand Variable", "Quicksand", sans-serif',
+        fontWeight: 600,
+      },
+    });
+    lockTimerRef.current = window.setTimeout(
+      disarmLock,
+      LOCK_CONFIRM_WINDOW_MS,
+    );
+  }, [countdownStarted, disarmLock, t]);
+
   useEffect(() => {
     const load = async () => {
       try {
@@ -327,37 +384,41 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
   const clockLastSecond =
     lastSecond === undefined ? undefined : formatClock(lastSecond);
 
-  // Keyboard-shortcut affordance beside Skip: a small round keyboard-icon
-  // button. Clicking it runs the same arm/confirm cycle as pressing
-  // Escape (first click arms + shows the hint, second click — or Escape
-  // itself — inside the window skips). Only rendered where skipping is
-  // allowed, next to the skip button it belongs to.
-  const escapeShortcutButton = (
+  // Lock button beside Skip (see docs/lock-screen.md): clicking it runs
+  // the two-step arm/confirm cycle that locks the OS screen. It is
+  // always part of the skip row during a running break — even in Strict
+  // Mode, where the skip button itself is hidden — because locking
+  // respects the break instead of escaping it.
+  const lockButton = (
     <button
       type="button"
-      onClick={activateEscapeSkip}
-      aria-label={t("reminderOverlay.escapeShortcut")}
-      title={t("reminderOverlay.escapeShortcut")}
+      onClick={() => void activateLockScreen()}
+      aria-label={t("reminderOverlay.lockScreen")}
+      title={t("reminderOverlay.lockScreen")}
       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
     >
-      <Keyboard className="h-4 w-4" />
+      <Lock className="h-4 w-4" />
     </button>
   );
 
-  const glassSkipButton = !isStrictMode && canSnooze && (
+  const glassSkipButtonOnly = !isStrictMode && canSnooze && (
+    <Button
+      onClick={handleSnooze}
+      variant="outline"
+      className="countdown-font rounded-full border border-white/20 bg-white/5 px-5 text-sm opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
+    >
+      <ChevronsRight className="mr-1 h-4 w-4" />
+      {t("reminderOverlay.skipThisTime")}
+    </Button>
+  );
+
+  const skipRow = (
     <div
       className="reminder-rise mt-[clamp(1.25rem,3vmin,2rem)] flex items-center gap-2"
       style={{ animationDelay: "420ms" }}
     >
-      <Button
-        onClick={handleSnooze}
-        variant="outline"
-        className="countdown-font rounded-full border border-white/20 bg-white/5 px-5 text-sm opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
-      >
-        <ChevronsRight className="mr-1 h-4 w-4" />
-        {t("reminderOverlay.skipThisTime")}
-      </Button>
-      {escapeShortcutButton}
+      {glassSkipButtonOnly}
+      {lockButton}
     </div>
   );
 
@@ -442,11 +503,11 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             </div>
 
             <div className="mt-[clamp(2rem,6vmin,4rem)]">{messageBlock}</div>
-            {!isStrictMode && canSnooze && (
-              <div
-                className="reminder-rise mt-[clamp(1.75rem,5.5vmin,3.5rem)] flex items-center gap-2"
-                style={{ animationDelay: "280ms" }}
-              >
+            <div
+              className="reminder-rise mt-[clamp(1.75rem,5.5vmin,3.5rem)] flex items-center gap-2"
+              style={{ animationDelay: "280ms" }}
+            >
+              {!isStrictMode && canSnooze && (
                 <Button
                   onClick={handleSnooze}
                   className="countdown-font flex transform items-center rounded-full bg-[#FE4C55] px-5 text-sm transition-transform hover:scale-105 hover:bg-[#e9464e]"
@@ -461,9 +522,9 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
                     <path d="M5.055 7.06C3.805 6.347 2.25 7.25 2.25 8.69v8.122c0 1.44 1.555 2.343 2.805 1.628L12 14.471v2.34c0 1.44 1.555 2.343 2.805 1.628l7.108-4.061c1.26-.72 1.26-2.536 0-3.256l-7.108-4.061C13.555 6.346 12 7.249 12 8.689v2.34L5.055 7.061Z" />
                   </svg>
                 </Button>
-                  {escapeShortcutButton}
-                </div>
-            )}
+              )}
+              {lockButton}
+            </div>
             {metaRow("center", "mt-[clamp(1.5rem,5vmin,3.25rem)]", "420ms")}
           </div>
         );
@@ -496,7 +557,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
                 {messageBlock}
               </div>
               <div className="flex min-h-0 flex-col items-center justify-end pb-[clamp(2.25rem,8vh,5rem)]">
-                {glassSkipButton}
+                {skipRow}
                 {metaRow("center", "mt-[clamp(0.75rem,2vh,1.25rem)]")}
               </div>
             </div>
@@ -530,7 +591,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
                 {displayText}
               </p>
               {metaRow("start", "mt-[clamp(1.25rem,3vmin,2rem)]")}
-              {glassSkipButton}
+              {skipRow}
             </div>
           </div>
         );
@@ -594,7 +655,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
               </div>
             </div>
             <div className="flex min-h-0 flex-col items-center justify-end pb-[clamp(2.25rem,8vh,5rem)]">
-              {glassSkipButton}
+              {skipRow}
               {metaRow("center", "mt-[clamp(0.75rem,2vh,1.25rem)]")}
             </div>
           </div>

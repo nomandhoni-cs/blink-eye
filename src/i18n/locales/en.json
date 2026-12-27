@@ -878,7 +878,9 @@
     "snoozeLimit": "Snooze limit reached for this session or today.",
     "updateAvailable": "Update available!",
     "pressEscapeAgain": "Press Escape again to skip this break",
-    "escapeShortcut": "Escape shortcut: press Escape twice to skip"
+    "lockScreen": "Lock screen",
+    "pressLockAgain": "Click lock again to lock your screen",
+    "lockScreenFailed": "Couldn't lock the screen on this device"
   },
   "tray": {
     "dashboard": "Dashboard",

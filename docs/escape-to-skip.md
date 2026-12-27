@@ -24,16 +24,12 @@ changing the behavior.
 
 ## On-screen affordance
 
-Discoverability comes from a small round **keyboard-icon button sitting
-beside the “Skip this Time” button**, rendered only where skipping is
-allowed (same gate as the button itself, on every skin). It carries the
-localized tooltip/aria-label `reminderOverlay.escapeShortcut`
-(“Escape shortcut: press Escape twice to skip”). Clicking it runs the
-identical arm/confirm cycle as the Escape key — first click arms and
-shows the hint toast, a second click (or an Escape press) inside the
-window confirms. This keeps the hint associated with the action it
-modifies, like shortcut hints on desktop buttons, without adding text
-clutter to the calm reminder layouts.
+Deliberately none. There is no button for this shortcut: the keyboard
+icon that briefly sat beside “Skip this Time” was removed in favor of a
+lock-screen button in that spot (see [lock-screen.md](lock-screen.md)),
+and the calm reminder layouts should not carry keyboard chrome. The
+shortcut explains itself the moment it is used — the first Escape press
+shows the hint toast.
 
 ## Permissions — the shortcut must never bypass the button
 

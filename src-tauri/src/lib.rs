@@ -11,6 +11,7 @@ mod crypto;
 mod data_backup;
 mod premium_nudge;
 mod reminder_scheduler;
+mod screen_lock;
 mod screen_time_tracker;
 mod snooze_tracker;
 mod task_reminders;
@@ -262,6 +263,7 @@ pub fn run() {
             app_commands::greet,
             app_commands::check_minimized_argument,
             reminder_scheduler::skip_reminder,
+            screen_lock::lock_screen,
             reminder_scheduler::refresh_reminder_scheduler_settings,
             reminder_scheduler::show_reminder_now,
             reminder_scheduler::get_next_reminder_info,

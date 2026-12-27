@@ -13,6 +13,7 @@ It provides customizable timers, full-screen popups, audio mute functionality, a
 - Rich library of customizable reminder screens.
 - Full-screen popups with a 20-second countdown to prompt users to look away.
 - Skip a break from the keyboard by pressing Escape twice (when skipping is allowed; disabled in Strict Mode). See [Escape-to-skip](docs/escape-to-skip.md).
+- Lock your screen straight from the break screen (macOS, Windows, Linux). See [Lock screen](docs/lock-screen.md).
 - Customizable dashboard for settings and preferences.
 - Usage time tracking, can see daily, weekly, and lifetime usage stats.
 - All future feature updates based on community feedback.
