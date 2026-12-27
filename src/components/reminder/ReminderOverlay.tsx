@@ -276,7 +276,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
                   previous={paddedLastSecond}
                 />
                 <span
-                  className="ml-[0.08em] font-sans font-medium opacity-70"
+                  className="ml-[0.08em] countdown-font opacity-70"
                   style={{ fontSize: "0.24em", marginBottom: "0.34em" }}
                 >
                   s
@@ -288,13 +288,13 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             </div>
 
             <div className="animate-in flex flex-col items-center space-y-4">
-              <div className="flex items-center justify-center space-x-4 font-sans text-lg font-medium opacity-80">
+              <div className="flex items-center justify-center space-x-4 countdown-font text-lg opacity-80">
                 <CurrentTime />
                 <div className="h-1.5 w-1.5 rounded-full bg-black/40 dark:bg-white/40" />
                 <ScreenOnTime timeCount={screenTime} />
               </div>
               <div
-                className="max-w-screen-md px-4 pb-4 text-center font-heading font-medium"
+                className="max-w-screen-md px-4 pb-4 text-center countdown-font"
                 style={{ fontSize: messageFontSize }}
               >
                 {displayText}
@@ -335,16 +335,16 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
               <CountdownNumerals
                 value={clockTime}
                 previous={clockLastSecond}
-                className="leading-[0.8]"
+                className="leading-none py-[0.06em]"
                 style={{ fontSize: digitSize.dial }}
               />
               <p
-                className="mt-[4vh] max-w-[60vw] text-balance font-heading font-semibold leading-tight tracking-tight"
+                className="mt-[4vh] max-w-[60vw] text-balance countdown-font leading-tight tracking-tight"
                 style={{ fontSize: messageFontSize }}
               >
                 {displayText}
               </p>
-              <div className="mt-[2.5vh] mb-[3.5vh] flex items-center justify-center space-x-4 font-sans text-lg font-medium opacity-60">
+              <div className="mt-[2.5vh] mb-[3.5vh] flex items-center justify-center space-x-4 countdown-font text-lg opacity-60">
                 <CurrentTime />
                 <div className="h-1.5 w-1.5 rounded-full bg-black/40 dark:bg-white/40" />
                 <ScreenOnTime timeCount={screenTime} />
@@ -361,7 +361,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
               <CountdownNumerals
                 value={clockTime}
                 previous={clockLastSecond}
-                className="leading-[0.8]"
+                className="leading-none py-[0.06em]"
                 style={{ fontSize: digitSize.vertical }}
               />
             </div>
@@ -372,12 +372,12 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             />
             <div className="flex max-w-[34vw] flex-col items-start">
               <p
-                className="text-balance font-heading font-semibold leading-tight tracking-tight"
+                className="text-balance countdown-font leading-tight tracking-tight"
                 style={{ fontSize: messageFontSize }}
               >
                 {displayText}
               </p>
-              <div className="mt-[2.5vh] mb-[3.5vh] flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-lg font-medium opacity-60">
+              <div className="mt-[2.5vh] mb-[3.5vh] flex flex-wrap items-center gap-x-4 gap-y-1 countdown-font text-lg opacity-60">
                 <CurrentTime />
                 <div className="h-1.5 w-1.5 rounded-full bg-black/40 dark:bg-white/40" />
                 <ScreenOnTime timeCount={screenTime} />
@@ -429,13 +429,13 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             </div>
 
             <div
-              className="mb-6 w-full max-w-screen-2xl text-center font-heading font-semibold"
+              className="mb-6 w-full max-w-screen-2xl text-center countdown-font"
               style={{ fontSize: messageFontSize }}
             >
               {displayText}
             </div>
 
-            <div className="mb-8 flex items-center justify-center space-x-4 font-sans text-xl font-medium opacity-70">
+            <div className="mb-8 flex items-center justify-center space-x-4 countdown-font text-xl opacity-70">
               <CurrentTime />
               <div className="h-1.5 w-1.5 rounded-full bg-black/40 dark:bg-white/40" />
               <ScreenOnTime timeCount={screenTime} />

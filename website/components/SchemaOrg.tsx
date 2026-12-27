@@ -5,6 +5,8 @@ export const SchemaOrg = ({ locale }: { locale: string }) => {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
+        // Escape "<" so a value containing "</script>" cannot break out
+        // of the JSON-LD block (React Doctor: unsafe-json-in-html).
         __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
@@ -12,7 +14,7 @@ export const SchemaOrg = ({ locale }: { locale: string }) => {
           "name": "Blink Eye",
           "inLanguage": locale,
           "alternateName": locale === "en" ? "Blink Eye - Eye Care Timer" : "Blink Eye - Temporizador para el cuidado de los ojos",
-        }),
+        }).replace(/</g, "\\u003c"),
       }}
     />
   );

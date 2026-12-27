@@ -125,10 +125,10 @@ export function layoutBar(height: number, vmin: number) {
 
 /** Widest countdown string we must fit: `MM:SS` = 5 tabular glyphs. */
 const CLOCK_GLYPHS = 5;
-/** Condensed SF/Outfit digits are ~0.5em wide; leave a little breathing room. */
-const GLYPH_WIDTH_EM = 0.56;
+/** Quicksand tabular digits advance ~0.62em; leave a little breathing room. */
+const GLYPH_WIDTH_EM = 0.62;
 /** Footer/controls below the digits, as a fraction of the viewport height. */
-const DIGIT_HEIGHT_SHARE = 0.5;
+const DIGIT_HEIGHT_SHARE = 0.44;
 
 /**
  * Cap a font size so `glyphs` glyphs fit across the viewport width, and the
@@ -142,17 +142,17 @@ function capFor(width: number, height: number, glyphs: number): number {
 
 /** Digits for the dial timer, centered inside the tick frame. */
 export function dialDigitSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.42;
-  const cap = capFor(width * 0.82, height, CLOCK_GLYPHS);
-  return `clamp(3rem, ${Math.min(preferred, cap)}px, 30rem)`;
+  const preferred = Math.min(width, height) * 0.34;
+  const cap = capFor(width * 0.8, height, CLOCK_GLYPHS);
+  return `clamp(1.75rem, ${Math.min(preferred, cap)}px, 30rem)`;
 }
 
 /** Digits for the vertical timer, sitting beside the draining bar. */
 export function verticalDigitSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.36;
+  const preferred = Math.min(width, height) * 0.3;
   // The bar and message take the middle and right third of the screen.
   const cap = capFor(width * 0.34, height, CLOCK_GLYPHS);
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 26rem)`;
+  return `clamp(1.5rem, ${Math.min(preferred, cap)}px, 26rem)`;
 }
 
 /**
@@ -166,14 +166,14 @@ export function barDigitSize(
   height: number,
   glyphs = 2,
 ): string {
-  const preferred = Math.min(width, height) * 0.34;
+  const preferred = Math.min(width, height) * 0.28;
   // Bar digits sit alone and centered, so they may use most of the width,
   // minus room for the small "s" suffix.
   const cap = Math.min(
     (width * 0.8) / (glyphs * GLYPH_WIDTH_EM + 0.6),
-    height * 0.52,
+    height * 0.46,
   );
-  return `clamp(4rem, ${Math.min(preferred, cap)}px, 20rem)`;
+  return `clamp(2rem, ${Math.min(preferred, cap)}px, 20rem)`;
 }
 
 /** Digits inside the circle timer's ring; `glyphs` as in `barDigitSize`. */
@@ -184,12 +184,12 @@ export function circleDigitSize(
 ): string {
   // The ring is 62% of the short side (capped at 480px); digits sit inside it.
   const ring = Math.min(Math.min(width, height) * 0.62, 480);
-  const preferred = ring * 0.4;
+  const preferred = ring * 0.34;
   const cap = Math.min(
     (ring * 0.82) / (glyphs * GLYPH_WIDTH_EM),
     height * 0.3,
   );
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
+  return `clamp(1.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
 }
 
 /** The "Ready?" splash shown while the overlay loads. */
