@@ -26,23 +26,26 @@ const HeroSection = () => {
       {/* Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-16">
         <div className="flex flex-col items-center text-center space-y-8">
-          {/* App logo — paired light/dark tiles, each lit from the top-left */}
-          <Image
-            src="/app-icon-light.webp"
-            alt="Blink Eye logo"
-            width={512}
-            height={512}
-            priority
-            className="h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_-3px_8px_rgba(15,18,25,0.18),0_24px_48px_-16px_rgba(15,18,25,0.35)] ring-1 ring-black/10 transition-transform duration-300 ease-out hover:[transform:perspective(700px)_rotateX(6deg)_rotateY(-8deg)_scale(1.04)] dark:hidden"
-          />
-          <Image
-            src="/app-icon-dark.webp"
-            alt="Blink Eye logo"
-            width={512}
-            height={512}
-            priority
-            className="hidden h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-3px_8px_rgba(0,0,0,0.4),0_24px_48px_-16px_rgba(0,0,0,0.55)] ring-1 ring-white/10 transition-transform duration-300 ease-out hover:[transform:perspective(700px)_rotateX(6deg)_rotateY(-8deg)_scale(1.04)] dark:block"
-          />
+          {/* Badge: compact app icon + open-source line */}
+          <div className="inline-flex items-center gap-3 rounded-2xl border bg-background/80 px-3.5 py-2.5 shadow-sm backdrop-blur-sm transition-colors hover:bg-muted/80">
+            <Image
+              src="/app-icon-light.webp"
+              alt="Blink Eye logo"
+              width={512}
+              height={512}
+              className="h-10 w-10 shrink-0 rounded-[24%] shadow-[0_4px_10px_-4px_rgba(15,18,25,0.35)] ring-1 ring-black/10 dark:hidden"
+            />
+            <Image
+              src="/app-icon-dark.webp"
+              alt="Blink Eye logo"
+              width={512}
+              height={512}
+              className="hidden h-10 w-10 shrink-0 rounded-[24%] shadow-[0_4px_10px_-4px_rgba(0,0,0,0.6)] ring-1 ring-white/10 dark:block"
+            />
+            <span className="text-left text-sm font-medium text-muted-foreground">
+              Introducing blinkeye - The Open Source
+            </span>
+          </div>
 
           {/* Headline */}
           <div className="space-y-4">
