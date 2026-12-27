@@ -241,7 +241,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
       variant="outline"
       size="lg"
       style={{ animationDelay: "420ms" }}
-      className="countdown-font reminder-rise mt-[clamp(1.5rem,4vmin,2.75rem)] rounded-full border border-white/20 bg-white/5 px-6 text-base opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
+      className="countdown-font reminder-rise mt-[clamp(1.5rem,4vmin,2.75rem)] h-11 rounded-full border border-white/20 bg-white/5 px-6 text-base opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
     >
       <ChevronsRight className="mr-1 h-5 w-5" />
       {t("reminderOverlay.skipThisTime")}
@@ -298,11 +298,12 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
     </div>
   );
 
-  // The screen is divided into three sections — timer (top), message
-  // (middle), controls (bottom) — so every skin keeps the same calm,
-  // uncrowded composition from a 1366x768 laptop up to the largest
-  // displays: the timer centers in its own zone instead of competing
-  // with the text, and zones shrink/grow with the viewport.
+  // Circle and bar use a three-section composition — timer (top),
+  // message (middle), controls (bottom) — so they keep the same calm,
+  // uncrowded layout from a 1366x768 laptop up to the largest displays:
+  // the timer centers in its own zone instead of competing with the text,
+  // and zones shrink/grow with the viewport. (Dial has its own
+  // reference-based placement below; vertical is a side triptych.)
   const threeSection = (timer: React.ReactNode, controls: React.ReactNode) => (
     <div className="grid h-full w-full grid-rows-[minmax(0,1.15fr)_auto_minmax(0,0.65fr)]">
       <div className="flex min-h-0 items-center justify-center">{timer}</div>
@@ -365,6 +366,13 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
         );
 
       case "dial":
+        // Reference placement (measured from the design screenshot): the
+        // digits sit centered just above the middle (≈40% of the height,
+        // ≈14% tall), the message follows immediately beneath them
+        // (≈53%), then a long breath of empty space before the controls
+        // anchored at the bottom — skip button above the time row, which
+        // tucks in near the bottom edge. The fractions below reproduce
+        // those proportions at any viewport size.
         return (
           <>
             <EdgeDialTimer
@@ -372,15 +380,23 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
               duration={reminderDuration}
               running={countdownStarted}
             />
-            {threeSection(
-              <CountdownNumerals
-                value={clockTime}
-                previous={clockLastSecond}
-                className="reminder-pop"
-                style={{ fontSize: digitSize.dial }}
-              />,
-              controlsBlock(glassSkipButton),
-            )}
+            <div className="grid h-full w-full grid-rows-[minmax(0,1.08fr)_auto_minmax(0,0.92fr)]">
+              <div className="flex min-h-0 items-end justify-center">
+                <CountdownNumerals
+                  value={clockTime}
+                  previous={clockLastSecond}
+                  className="reminder-pop"
+                  style={{ fontSize: digitSize.dial }}
+                />
+              </div>
+              <div className="flex items-center justify-center px-4">
+                {messageBlock}
+              </div>
+              <div className="flex min-h-0 flex-col items-center justify-end pb-[clamp(1.5rem,5vh,3.5rem)]">
+                {glassSkipButton}
+                {metaRow("center", "mt-[clamp(0.75rem,2vh,1.25rem)]")}
+              </div>
+            </div>
           </>
         );
 
