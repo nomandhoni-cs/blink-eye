@@ -432,7 +432,7 @@ const Antigravity = ({
       antialias: false,
       depth: false,
       stencil: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     const shader = gl ? link(gl) : null;
     if (!gl) {

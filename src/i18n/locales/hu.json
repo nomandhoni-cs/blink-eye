@@ -445,7 +445,12 @@
       "faultyTerminal": "Hibás terminál",
       "ferrofluid": "Fero-folyadék",
       "floatingLines": "Lebegő vonalak",
-      "galaxy": "Galaxis"
+      "galaxy": "Galaxis",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "soon": {
@@ -604,7 +609,12 @@
       "faultyTerminal": "Hibás terminál",
       "ferrofluid": "Fero-folyadék",
       "floatingLines": "Lebegő vonalak",
-      "galaxy": "Galaxis"
+      "galaxy": "Galaxis",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

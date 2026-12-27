@@ -16,7 +16,7 @@ coverImage: "/blogs-banner/blinkeye-vs-stretchly.jpg"
 date: "2026-12-08T09:00:00Z"
 dateModified: "2026-12-08T09:00:00Z"
 author:
-  name: Noman Dhoni
+  name: Dhoni Labs
   picture: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdZT8ddjm1DAJj4rLcIU0t8PKSXMxTZOyQYdbC"
 ogImage:
   url: "/blogs-banner/blinkeye-vs-stretchly.jpg"

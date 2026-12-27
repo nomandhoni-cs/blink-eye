@@ -130,6 +130,7 @@
     }
     /*Aurora Background Stop */
 
+
     /* Premium button hover shine — plays once per hover */
     --animate-shine: shine 1.1s ease-in-out forwards;
     @keyframes shine {
@@ -139,6 +140,14 @@
         to {
             background-position: -200% 0;
         }
+    }
+}
+
+/* Aurora is a slow ambient loop; freeze it entirely for reduced motion
+   (it is otherwise a perpetual fullscreen repaint, costly in WebKit). */
+@media (prefers-reduced-motion: reduce) {
+    .animate-aurora {
+        animation: none;
     }
 }
 
@@ -405,43 +414,92 @@
   font-family: "Quicksand Variable", "Quicksand", "Outfit Variable", sans-serif;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  /* The SVG preview in the timer-style picker renders a plain text run. */
-  letter-spacing: -0.04em;
+  /* Full line box plus a breath of padding, so tall glyphs (6, 9) and the
+     rolling-digit animation are never squeezed against the box edges. */
+  line-height: 1.08;
+  padding: 0.06em 0.03em;
+  overflow: visible;
+}
+/* Same face as the countdown digits, for the reminder message and the
+   current-time / screen-on-time row, so the whole overlay reads in one
+   typeface. (No per-digit tracking — that is digits-only.) */
+.countdown-font {
+  font-family: "Quicksand Variable", "Quicksand", "Outfit Variable", sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 /* Quicksand's digits carry wide sidebearings, which reads as loose tracking
-   across a counter. Tighten each glyph so the digits sit close together.
-   (The counter is a flex row, so spacing has to be applied per digit —
-   `letter-spacing` on the row itself would not reach the flex items.) */
-.countdown-numerals > span {
-  letter-spacing: normal;
+   across a counter, so each glyph wrapper pulls the next one slightly closer
+   with a negative right margin.
+ *
+ * Do NOT tighten with `letter-spacing` on the digit itself: negative
+ * letter-spacing shrinks the digit's inline-block box below its ink width
+ * (at 600 weight a "7" advances 0.537em but its ink reaches 0.511em, so
+ * -0.06em tracking made the box 0.477em wide) and the glyph was sliced
+ * flat at the box edge — the cut-off corner of the 7 (also 4, 6, 9) on
+ * every timer skin. A margin lives outside the box, so it can tighten
+ * tracking without ever clipping ink. The small right padding on the
+ * digit keeps a safety buffer inside the box for fallback fonts. */
+.countdown-numerals > span:not(:last-child) {
+  margin-right: -0.07em;
 }
 .countdown-digit {
-  letter-spacing: -0.06em;
+  letter-spacing: normal;
+  padding-right: 0.035em;
 }
 
 @keyframes countdown-digit-in {
   from {
     opacity: 0;
-    transform: translateY(-0.3em) scale(0.9);
-    filter: blur(0.05em);
+    transform: translateY(-0.18em) scale(0.95);
+    filter: blur(0.03em);
   }
 }
 @keyframes countdown-digit-out {
   to {
     opacity: 0;
-    transform: translateY(0.3em) scale(0.9);
-    filter: blur(0.05em);
+    transform: translateY(0.18em) scale(0.95);
+    filter: blur(0.03em);
   }
 }
 .countdown-digit-in {
-  animation: countdown-digit-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: countdown-digit-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .countdown-digit-out {
-  animation: countdown-digit-out 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: countdown-digit-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Overlay entrances, inspired by LookAway's break screen: the whole
+   composition fades in like a soft exhale instead of popping sharp.
+   `backwards` fill applies the first frame during the stagger delay, then
+   hands control back to natural styles (so button hover motion survives).
+   - .reminder-pop: the timer itself — a slow scale/deblur settle.
+   - .reminder-rise: message, time row and skip button rising in sequence
+     via an inline `animationDelay` at the call site. */
+@keyframes reminder-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(8px);
+  }
+}
+@keyframes reminder-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+}
+.reminder-pop {
+  animation: reminder-pop 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.reminder-rise {
+  animation: reminder-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .countdown-digit-in { animation: none; }
   .countdown-digit-out { display: none; }
+  .reminder-pop, .reminder-rise { animation: none; }
 }
 
 /* Premium nudge: the logo blinks now and then. */

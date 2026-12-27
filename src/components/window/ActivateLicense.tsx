@@ -28,7 +28,7 @@ import {
   IoWarning,
 } from "react-icons/io5";
 
-const handshakePassword = import.meta.env.VITE_HANDSHAKE_PASSWORD;
+import { handshakePassword } from "../../lib/handshake";
 
 export async function storeLicenseData(data: any) {
   try {

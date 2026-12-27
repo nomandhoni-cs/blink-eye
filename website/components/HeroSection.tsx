@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import GradientBackground from "./GradientBackground";
 
 const HeroSection = () => {
@@ -24,10 +24,10 @@ const HeroSection = () => {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 lg:pt-36 pb-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-8">
         <div className="flex flex-col items-center text-center space-y-8">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border bg-background/80 backdrop-blur-sm shadow-sm transition-colors hover:bg-muted/80">
+          <div className="inline-flex items-center gap-2.5 rounded-full border bg-background/80 px-4 py-2 shadow-sm backdrop-blur-sm transition-colors hover:bg-muted/80">
             <Image
               src="/newlogo.svg"
               alt="Blink Eye Logo"
@@ -35,7 +35,7 @@ const HeroSection = () => {
               height={24}
               className="rounded-md"
             />
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="text-sm font-semibold text-muted-foreground">
               Introducing blinkeye - The Open Source
             </span>
           </div>
@@ -80,34 +80,6 @@ const HeroSection = () => {
             {t("span2")}
           </p>
 
-          {/* Social Proof */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-4">
-            <div className="flex items-center gap-3">
-              <Image
-                src="/startpage/avatars.webp"
-                alt="User's of Blink Eye"
-                width={120}
-                height={40}
-                className="h-10 w-auto"
-              />
-            </div>
-
-            <div className="hidden sm:block w-px h-8 bg-border" />
-
-            <div className="flex flex-col items-center sm:items-start gap-1">
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-4 h-4 fill-amber-400 text-amber-400"
-                  />
-                ))}
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Used and Trusted by <b>31,347+</b> Users
-              </p>
-            </div>
-          </div>
         </div>
       </div>
 

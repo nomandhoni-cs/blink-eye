@@ -26,6 +26,13 @@ const Ferrofluid = React.lazy(() => import("./react-bits/Ferrofluid"));
 const FloatingLines = React.lazy(() => import("./react-bits/FloatingLines"));
 const Galaxy = React.lazy(() => import("./react-bits/Galaxy"));
 const Iridescence = React.lazy(() => import("./react-bits/Iridescence"));
+const LineWaves = React.lazy(() => import("./react-bits/LineWaves"));
+const Grainient = React.lazy(() => import("./react-bits/Grainient"));
+const FluxLines = React.lazy(() => import("./react-bits/FluxLines"));
+const CosmicSingularity = React.lazy(() => import("./react-bits/CosmicSingularity"));
+const Heatwave = React.lazy(() => import("./react-bits/Heatwave"));
+const LineSpiral = React.lazy(() => import("./react-bits/LineSpiral"));
+const Silk = React.lazy(() => import("./react-bits/Silk"));
 
 const FULLSCREEN: React.CSSProperties = {
   position: "fixed",
@@ -53,9 +60,33 @@ export function ScreenSaverScene({ style }: { style: string }) {
         ? isDark
           ? "#100d24"
           : "#f3f4ff"
-        : isDark
-          ? "#080a1b"
-          : "#f5f6ff";
+        : style === "heatwave"
+          ? isDark
+            ? "#0d0a26"
+            : "#eef0ff"
+          : style === "lineSpiral"
+            ? isDark
+              ? "#050816"
+              : "#eef1f8"
+            : style === "silk"
+              ? isDark
+                ? "#141118"
+                : "#f4f2f8"
+              : style === "plainGradientAnimation"
+                ? isDark
+                  ? "#120f17"
+                  : "#fdf9f4"
+                : style === "freesprit"
+                  ? isDark
+                    ? "#120f17"
+                    : "#f5f6ff"
+                  : style === "cosmicSingularity"
+                    ? isDark
+                      ? "#050505"
+                      : "#f4f4f5"
+                    : isDark
+                ? "#080a1b"
+                : "#f5f6ff";
 
   let scene: React.ReactNode = null;
 
@@ -437,6 +468,92 @@ export function ScreenSaverScene({ style }: { style: string }) {
           clickSwirl
           grain={0.025}
           resolution={0.8}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "lineWaves":
+      scene = (
+        <LineWaves
+          color1={isDark ? "#ffffff" : "#475569"}
+          color2={isDark ? "#ffffff" : "#6366f1"}
+          color3={isDark ? "#ffffff" : "#0ea5e9"}
+          colorCycleSpeed={1}
+          speed={0.5}
+          lineCount={72}
+          lineWidth={1.3}
+          glow={0.6}
+          brightness={isDark ? 1 : 0.95}
+          highlight={1}
+          highlightWidth={1}
+          warpIntensity={1}
+          warpScale={1}
+          rotation={-33}
+          edgeFade={0.12}
+          enableMouseInteraction
+          mouseInfluence={2}
+          clickRipple
+          intro
+          lightMode={!isDark}
+          opacity={1}
+          maxDevicePixelRatio={1}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "heatwave":
+      scene = (
+        <Heatwave
+          colors={
+            isDark
+              ? ["#4a3a9c", "#8eb2ea", "#6e8c3c", "#d6f2ef", "#f2d48c"]
+              : ["#4338ca", "#2563eb", "#4d7c0f", "#0f766e", "#b45309"]
+          }
+          source="bottom"
+          speed={1}
+          dpr={1}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "lineSpiral":
+      scene = (
+        <LineSpiral lightMode={!isDark} dpr={1} onRendererError={handleRendererError} style={FULLSCREEN} />
+      );
+      break;
+    case "silk":
+      scene = (
+        <Silk
+          color={isDark ? "#7B7481" : "#a49db8"}
+          sheenColor="#ffffff"
+          speed={3}
+          lightMode={!isDark}
+          dpr={1}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "plainGradientAnimation":
+      scene = (
+        <Grainient lightMode={!isDark} dpr={1} onRendererError={handleRendererError} style={FULLSCREEN} />
+      );
+      break;
+    case "freesprit":
+      scene = (
+        <FluxLines lightMode={!isDark} dpr={1} onRendererError={handleRendererError} style={FULLSCREEN} />
+      );
+      break;
+    case "cosmicSingularity":
+      scene = (
+        <CosmicSingularity
+          color={isDark ? "#f5f5f4" : "#0a0a0a"}
+          background={isDark ? "#050505" : "#f4f4f5"}
+          spin={0.7}
+          dpr={1}
           onRendererError={handleRendererError}
           style={FULLSCREEN}
         />

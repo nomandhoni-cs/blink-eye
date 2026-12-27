@@ -444,7 +444,12 @@
       "faultyTerminal": "Arızalı terminal",
       "ferrofluid": "Ferro sıvı",
       "floatingLines": "Yüzen çizgiler",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Ücretsiz ve süresi dolmuş hesaplar varsayılan ekranı kullanır. Lisans tüm sahneleri açar."
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "Arızalı terminal",
       "ferrofluid": "Ferro sıvı",
       "floatingLines": "Yüzen çizgiler",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

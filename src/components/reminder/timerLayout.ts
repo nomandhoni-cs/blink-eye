@@ -112,47 +112,52 @@ export function layoutBar(height: number, vmin: number) {
 /**
  * Fluid, screen-relative type sizes for the break overlay.
  *
- * Digits used to be fixed pixel sizes (`text-[240px]`), which overflowed on
- * smaller displays and scaled-down windows. Each size is now a `clamp()` over
- * viewport units, bounded by BOTH width and height so the countdown always
- * fits the screen it is drawn on:
+ * The countdown used to consume most of the screen height, crowding the
+ * message and controls out. Sizes are now set from a deliberate type
+ * hierarchy (font-size, as a share of the short viewport side):
+ * countdown ≈ 0.18–0.21, message ≈ 0.036, time/meta row ≈ 0.0165 — roughly
+ * a 6:1 step from digits to message and 2.2:1 from message to meta, so the
+ * time row reads as a quiet caption under the reminder text, never rivaling it,
+ * keeps the timer the hero without letting it swallow the composition.
+ * (Font-size overstates the visible height: Quicksand's cap height is
+ * ≈0.70em, so a dial font of 0.21·vmin renders digits ≈0.15·vmin tall.)
  *
- * - `vmin`-based preferred size keeps the digits proportional to the display.
- * - `8vw` / `8vh`-based caps stop a full `MM:SS` (5 glyphs) from running past
- *   the edge on narrow or short screens.
- * - The rem floor keeps them legible; the rem ceiling stops 4K ballooning.
+ * Each size is a `clamp()` bounded by BOTH width and height so the string
+ * always fits the screen it is drawn on, however narrow or short:
+ * - width caps use real string widths at 600 weight (digits advance
+ *   ≈0.51–0.61em, the colon ≈0.24em; `MM:SS` ≈ 2.6em all-in), keeping the
+ *   digits within their share of the width with air to spare,
+ * - height caps keep the digit cap-height a modest share of the screen,
+ * - the rem floor keeps text legible; the rem ceiling stops 4K ballooning.
  */
 
-/** Widest countdown string we must fit: `MM:SS` = 5 tabular glyphs. */
-const CLOCK_GLYPHS = 5;
-/** Condensed SF/Outfit digits are ~0.5em wide; leave a little breathing room. */
-const GLYPH_WIDTH_EM = 0.56;
-/** Footer/controls below the digits, as a fraction of the viewport height. */
-const DIGIT_HEIGHT_SHARE = 0.5;
-
-/**
- * Cap a font size so `glyphs` glyphs fit across the viewport width, and the
- * digits stay within their share of the viewport height.
- */
-function capFor(width: number, height: number, glyphs: number): number {
-  const byWidth = width / (glyphs * GLYPH_WIDTH_EM);
-  const byHeight = height * DIGIT_HEIGHT_SHARE;
-  return Math.min(byWidth, byHeight);
-}
+/** Conservative per-digit advance at 600 weight, incl. the digit padding. */
+const DIGIT_ADV_EM = 0.6;
+/** Colon advance at 600 weight under tabular figures, plus its padding. */
+const COLON_ADV_EM = 0.27;
+/** Full `MM:SS` string width in em (4 digits + colon). */
+const CLOCK_WIDTH_EM = DIGIT_ADV_EM * 4 + COLON_ADV_EM;
 
 /** Digits for the dial timer, centered inside the tick frame. */
 export function dialDigitSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.42;
-  const cap = capFor(width * 0.82, height, CLOCK_GLYPHS);
-  return `clamp(3rem, ${Math.min(preferred, cap)}px, 30rem)`;
+  const vmin = Math.min(width, height);
+  const preferred = vmin * 0.21;
+  // Centered in the frame: cap the string at 62% of the width so the dial
+  // ticks keep clear air around the digits on any aspect ratio.
+  const byWidth = (width * 0.62) / CLOCK_WIDTH_EM;
+  const byHeight = height * 0.3;
+  return `clamp(1.75rem, ${Math.min(preferred, byWidth, byHeight)}px, 28rem)`;
 }
 
 /** Digits for the vertical timer, sitting beside the draining bar. */
 export function verticalDigitSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.36;
-  // The bar and message take the middle and right third of the screen.
-  const cap = capFor(width * 0.34, height, CLOCK_GLYPHS);
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 26rem)`;
+  const vmin = Math.min(width, height);
+  const preferred = vmin * 0.17;
+  // The bar and message take the middle and right of the screen, so the
+  // digits get a little over a fifth of the width.
+  const byWidth = (width * 0.22) / CLOCK_WIDTH_EM;
+  const byHeight = height * 0.24;
+  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 20rem)`;
 }
 
 /**
@@ -166,14 +171,30 @@ export function barDigitSize(
   height: number,
   glyphs = 2,
 ): string {
-  const preferred = Math.min(width, height) * 0.34;
-  // Bar digits sit alone and centered, so they may use most of the width,
-  // minus room for the small "s" suffix.
-  const cap = Math.min(
-    (width * 0.8) / (glyphs * GLYPH_WIDTH_EM + 0.6),
-    height * 0.52,
+  const vmin = Math.min(width, height);
+  const preferred = vmin * 0.2;
+  // Digits plus the small "s" suffix stay within half the viewport width,
+  // so a Pomodoro-length break (`300`) shrinks instead of overflowing.
+  const stringEm = glyphs * DIGIT_ADV_EM + 0.45;
+  const byWidth = (width * 0.52) / stringEm;
+  const byHeight = height * 0.3;
+  return `clamp(2rem, ${Math.min(preferred, byWidth, byHeight)}px, 24rem)`;
+}
+
+/**
+ * Ring diameter for the circle timer, in px.
+ *
+ * Sized to hug the digits instead of dominating them: about 0.30 of the
+ * short side (the reference design sits near 0.28), also capped by width
+ * and by the top section's share of the height. The digit sizing below is
+ * derived from this ring, so a three-character break (`300`) still fits
+ * comfortably inside it.
+ */
+export function circleRingSize(width: number, height: number): number {
+  const vmin = Math.min(width, height);
+  return Math.round(
+    Math.min(vmin * 0.3, width * 0.52, height * 0.4, 640),
   );
-  return `clamp(4rem, ${Math.min(preferred, cap)}px, 20rem)`;
 }
 
 /** Digits inside the circle timer's ring; `glyphs` as in `barDigitSize`. */
@@ -182,26 +203,35 @@ export function circleDigitSize(
   height: number,
   glyphs = 2,
 ): string {
-  // The ring is 62% of the short side (capped at 480px); digits sit inside it.
-  const ring = Math.min(Math.min(width, height) * 0.62, 480);
+  const ring = circleRingSize(width, height);
+  // Digits fill a good share of the ring (cap height ≈ 28% of its diameter)
+  // while the width cap guarantees even `300` fits inside the ring stroke.
   const preferred = ring * 0.4;
-  const cap = Math.min(
-    (ring * 0.82) / (glyphs * GLYPH_WIDTH_EM),
-    height * 0.3,
-  );
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
+  const byWidth = (ring * 0.82) / (glyphs * DIGIT_ADV_EM);
+  const byHeight = height * 0.17;
+  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 16rem)`;
 }
 
-/** The "Ready?" splash shown while the overlay loads. */
+/** The "Ready?" splash shown while the overlay loads. Deliberately giant:
+ * it fills the screen for a moment before the break begins. */
 export function splashSize(width: number, height: number): string {
   const preferred = Math.min(width, height) * 0.16;
   const cap = Math.min(width * 0.6, height * 0.4);
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
+  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 16rem)`;
 }
 
 /** Reminder message under the timer; long copy stays readable on any screen. */
 export function messageSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.048;
-  const cap = Math.min(width * 0.055, height * 0.09);
-  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 3.25rem)`;
+  const preferred = Math.min(width, height) * 0.036;
+  const cap = Math.min(width * 0.04, height * 0.06);
+  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 3.75rem)`;
+}
+
+/** Current-time / screen-on-time row: well below the message in size (and
+ * lighter/quieter in weight and opacity at the call site), so it supports
+ * the reminder text instead of competing with it. */
+export function metaSize(width: number, height: number): string {
+  const preferred = Math.min(width, height) * 0.0165;
+  const cap = Math.min(width * 0.016, height * 0.028);
+  return `clamp(0.875rem, ${Math.min(preferred, cap)}px, 1.5rem)`;
 }

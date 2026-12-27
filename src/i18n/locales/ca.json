@@ -444,7 +444,12 @@
       "faultyTerminal": "Terminal defectuós",
       "ferrofluid": "Ferrofluid",
       "floatingLines": "Línies flotants",
-      "galaxy": "Galàxia"
+      "galaxy": "Galàxia",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "soon": {
@@ -603,7 +608,12 @@
       "faultyTerminal": "Terminal defectuós",
       "ferrofluid": "Ferrofluid",
       "floatingLines": "Línies flotants",
-      "galaxy": "Galàxia"
+      "galaxy": "Galàxia",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

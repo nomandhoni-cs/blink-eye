@@ -510,7 +510,7 @@ const Iridescence = ({
 
     const resize = () => {
       const s = settingsRef.current;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2) * s.resolution;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1) * s.resolution;
       state.width = Math.max(1, root.clientWidth);
       state.height = Math.max(1, root.clientHeight);
       canvas.width = Math.max(1, Math.round(state.width * dpr));
@@ -520,7 +520,7 @@ const Iridescence = ({
     };
 
     wakeRef.current = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2) * settingsRef.current.resolution;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1) * settingsRef.current.resolution;
       if (canvas.width !== Math.max(1, Math.round(state.width * dpr))) resize();
       else if (!raf) render();
       wake();

@@ -444,7 +444,12 @@
       "faultyTerminal": "خراب ٹرمینل",
       "ferrofluid": "فیرو فلوئڈ",
       "floatingLines": "تیرتی لکیریں",
-      "galaxy": "کہکشاں"
+      "galaxy": "کہکشاں",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "مفت اور ختم شدہ آزمائشی اکاؤنٹس خالی ڈیفالٹ اسکرین استعمال کرتے ہیں۔ لائسنس تمام مناظر کھولتا ہے۔"
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "خراب ٹرمینل",
       "ferrofluid": "فیرو فلوئڈ",
       "floatingLines": "تیرتی لکیریں",
-      "galaxy": "کہکشاں"
+      "galaxy": "کہکشاں",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

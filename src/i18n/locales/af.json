@@ -444,7 +444,12 @@
       "faultyTerminal": "Defekte terminaal",
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Drywende lyne",
-      "galaxy": "Galaksie"
+      "galaxy": "Galaksie",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "soon": {
@@ -603,7 +608,12 @@
       "faultyTerminal": "Defekte terminaal",
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Drywende lyne",
-      "galaxy": "Galaksie"
+      "galaxy": "Galaksie",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

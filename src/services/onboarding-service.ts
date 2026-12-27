@@ -8,7 +8,7 @@ import { fetch } from "@tauri-apps/plugin-http";
 import { platform } from "@tauri-apps/plugin-os";
 import { saveTokens } from "../lib/authUtils";
 
-const handshakePassword = import.meta.env.VITE_HANDSHAKE_PASSWORD;
+import { handshakePassword } from "../lib/handshake";
 
 export class OnboardingService {
   // Screen 1: Welcome — install data is already ensured by Rust at startup;

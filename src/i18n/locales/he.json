@@ -444,7 +444,12 @@
       "faultyTerminal": "מסוף פגום",
       "ferrofluid": "נוזל פרומגנטי",
       "floatingLines": "קווים צפים",
-      "galaxy": "גלקסיה"
+      "galaxy": "גלקסיה",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "חשבונות חינמיים וניסיונות שפגו משתמשים במסך ברירת המחדל. רישיון פותר את כל הסצנות."
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "מסוף פגום",
       "ferrofluid": "נוזל פרומגנטי",
       "floatingLines": "קווים צפים",
-      "galaxy": "גלקסיה"
+      "galaxy": "גלקסיה",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

@@ -186,7 +186,7 @@ jobs:
           cat <<EOF > BlinkEye.yaml
           PackageIdentifier: NomanDhoni.BlinkEye
           PackageVersion: ${{ env.VERSION }}
-          Publisher: Noman Dhoni
+          Publisher: Dhoni Labs
           PublisherUrl: https://github.com/nomandhoni-cs
           PackageName: Blink Eye
           License: GPL-3.0-or-later

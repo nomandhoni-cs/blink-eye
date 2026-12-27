@@ -1,8 +1,18 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { memo } from "react";
 
+/**
+ * Animated gradient count. The original animated one gradient per path
+ * (60 SVG gradient attribute animations repainting every frame — a major
+ * WebKit stutter source). The gradients only ever differed by a random
+ * duration/delay/end-point, so 8 shared ones, assigned cyclically and
+ * timed deterministically from the index, look the same at ~1/8 the cost.
+ */
+const SHARED_GRADIENTS = 8;
+
 export const BeamOfLife = memo(({ className }: { className?: string }) => {
+  const reduceMotion = useReducedMotion() ?? false;
   const paths = [
     "M-380 -189C-380 -189 -312 216 152 343C616 470 684 875 684 875",
     "M-373 -197C-373 -197 -305 208 159 335C623 462 691 867 691 867",
@@ -81,42 +91,62 @@ export const BeamOfLife = memo(({ className }: { className?: string }) => {
           <motion.path
             key={`path-` + index}
             d={path}
-            stroke={`url(#linearGradient-${index})`}
+            stroke={`url(#linearGradient-${index % SHARED_GRADIENTS})`}
             strokeOpacity="0.4"
             strokeWidth="0.5"
           ></motion.path>
         ))}
         <defs>
-          {paths.map((path, index) => (
-            <motion.linearGradient
-              id={`linearGradient-${index}`}
-              key={`gradient-${index}`}
-              className={path}
-              initial={{
-                x1: "0%",
-                x2: "0%",
-                y1: "0%",
-                y2: "0%",
-              }}
-              animate={{
-                x1: ["0%", "100%"],
-                x2: ["0%", "95%"],
-                y1: ["0%", "100%"],
-                y2: ["0%", `${93 + Math.random() * 8}%`],
-              }}
-              transition={{
-                duration: Math.random() * 10 + 10,
-                ease: "easeInOut",
-                repeat: Infinity,
-                delay: Math.random() * 10,
-              }}
-            >
-              <stop stopColor="#18CCFC" stopOpacity="0"></stop>
-              <stop stopColor="#18CCFC"></stop>
-              <stop offset="32.5%" stopColor="#6344F5"></stop>
-              <stop offset="100%" stopColor="#AE48FF" stopOpacity="0"></stop>
-            </motion.linearGradient>
-          ))}
+          {Array.from({ length: SHARED_GRADIENTS }, (_, index) => {
+            const stops = (
+              <>
+                <stop stopColor="#18CCFC" stopOpacity="0"></stop>
+                <stop stopColor="#18CCFC"></stop>
+                <stop offset="32.5%" stopColor="#6344F5"></stop>
+                <stop offset="100%" stopColor="#AE48FF" stopOpacity="0"></stop>
+              </>
+            );
+            if (reduceMotion) {
+              return (
+                <linearGradient
+                  id={`linearGradient-${index}`}
+                  key={`gradient-${index}`}
+                  x1="0%"
+                  x2="95%"
+                  y1="0%"
+                  y2="98%"
+                >
+                  {stops}
+                </linearGradient>
+              );
+            }
+            return (
+              <motion.linearGradient
+                id={`linearGradient-${index}`}
+                key={`gradient-${index}`}
+                initial={{
+                  x1: "0%",
+                  x2: "0%",
+                  y1: "0%",
+                  y2: "0%",
+                }}
+                animate={{
+                  x1: ["0%", "100%"],
+                  x2: ["0%", "95%"],
+                  y1: ["0%", "100%"],
+                  y2: ["0%", `${93 + (index % SHARED_GRADIENTS)}%`],
+                }}
+                transition={{
+                  duration: 10 + (index % 5) * 2.3,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                  delay: (index * 1.7) % 10,
+                }}
+              >
+                {stops}
+              </motion.linearGradient>
+            );
+          })}
 
           <radialGradient
             id="paint0_radial_242_278"

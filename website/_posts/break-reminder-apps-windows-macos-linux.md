@@ -14,7 +14,7 @@ keywords:
 coverImage: "/blogs-banner/break-reminder-apps-desktop-guide.png"
 date: "2026-11-28T09:00:00Z"
 author:
-  name: Noman Dhoni
+  name: Dhoni Labs
   picture: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdZT8ddjm1DAJj4rLcIU0t8PKSXMxTZOyQYdbC"
 ogImage:
   url: "/blogs-banner/break-reminder-apps-desktop-guide.png"

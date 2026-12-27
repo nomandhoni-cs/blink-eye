@@ -444,7 +444,12 @@
       "faultyTerminal": "Terminal Rusak",
       "ferrofluid": "Ferrofluida",
       "floatingLines": "Garis Melayang",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Akun gratis dan uji coba kedaluwarsa memakai layar bawaan. Lisensi membuka semua adegan."
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "Terminal Rusak",
       "ferrofluid": "Ferrofluida",
       "floatingLines": "Garis Melayang",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {
