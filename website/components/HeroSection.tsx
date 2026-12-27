@@ -33,7 +33,7 @@ const HeroSection = () => {
             width={512}
             height={512}
             priority
-            className="h-28 w-28 sm:h-36 sm:w-36 rounded-[24%] shadow-[0_24px_60px_-16px_rgba(254,76,85,0.45)] ring-1 ring-black/10 dark:ring-white/10"
+            className="h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-3px_8px_rgba(0,0,0,0.35),0_24px_48px_-16px_rgba(0,0,0,0.5)] ring-1 ring-black/10 dark:ring-white/10"
           />
 
           {/* Headline */}
