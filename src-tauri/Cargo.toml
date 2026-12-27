@@ -1,8 +1,8 @@
 [package]
 name = "Blink-Eye"
-version = "2.9.3"
+version = "2.9.4"
 description = "A minimalist eye care reminder app for Windows, macOS, and Linux."
-authors = ["Noman Dhoni"]
+authors = ["Dhoni Labs"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html

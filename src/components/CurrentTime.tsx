@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Clock } from "lucide-react";
 
 const CurrentTime = () => {
   const { t, i18n } = useTranslation();
@@ -24,7 +25,8 @@ const CurrentTime = () => {
   }, [i18n.language]);
 
   return (
-    <div className="text-xl ">
+    <div>
+      <Clock className="mr-[0.4em] inline-block h-[1em] w-[1em] align-[-0.14em]" />
       {t("common.currentTime")} <span className="">{time}</span>
     </div>
   );

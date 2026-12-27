@@ -444,7 +444,12 @@
       "faultyTerminal": "ترمینال خراب",
       "ferrofluid": "مایع فرومغناطیسی",
       "floatingLines": "خطوط شناور",
-      "galaxy": "کهکشان"
+      "galaxy": "کهکشان",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "حساب‌های رایگان و دوره‌های منقضی از صفحه پیش‌فرض استفاده می‌کنند. لایسنس همه صحنه‌ها را باز می‌کند."
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "ترمینال خراب",
       "ferrofluid": "مایع فرومغناطیسی",
       "floatingLines": "خطوط شناور",
-      "galaxy": "کهکشان"
+      "galaxy": "کهکشان",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

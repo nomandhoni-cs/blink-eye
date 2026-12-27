@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { fetch as tauriFetch } from "@tauri-apps/plugin-http";
 import { useLicenseKey } from "../hooks/useLicenseKey";
 import { usePremiumFeatures } from "../contexts/PremiumFeaturesContext";
-const handshakePassword = import.meta.env.VITE_HANDSHAKE_PASSWORD;
+import { handshakePassword } from "../lib/handshake";
 
 const LicenseValidationComponent: React.FC = () => {
   const { t } = useTranslation();

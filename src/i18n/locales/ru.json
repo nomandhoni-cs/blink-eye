@@ -444,7 +444,12 @@
       "faultyTerminal": "Неисправный терминал",
       "ferrofluid": "Ферромагнитная жидкость",
       "floatingLines": "Плавающие линии",
-      "galaxy": "Галактика"
+      "galaxy": "Галактика",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Бесплатные аккаунты и истёкшие пробные периоды используют экран по умолчанию. Лицензия открывает все сцены."
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "Неисправный терминал",
       "ferrofluid": "Ферромагнитная жидкость",
       "floatingLines": "Плавающие линии",
-      "galaxy": "Галактика"
+      "galaxy": "Галактика",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

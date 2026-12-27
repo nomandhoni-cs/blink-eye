@@ -46,7 +46,7 @@ import Link from "next/link";
 //         </p>
 //         <div
 //           id="contributors-list"
-//           className="flex flex-wrap justify-center gap-4"
+//           className="flex w-full justify-center"
 //         >
 //           {contributors.length > 0 ? (
 //             contributors.map((contributor) => (
@@ -90,11 +90,12 @@ const ContributorsPage = () => {
         </p>
         <div
           id="contributors-list"
-          className="flex flex-wrap justify-center gap-4"
+          className="flex w-full justify-center"
         >
           <Link
             href="https://github.com/nomandhoni-cs/blink-eye/graphs/contributors"
             target="_blank"
+            className="block w-full max-w-[472px]"
             aria-label="View all contributors on GitHub"
           >
             {/* <Image

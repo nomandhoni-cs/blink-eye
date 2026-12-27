@@ -4,6 +4,7 @@ import HowToUse from "../howtouse/page";
 import Privacy from "../privacy/page";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { SEO } from "@/configs/seo";
 
@@ -26,6 +27,7 @@ export async function generateMetadata({
   return {
     title: `${t("title")} | ${appInfo("appName")}`,
     description: t("description"),
+    alternates: pageAlternates(locale, "/about"),
     openGraph: {
       title: `${t("title")} | ${appInfo("appName")}`,
       description: t("description"),

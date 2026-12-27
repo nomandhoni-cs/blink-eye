@@ -27,7 +27,7 @@ export default function DownloadApp({ latestRelease }: { latestRelease?: any }) 
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full px-4">
       <DownloadButtons downloadLinks={downloadLinks} />
     </div>
   );

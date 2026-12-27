@@ -4,6 +4,7 @@ import { SEO } from "@/configs/seo";
 import { routing } from "@/i18n/routing";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -25,6 +26,7 @@ export const generateMetadata = async ({
     return {
       title: t("title") + " | " + appInfo("appName"),
       description: t("description"),
+      alternates: pageAlternates(locale, "/pricing"),
       openGraph: {
         title: t("title") + " | " + appInfo("appName"),
         description: t("description"),
@@ -37,7 +39,6 @@ export const generateMetadata = async ({
       title: "Pricing",
       description: "See which plan is right for you and start using.",
       applicationName: SEO.title,
-      keywords: SEO.keywords,
       openGraph: {
         locale: "en",
         title: "Pricing",

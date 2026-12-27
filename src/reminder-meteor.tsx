@@ -14,7 +14,7 @@ const ReminderShootingMeteor: React.FC = () => {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <div className="relative h-screen w-screen overflow-hidden">
-        <ShootingMeteor number={40} />
+        <ShootingMeteor number={6} />
         {!minimal && <DeferredReminderOverlay isPremium={isPremium} />}
       </div>
     </ThemeProvider>

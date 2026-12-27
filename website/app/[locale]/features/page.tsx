@@ -3,6 +3,7 @@ import FeatureShowcase from "@/components/FeaturesShowcase";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -24,6 +25,7 @@ export const generateMetadata = async ({
     return {
       title: t("title") + " | " + appInfo("appName"),
       description: t("description"),
+      alternates: pageAlternates(locale, "/features"),
       openGraph: {
         title: t("title") + " | " + appInfo("appName"),
         description: t("description"),

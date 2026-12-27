@@ -444,7 +444,12 @@
       "faultyTerminal": "Terminal défectueux",
       "ferrofluid": "Ferrofluide",
       "floatingLines": "Lignes flottantes",
-      "galaxy": "Galaxie"
+      "galaxy": "Galaxie",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Les comptes gratuits et essais expirés utilisent l'écran par défaut. Une licence débloque toutes les scènes."
   },
@@ -608,7 +613,12 @@
       "faultyTerminal": "Terminal défectueux",
       "ferrofluid": "Ferrofluide",
       "floatingLines": "Lignes flottantes",
-      "galaxy": "Galaxie"
+      "galaxy": "Galaxie",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

@@ -1,11 +1,14 @@
 ---
 title: "(GPL) v3  + Additional Commercial Use Restrictions"
-excerpt: "This software is licensed under the GNU General Public License v3.0 (GPL-3.0), which permits anyone to use, modify, and distribute this software. However, additional conditions apply for commercial use."
-keywords: "GPL, commercial use, additional restrictions"
+excerpt: "Blink Eye uses GPL v3.0 plus commercial use restrictions. See what you may use, modify and redistribute, and what needs written permission."
+keywords:
+  - GPL
+  - commercial use
+  - additional restrictions
 coverImage: "https://utfs.io/f/93hqarYp4cDdsaadu4UNASiI9CX5PrgkjQbqKTBdx0uaHocZ"
 date: "2024-01-16T05:35:07.322Z"
 author:
-  name: Noman Dhoni
+  name: Dhoni Labs
   picture: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdZT8ddjm1DAJj4rLcIU0t8PKSXMxTZOyQYdbC"
 ogImage:
   url: "https://utfs.io/f/93hqarYp4cDdsaadu4UNASiI9CX5PrgkjQbqKTBdx0uaHocZ"
@@ -14,12 +17,12 @@ ogImage:
 # GNU General Public License (GPL) v3  
 ## + Additional Commercial Use Restrictions
 
-**Copyright (c) 2024 Noman Dhoni**
+**Copyright (c) 2024 Dhoni Labs**
 
 This software is licensed under the GNU General Public License v3.0 (GPL-3.0), which permits anyone to use, modify, and distribute this software. However, the following additional conditions apply:
 
 ### 1. Non-Commercial Use
-You may freely use, copy, modify, and distribute the software for non-commercial purposes only. Any use for commercial purposes (including but not limited to selling the software, incorporating it into a product that is sold, or using it in any way for profit) requires written permission from the original author Noman Dhoni.
+You may freely use, copy, modify, and distribute the software for non-commercial purposes only. Any use for commercial purposes (including but not limited to selling the software, incorporating it into a product that is sold, or using it in any way for profit) requires written permission from the original author Dhoni Labs.
 
 ### 2. Commercial Use
 To use this software commercially (including any derivative works), you must obtain a separate commercial license from the author. Commercial use without such a license is prohibited.

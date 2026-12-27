@@ -7,6 +7,11 @@ interface AuroraBackgroundProps extends React.HTMLProps<HTMLDivElement> {
   showRadialGradient?: boolean;
 }
 
+// WebKit note: the animated ::after layer previously used
+// `background-attachment: fixed` (full repaint on resize/scroll in
+// WebKit) and `mix-blend-difference` (very expensive compositing of a
+// fullscreen blurred layer). Both are removed; the look is unchanged
+// because the layer already sits above the static gradient copy.
 export const AuroraBackground = ({
   className,
   children,
@@ -50,7 +55,7 @@ export const AuroraBackground = ({
             after:content-[""] after:absolute after:inset-0 after:[background-image:var(--white-gradient),var(--aurora)]
             after:dark:[background-image:var(--dark-gradient),var(--aurora)]
             after:[background-size:200%,_100%]
-            after:animate-aurora after:[background-attachment:fixed] after:mix-blend-difference
+            after:animate-aurora
             pointer-events-none
             absolute -inset-[10px] opacity-50 will-change-transform`,
             showRadialGradient &&

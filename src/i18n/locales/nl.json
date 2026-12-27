@@ -444,7 +444,12 @@
       "faultyTerminal": "Defecte terminal",
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Zwevende lijnen",
-      "galaxy": "Sterrenstelsel"
+      "galaxy": "Sterrenstelsel",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Gratis accounts en verlopen proefperiodes gebruiken het standaardscherm. Een licentie ontgrendelt alle scènes."
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "Defecte terminal",
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Zwevende lijnen",
-      "galaxy": "Sterrenstelsel"
+      "galaxy": "Sterrenstelsel",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

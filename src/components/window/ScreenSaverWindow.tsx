@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AuroraBackground } from "../backgrounds/Aurora";
 import { BeamOfLife } from "../backgrounds/BeamOfLife";
-import { FreeSpirit } from "../backgrounds/FreeSpirit";
 import { invoke } from "@tauri-apps/api/core";
 import { register, unregister } from "@tauri-apps/plugin-global-shortcut";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
@@ -26,9 +25,6 @@ const StarryBackground = React.lazy(
 );
 const ShootingMeteor = React.lazy(
   () => import("../backgrounds/ShootingMeteor")
-);
-const PlainGradientAnimation = React.lazy(
-  () => import("../backgrounds/PlainGradientAnimation")
 );
 
 const ScreenSaverWindow: React.FC = () => {
@@ -68,25 +64,22 @@ const ScreenSaverWindow: React.FC = () => {
   const renderBackground = () => {
     switch (backgroundStyle) {
       case "default":
-        return <FreeSpirit />;
+      case "freesprit":
+        return <ScreenSaverScene style="freesprit" />;
       case "aurora":
         return <AuroraBackground />;
       case "beamoflife":
         return <BeamOfLife />;
-      case "freesprit":
-        return <FreeSpirit />;
       case "polygonAnimation":
         return <PolygonAnimation />;
       case "canvasShapes":
         return <CanvasShapes shape="circle" speed={8} numberOfItems={60} />;
       case "particleBackground":
         return <ParticleBackground />;
-      case "plainGradientAnimation":
-        return <PlainGradientAnimation />;
       case "starryBackground":
         return <StarryBackground />;
       case "shootingmeteor":
-        return <ShootingMeteor number={40} />;
+        return <ShootingMeteor number={8} />;
       // The react-bits WebGL scenes — the same themes the break reminder can
       // use, now selectable as screen savers too.
       case "iridescence":
@@ -102,6 +95,12 @@ const ScreenSaverWindow: React.FC = () => {
       case "ferrofluid":
       case "floatingLines":
       case "galaxy":
+      case "lineWaves":
+      case "heatwave":
+      case "lineSpiral":
+      case "silk":
+      case "cosmicSingularity":
+      case "plainGradientAnimation":
         return <ScreenSaverScene style={backgroundStyle} />;
       default:
         return <AuroraBackground />;

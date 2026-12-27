@@ -444,7 +444,12 @@
       "faultyTerminal": "طرفية معطوبة",
       "ferrofluid": "سائل مغناطيسي",
       "floatingLines": "خطوط عائمة",
-      "galaxy": "مجرة"
+      "galaxy": "مجرة",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "الحسابات المجانية والفترات التجريبية المنتهية تستخدم الشاشة الافتراضية. الترخيص يفتح كل المشاهد."
   },
@@ -607,7 +612,12 @@
       "faultyTerminal": "طرفية معطوبة",
       "ferrofluid": "سائل مغناطيسي",
       "floatingLines": "خطوط عائمة",
-      "galaxy": "مجرة"
+      "galaxy": "مجرة",
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

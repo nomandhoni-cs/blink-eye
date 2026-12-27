@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.blinkeye.app" }],
+      "destination": "https://blinkeye.app/:path*",
+      "permanent": true
+    }
+  ]
+}

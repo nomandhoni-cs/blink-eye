@@ -525,7 +525,7 @@ export default function CRTWarp({
       depth: false,
       stencil: false,
       premultipliedAlpha: true,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     if (!gl) {
       canvas.remove();

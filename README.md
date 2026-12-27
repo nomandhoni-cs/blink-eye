@@ -12,6 +12,8 @@ It provides customizable timers, full-screen popups, audio mute functionality, a
 - Customizable reminder timers.
 - Rich library of customizable reminder screens.
 - Full-screen popups with a 20-second countdown to prompt users to look away.
+- Skip a break from the keyboard by pressing Escape twice (when skipping is allowed; disabled in Strict Mode). See [Escape-to-skip](docs/escape-to-skip.md).
+- Lock your screen straight from the break screen (macOS, Windows, Linux). See [Lock screen](docs/lock-screen.md).
 - Customizable dashboard for settings and preferences.
 - Usage time tracking, can see daily, weekly, and lifetime usage stats.
 - All future feature updates based on community feedback.
@@ -44,11 +46,11 @@ The **20-20-20 rule** is a guideline to reduce eye strain caused by staring at s
 ## License
 
 - **GNU General Public License (GPL) v3 + Additional Commercial Restrictions:** Open-source use. [GNU General Public License (GPL) v3 + Additional Commercial Restrictions](./LICENSE.txt)
-- **Commercial License:** For business purposes. Contact Noman Dhoni at [alnoman.dhoni@gmail.com](mailto:alnoman.dhoni@gmail.com?subject=Blink%20Eye:%20) for licensing options.
+- **Commercial License:** For business purposes. Contact [Dhoni Labs](https://github.com/DhoniLabs) at [alnoman.dhoni@gmail.com](mailto:alnoman.dhoni@gmail.com?subject=Blink%20Eye:%20) for licensing options.
 
 ## Contact
 
-For inquiries and support, please contact Noman Dhoni:
+For inquiries and support, please contact [Dhoni Labs](https://github.com/DhoniLabs):
 
 - Email: [alnoman.dhoni@gmail.com](mailto:alnoman.dhoni@gmail.com?subject=Blink%20Eye:%20)
 - Twitter: [@nomandhoni](https://twitter.com/nomandhoni/)

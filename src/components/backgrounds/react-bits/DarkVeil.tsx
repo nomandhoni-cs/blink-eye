@@ -347,7 +347,7 @@ export const DarkVeil = ({
       antialias: false,
       depth: false,
       stencil: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     if (!container || !canvas) return undefined;
     if (!gl) {
