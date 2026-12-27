@@ -115,8 +115,9 @@ export function layoutBar(height: number, vmin: number) {
  * The countdown used to consume most of the screen height, crowding the
  * message and controls out. Sizes are now set from a deliberate type
  * hierarchy (font-size, as a share of the short viewport side):
- * countdown ≈ 0.18–0.21, message ≈ 0.036, time/meta row ≈ 0.021 — roughly
- * a 6:1 step from digits to message and 1.7:1 from message to meta, which
+ * countdown ≈ 0.18–0.21, message ≈ 0.036, time/meta row ≈ 0.0165 — roughly
+ * a 6:1 step from digits to message and 2.2:1 from message to meta, so the
+ * time row reads as a quiet caption under the reminder text, never rivaling it,
  * keeps the timer the hero without letting it swallow the composition.
  * (Font-size overstates the visible height: Quicksand's cap height is
  * ≈0.70em, so a dial font of 0.21·vmin renders digits ≈0.15·vmin tall.)
@@ -195,11 +196,12 @@ export function circleDigitSize(
   return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 11rem)`;
 }
 
-/** The "Ready?" splash shown while the overlay loads. */
+/** The "Ready?" splash shown while the overlay loads. Deliberately giant:
+ * it fills the screen for a moment before the break begins. */
 export function splashSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.105;
-  const cap = Math.min(width * 0.5, height * 0.28);
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 9rem)`;
+  const preferred = Math.min(width, height) * 0.16;
+  const cap = Math.min(width * 0.6, height * 0.4);
+  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
 }
 
 /** Reminder message under the timer; long copy stays readable on any screen. */
@@ -209,9 +211,11 @@ export function messageSize(width: number, height: number): string {
   return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 2.75rem)`;
 }
 
-/** Current-time / screen-on-time row: one step below the message. */
+/** Current-time / screen-on-time row: well below the message in size (and
+ * lighter/quieter in weight and opacity at the call site), so it supports
+ * the reminder text instead of competing with it. */
 export function metaSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.021;
-  const cap = Math.min(width * 0.02, height * 0.035);
-  return `clamp(0.9375rem, ${Math.min(preferred, cap)}px, 1.375rem)`;
+  const preferred = Math.min(width, height) * 0.0165;
+  const cap = Math.min(width * 0.016, height * 0.028);
+  return `clamp(0.875rem, ${Math.min(preferred, cap)}px, 1.125rem)`;
 }

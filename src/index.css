@@ -451,26 +451,55 @@
 @keyframes countdown-digit-in {
   from {
     opacity: 0;
-    transform: translateY(-0.3em) scale(0.9);
-    filter: blur(0.05em);
+    transform: translateY(-0.18em) scale(0.95);
+    filter: blur(0.03em);
   }
 }
 @keyframes countdown-digit-out {
   to {
     opacity: 0;
-    transform: translateY(0.3em) scale(0.9);
-    filter: blur(0.05em);
+    transform: translateY(0.18em) scale(0.95);
+    filter: blur(0.03em);
   }
 }
 .countdown-digit-in {
-  animation: countdown-digit-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: countdown-digit-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .countdown-digit-out {
-  animation: countdown-digit-out 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: countdown-digit-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Overlay entrances, inspired by LookAway's break screen: the whole
+   composition fades in like a soft exhale instead of popping sharp.
+   `backwards` fill applies the first frame during the stagger delay, then
+   hands control back to natural styles (so button hover motion survives).
+   - .reminder-pop: the timer itself — a slow scale/deblur settle.
+   - .reminder-rise: message, time row and skip button rising in sequence
+     via an inline `animationDelay` at the call site. */
+@keyframes reminder-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(8px);
+  }
+}
+@keyframes reminder-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+}
+.reminder-pop {
+  animation: reminder-pop 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.reminder-rise {
+  animation: reminder-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .countdown-digit-in { animation: none; }
   .countdown-digit-out { display: none; }
+  .reminder-pop, .reminder-rise { animation: none; }
 }
 
 /* Premium nudge: the logo blinks now and then. */

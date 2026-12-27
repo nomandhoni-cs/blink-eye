@@ -239,7 +239,8 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
       onClick={handleSnooze}
       variant="outline"
       size="lg"
-      className="countdown-font mt-[clamp(1.25rem,3.5vmin,2.5rem)] rounded-full border border-white/20 bg-white/5 px-6 text-base opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
+      style={{ animationDelay: "420ms" }}
+      className="countdown-font reminder-rise mt-[clamp(1.5rem,4vmin,2.75rem)] rounded-full border border-white/20 bg-white/5 px-6 text-base opacity-90 shadow-lg backdrop-blur-2xl transition-all hover:scale-105 hover:bg-white/10"
     >
       <ChevronsRight className="mr-1 h-5 w-5" />
       {t("reminderOverlay.skipThisTime")}
@@ -269,10 +270,10 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
   // vertical skin aligns it to the start of its side column.
   const metaRow = (align: "center" | "start" = "center", className = "") => (
     <div
-      className={`flex flex-wrap items-center gap-x-[clamp(0.75rem,1.8vmin,1.25rem)] gap-y-1 countdown-font opacity-70 ${
+      className={`reminder-rise flex flex-wrap items-center gap-x-[clamp(0.75rem,1.8vmin,1.25rem)] gap-y-1 countdown-font opacity-55 ${
         align === "center" ? "justify-center" : "justify-start"
       } ${className}`}
-      style={{ fontSize: metaFontSize }}
+      style={{ fontSize: metaFontSize, fontWeight: 500, animationDelay: "280ms" }}
     >
       <CurrentTime />
       <span className="h-[0.32em] w-[0.32em] shrink-0 rounded-full bg-black/40 dark:bg-white/40" />
@@ -285,7 +286,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
       case "bar":
         return (
           <div className="flex h-full w-full flex-col items-center justify-center">
-            <div className="animate-in flex flex-col items-center">
+            <div className="reminder-pop flex flex-col items-center">
               <div
                 className="flex items-end"
                 style={{ fontSize: digitSize.bar }}
@@ -307,14 +308,14 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             </div>
 
             <p
-              className="mt-[clamp(1.75rem,4.5vmin,3rem)] w-[min(80vw,72rem)] text-center text-balance countdown-font leading-snug tracking-tight"
-              style={{ fontSize: messageFontSize }}
+              className="reminder-rise mt-[clamp(2rem,5vmin,3.5rem)] w-[min(80vw,72rem)] text-center text-balance countdown-font leading-snug tracking-tight"
+              style={{ fontSize: messageFontSize, animationDelay: "150ms" }}
             >
               {displayText}
             </p>
-            {metaRow("center", "mt-[clamp(1rem,2.5vmin,1.75rem)]")}
+            {metaRow("center", "mt-[clamp(1.25rem,3vmin,2rem)]")}
             {!isStrictMode && canSnooze && (
-              <div className="mt-[clamp(1.25rem,3.5vmin,2.5rem)]">
+              <div className="reminder-rise mt-[clamp(1.5rem,4vmin,2.75rem)]" style={{ animationDelay: "420ms" }}>
                 <Button
                   onClick={handleSnooze}
                   size="lg"
@@ -343,19 +344,19 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
               duration={reminderDuration}
               running={countdownStarted}
             />
-            <div className="animate-in fade-in relative flex w-[min(80vw,72rem)] flex-col items-center text-center">
+            <div className="reminder-pop relative flex w-[min(80vw,72rem)] flex-col items-center text-center">
               <CountdownNumerals
                 value={clockTime}
                 previous={clockLastSecond}
                 style={{ fontSize: digitSize.dial }}
               />
               <p
-                className="mt-[clamp(1.5rem,4vmin,2.75rem)] w-full countdown-font text-balance leading-snug tracking-tight"
-                style={{ fontSize: messageFontSize }}
+                className="reminder-rise mt-[clamp(1.75rem,5vmin,3.25rem)] w-full countdown-font text-balance leading-snug tracking-tight"
+                style={{ fontSize: messageFontSize, animationDelay: "150ms" }}
               >
                 {displayText}
               </p>
-              {metaRow("center", "mt-[clamp(1rem,2.5vmin,1.75rem)]")}
+              {metaRow("center", "mt-[clamp(1.25rem,3vmin,2rem)]")}
               {glassSkipButton}
             </div>
           </>
@@ -367,7 +368,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
         // than in the 80%-wide centered stack the other skins use. Spacing
         // and type steps match the shared system regardless.
         return (
-          <div className="animate-in fade-in grid h-full w-full grid-cols-[1fr_auto_1fr] items-center gap-[clamp(2rem,6vmin,4.5rem)]">
+          <div className="reminder-pop grid h-full w-full grid-cols-[1fr_auto_1fr] items-center gap-[clamp(2rem,6vmin,4.5rem)]">
             <div className="flex justify-end">
               <CountdownNumerals
                 value={clockTime}
@@ -382,12 +383,12 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             />
             <div className="flex max-w-[34vw] flex-col items-start">
               <p
-                className="countdown-font text-balance leading-snug tracking-tight"
-                style={{ fontSize: messageFontSize }}
+                className="reminder-rise countdown-font text-balance leading-snug tracking-tight"
+                style={{ fontSize: messageFontSize, animationDelay: "150ms" }}
               >
                 {displayText}
               </p>
-              {metaRow("start", "mt-[clamp(1rem,2.5vmin,1.75rem)]")}
+              {metaRow("start", "mt-[clamp(1.25rem,3vmin,2rem)]")}
               {glassSkipButton}
             </div>
           </div>
@@ -397,7 +398,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
         return (
           <div className="flex min-h-screen flex-col items-center justify-center p-4">
             <div
-              className="relative"
+              className="reminder-pop relative"
               style={{ height: ringSize, width: ringSize }}
             >
               <svg className="h-full w-full -rotate-90" viewBox="0 0 110 110">
@@ -435,13 +436,13 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
             </div>
 
             <p
-              className="mt-[clamp(1.75rem,4.5vmin,3rem)] w-[min(80vw,72rem)] text-center countdown-font text-balance leading-snug tracking-tight"
-              style={{ fontSize: messageFontSize }}
+              className="reminder-rise mt-[clamp(2rem,5vmin,3.5rem)] w-[min(80vw,72rem)] text-center countdown-font text-balance leading-snug tracking-tight"
+              style={{ fontSize: messageFontSize, animationDelay: "150ms" }}
             >
               {displayText}
             </p>
 
-            {metaRow("center", "mt-[clamp(1rem,2.5vmin,1.75rem)]")}
+            {metaRow("center", "mt-[clamp(1.25rem,3vmin,2rem)]")}
 
             {glassSkipButton}
           </div>
@@ -454,7 +455,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
       <div className="relative flex h-full w-full flex-col items-center justify-center px-4">
         {isLoading ? (
           <div
-            className="countdown-font tracking-tight"
+            className="countdown-font reminder-pop tracking-tight"
             style={{ fontSize: splashFontSize }}
           >
             Ready?
