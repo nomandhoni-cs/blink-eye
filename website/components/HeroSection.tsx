@@ -26,14 +26,22 @@ const HeroSection = () => {
       {/* Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-16">
         <div className="flex flex-col items-center text-center space-y-8">
-          {/* App logo */}
+          {/* App logo — paired light/dark tiles, each lit from the top-left */}
           <Image
-            src="/app-icon.webp"
+            src="/app-icon-light.webp"
             alt="Blink Eye logo"
             width={512}
             height={512}
             priority
-            className="h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-3px_8px_rgba(0,0,0,0.35),0_24px_48px_-16px_rgba(0,0,0,0.5)] ring-1 ring-black/10 dark:ring-white/10"
+            className="h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_-3px_8px_rgba(15,18,25,0.18),0_24px_48px_-16px_rgba(15,18,25,0.35)] ring-1 ring-black/10 dark:hidden"
+          />
+          <Image
+            src="/app-icon-dark.webp"
+            alt="Blink Eye logo"
+            width={512}
+            height={512}
+            priority
+            className="hidden h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-3px_8px_rgba(0,0,0,0.4),0_24px_48px_-16px_rgba(0,0,0,0.55)] ring-1 ring-white/10 dark:block"
           />
 
           {/* Headline */}
