@@ -33,7 +33,7 @@ const HeroSection = () => {
             width={512}
             height={512}
             priority
-            className="h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_-3px_8px_rgba(15,18,25,0.18),0_24px_48px_-16px_rgba(15,18,25,0.35)] ring-1 ring-black/10 dark:hidden"
+            className="h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_-3px_8px_rgba(15,18,25,0.18),0_24px_48px_-16px_rgba(15,18,25,0.35)] ring-1 ring-black/10 transition-transform duration-300 ease-out hover:[transform:perspective(700px)_rotateX(6deg)_rotateY(-8deg)_scale(1.04)] dark:hidden"
           />
           <Image
             src="/app-icon-dark.webp"
@@ -41,7 +41,7 @@ const HeroSection = () => {
             width={512}
             height={512}
             priority
-            className="hidden h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-3px_8px_rgba(0,0,0,0.4),0_24px_48px_-16px_rgba(0,0,0,0.55)] ring-1 ring-white/10 dark:block"
+            className="hidden h-24 w-24 sm:h-32 sm:w-32 rounded-[24%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),inset_0_-3px_8px_rgba(0,0,0,0.4),0_24px_48px_-16px_rgba(0,0,0,0.55)] ring-1 ring-white/10 transition-transform duration-300 ease-out hover:[transform:perspective(700px)_rotateX(6deg)_rotateY(-8deg)_scale(1.04)] dark:block"
           />
 
           {/* Headline */}
