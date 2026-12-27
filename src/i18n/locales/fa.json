@@ -446,7 +446,10 @@
       "floatingLines": "خطوط شناور",
       "galaxy": "کهکشان",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "حساب‌های رایگان و دوره‌های منقضی از صفحه پیش‌فرض استفاده می‌کنند. لایسنس همه صحنه‌ها را باز می‌کند."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "خطوط شناور",
       "galaxy": "کهکشان",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

@@ -446,7 +446,10 @@
       "floatingLines": "خطوط عائمة",
       "galaxy": "مجرة",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "الحسابات المجانية والفترات التجريبية المنتهية تستخدم الشاشة الافتراضية. الترخيص يفتح كل المشاهد."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "خطوط عائمة",
       "galaxy": "مجرة",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

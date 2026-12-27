@@ -446,7 +446,10 @@
       "floatingLines": "เส้นลอย",
       "galaxy": "กาแล็กซี",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "บัญชีฟรีและการทดลองที่หมดอายุใช้หน้าจอเริ่มต้น ใบอนุญาตปลดล็อกทุกฉาก"
   },
@@ -611,7 +614,10 @@
       "floatingLines": "เส้นลอย",
       "galaxy": "กาแล็กซี",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

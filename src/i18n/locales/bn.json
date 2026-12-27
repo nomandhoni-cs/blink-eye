@@ -446,7 +446,10 @@
       "floatingLines": "ভাসমান রেখা",
       "galaxy": "ছায়াপথ",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "ফ্রি ও মেয়াদোত্তীর্ণ অ্যাকাউন্ট ডিফল্ট পর্দা ব্যবহার করে। লাইসেন্স সব দৃশ্য আনলক করে।"
   },
@@ -611,7 +614,10 @@
       "floatingLines": "ভাসমান রেখা",
       "galaxy": "ছায়াপথ",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

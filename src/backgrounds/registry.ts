@@ -35,7 +35,10 @@ export type BackgroundStyle =
   | "floatingLines"
   | "galaxy"
   | "lightfall"
-  | "lineWaves";
+  | "lineWaves"
+  | "heatwave"
+  | "lineSpiral"
+  | "silk";
 
 export interface BackgroundEntry {
   /** Style key persisted in appconfig.db (`reminderBackgroundStyle`). */
@@ -71,6 +74,9 @@ export const BACKGROUND_REGISTRY: BackgroundEntry[] = [
   { style: "galaxy",                  entry: "reminder-galaxy.html",              label: "Galaxy" },
   { style: "lightfall",               entry: "reminder-lightfall.html",           label: "Lightfall" },
   { style: "lineWaves",               entry: "reminder-linewaves.html",           label: "Line Waves" },
+  { style: "heatwave",                entry: "reminder-heatwave.html",            label: "Heatwave" },
+  { style: "lineSpiral",              entry: "reminder-linespiral.html",          label: "Line Spiral" },
+  { style: "silk",                    entry: "reminder-silk.html",                label: "Silk" },
 ];
 
 export const DEFAULT_BACKGROUND_ENTRY = "reminder-default.html";

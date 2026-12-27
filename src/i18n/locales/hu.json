@@ -447,7 +447,10 @@
       "floatingLines": "Lebegő vonalak",
       "galaxy": "Galaxis",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "soon": {
@@ -608,7 +611,10 @@
       "floatingLines": "Lebegő vonalak",
       "galaxy": "Galaxis",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

@@ -446,7 +446,10 @@
       "floatingLines": "קווים צפים",
       "galaxy": "גלקסיה",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "חשבונות חינמיים וניסיונות שפגו משתמשים במסך ברירת המחדל. רישיון פותר את כל הסצנות."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "קווים צפים",
       "galaxy": "גלקסיה",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

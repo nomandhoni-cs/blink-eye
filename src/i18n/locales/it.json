@@ -446,7 +446,10 @@
       "floatingLines": "Linee fluttuanti",
       "galaxy": "Galassia",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "Account gratuiti e prove scadute usano lo schermo predefinito. Una licenza sblocca tutte le scene."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "Linee fluttuanti",
       "galaxy": "Galassia",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

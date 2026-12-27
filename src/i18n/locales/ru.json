@@ -446,7 +446,10 @@
       "floatingLines": "Плавающие линии",
       "galaxy": "Галактика",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "Бесплатные аккаунты и истёкшие пробные периоды используют экран по умолчанию. Лицензия открывает все сцены."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "Плавающие линии",
       "galaxy": "Галактика",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

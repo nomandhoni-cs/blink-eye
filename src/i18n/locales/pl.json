@@ -446,7 +446,10 @@
       "floatingLines": "Pływające linie",
       "galaxy": "Galaktyka",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "Darmowe konta i wygasłe wersje próbne korzystają z domyślnego ekranu. Licencja odblokowuje wszystkie sceny."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "Pływające linie",
       "galaxy": "Galaktyka",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

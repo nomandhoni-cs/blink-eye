@@ -449,7 +449,10 @@
       "floatingLines": "漂浮线条",
       "galaxy": "星系",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "免费和试用已过期的账号使用空白默认屏幕。许可证解锁所有场景。"
   },
@@ -615,7 +618,10 @@
       "floatingLines": "漂浮线条",
       "galaxy": "星系",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

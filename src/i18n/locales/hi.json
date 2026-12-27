@@ -446,7 +446,10 @@
       "floatingLines": "तैरती रेखाएँ",
       "galaxy": "आकाशगंगा",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "निःशुल्क और समाप्त परीक्षण खाते ब्लैंक डिफ़ॉल्ट स्क्रीन पर ब्रेक करते हैं। लाइसेंस हर दृश्य अनलॉक करता है।"
   },
@@ -612,7 +615,10 @@
       "floatingLines": "तैरती रेखाएँ",
       "galaxy": "आकाशगंगा",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

@@ -28,6 +28,9 @@ const Galaxy = React.lazy(() => import("./react-bits/Galaxy"));
 const Iridescence = React.lazy(() => import("./react-bits/Iridescence"));
 const Lightfall = React.lazy(() => import("./react-bits/Lightfall"));
 const LineWaves = React.lazy(() => import("./react-bits/LineWaves"));
+const Heatwave = React.lazy(() => import("./react-bits/Heatwave"));
+const LineSpiral = React.lazy(() => import("./react-bits/LineSpiral"));
+const Silk = React.lazy(() => import("./react-bits/Silk"));
 
 const FULLSCREEN: React.CSSProperties = {
   position: "fixed",
@@ -55,9 +58,21 @@ export function ScreenSaverScene({ style }: { style: string }) {
         ? isDark
           ? "#100d24"
           : "#f3f4ff"
-        : isDark
-          ? "#080a1b"
-          : "#f5f6ff";
+        : style === "heatwave"
+          ? isDark
+            ? "#0d0a26"
+            : "#eef0ff"
+          : style === "lineSpiral"
+            ? isDark
+              ? "#050816"
+              : "#eef1f8"
+            : style === "silk"
+              ? isDark
+                ? "#141118"
+                : "#f4f2f8"
+              : isDark
+                ? "#080a1b"
+                : "#f5f6ff";
 
   let scene: React.ReactNode = null;
 
@@ -499,6 +514,40 @@ export function ScreenSaverScene({ style }: { style: string }) {
           lightMode={!isDark}
           opacity={1}
           maxDevicePixelRatio={1}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "heatwave":
+      scene = (
+        <Heatwave
+          colors={
+            isDark
+              ? ["#4a3a9c", "#8eb2ea", "#6e8c3c", "#d6f2ef", "#f2d48c"]
+              : ["#4338ca", "#2563eb", "#4d7c0f", "#0f766e", "#b45309"]
+          }
+          source="bottom"
+          speed={1}
+          dpr={1}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "lineSpiral":
+      scene = (
+        <LineSpiral lightMode={!isDark} dpr={1} onRendererError={handleRendererError} style={FULLSCREEN} />
+      );
+      break;
+    case "silk":
+      scene = (
+        <Silk
+          color={isDark ? "#7B7481" : "#a49db8"}
+          sheenColor="#ffffff"
+          speed={3}
+          lightMode={!isDark}
+          dpr={1}
           onRendererError={handleRendererError}
           style={FULLSCREEN}
         />

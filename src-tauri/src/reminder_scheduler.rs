@@ -864,6 +864,9 @@ const BACKGROUND_STYLE_TO_ENTRY: &[(&str, &str)] = &[
     ("galaxy", "reminder-galaxy.html"),
     ("lightfall", "reminder-lightfall.html"),
     ("lineWaves", "reminder-linewaves.html"),
+    ("heatwave", "reminder-heatwave.html"),
+    ("lineSpiral", "reminder-linespiral.html"),
+    ("silk", "reminder-silk.html"),
 ];
 
 /// Creates the `config` table in `appconfig.db` and inserts default values if missing.

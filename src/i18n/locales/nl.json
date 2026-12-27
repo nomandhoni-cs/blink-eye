@@ -446,7 +446,10 @@
       "floatingLines": "Zwevende lijnen",
       "galaxy": "Sterrenstelsel",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "Gratis accounts en verlopen proefperiodes gebruiken het standaardscherm. Een licentie ontgrendelt alle scènes."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "Zwevende lijnen",
       "galaxy": "Sterrenstelsel",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

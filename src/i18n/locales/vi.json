@@ -446,7 +446,10 @@
       "floatingLines": "Đường nổi",
       "galaxy": "Thiên hà",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "Tài khoản miễn phí và bản thử hết hạn dùng màn hình mặc định. Giấy phép mở khoá mọi cảnh."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "Đường nổi",
       "galaxy": "Thiên hà",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

@@ -55,6 +55,12 @@ import lightfallLight from "../assets/thumbnails/lightfall-light.webp";
 import lightfallDark from "../assets/thumbnails/lightfall-dark.webp";
 import lineWavesLight from "../assets/thumbnails/line-waves-light.webp";
 import lineWavesDark from "../assets/thumbnails/line-waves-dark.webp";
+import heatwaveLight from "../assets/thumbnails/heatwave-light.webp";
+import heatwaveDark from "../assets/thumbnails/heatwave-dark.webp";
+import lineSpiralLight from "../assets/thumbnails/line-spiral-light.webp";
+import lineSpiralDark from "../assets/thumbnails/line-spiral-dark.webp";
+import silkLight from "../assets/thumbnails/silk-light.webp";
+import silkDark from "../assets/thumbnails/silk-dark.webp";
 
 type ThemeThumbnail = string | { light: string; dark: string };
 
@@ -83,6 +89,9 @@ const thumbMap: Record<string, ThemeThumbnail> = {
   galaxy: { light: galaxyLight, dark: galaxyDark },
   lightfall: { light: lightfallLight, dark: lightfallDark },
   lineWaves: { light: lineWavesLight, dark: lineWavesDark },
+  heatwave: { light: heatwaveLight, dark: heatwaveDark },
+  lineSpiral: { light: lineSpiralLight, dark: lineSpiralDark },
+  silk: { light: silkLight, dark: silkDark },
 };
 
 const styles = [
@@ -113,6 +122,9 @@ const styles = [
   { value: "galaxy", labelKey: "galaxy" },
   { value: "lightfall", labelKey: "lightfall" },
   { value: "lineWaves", labelKey: "lineWaves" },
+  { value: "heatwave", labelKey: "heatwave" },
+  { value: "lineSpiral", labelKey: "lineSpiral" },
+  { value: "silk", labelKey: "silk" },
 ];
 
 /** Two-by-two collage of scene thumbnails, hinting at the shuffle rotation. */

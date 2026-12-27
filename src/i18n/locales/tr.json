@@ -446,7 +446,10 @@
       "floatingLines": "Yüzen çizgiler",
       "galaxy": "Galaksi",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "Ücretsiz ve süresi dolmuş hesaplar varsayılan ekranı kullanır. Lisans tüm sahneleri açar."
   },
@@ -611,7 +614,10 @@
       "floatingLines": "Yüzen çizgiler",
       "galaxy": "Galaksi",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

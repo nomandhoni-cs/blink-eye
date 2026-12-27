@@ -426,7 +426,10 @@
       "floatingLines": "Floating Lines",
       "galaxy": "Galaxy",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "soon": {
@@ -583,7 +586,10 @@
       "floatingLines": "Floating Lines",
       "galaxy": "Galaxy",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

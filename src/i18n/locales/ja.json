@@ -446,7 +446,10 @@
       "floatingLines": "浮遊ライン",
       "galaxy": "銀河",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "無料・期限切れアカウントは既定の画面です。ライセンスですべてのシーンを解放。"
   },
@@ -611,7 +614,10 @@
       "floatingLines": "浮遊ライン",
       "galaxy": "銀河",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {

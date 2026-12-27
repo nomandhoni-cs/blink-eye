@@ -446,7 +446,10 @@
       "floatingLines": "تیرتی لکیریں",
       "galaxy": "کہکشاں",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     },
     "freeNote": "مفت اور ختم شدہ آزمائشی اکاؤنٹس خالی ڈیفالٹ اسکرین استعمال کرتے ہیں۔ لائسنس تمام مناظر کھولتا ہے۔"
   },
@@ -611,7 +614,10 @@
       "floatingLines": "تیرتی لکیریں",
       "galaxy": "کہکشاں",
       "lightfall": "Lightfall",
-      "lineWaves": "Line Waves"
+      "lineWaves": "Line Waves",
+      "heatwave": "Heatwave",
+      "lineSpiral": "Line Spiral",
+      "silk": "Silk"
     }
   },
   "support": {
