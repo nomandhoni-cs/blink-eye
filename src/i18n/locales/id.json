@@ -444,7 +444,9 @@
       "faultyTerminal": "Terminal Rusak",
       "ferrofluid": "Ferrofluida",
       "floatingLines": "Garis Melayang",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Akun gratis dan uji coba kedaluwarsa memakai layar bawaan. Lisensi membuka semua adegan."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "Terminal Rusak",
       "ferrofluid": "Ferrofluida",
       "floatingLines": "Garis Melayang",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

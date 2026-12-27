@@ -444,7 +444,9 @@
       "faultyTerminal": "Неисправный терминал",
       "ferrofluid": "Ферромагнитная жидкость",
       "floatingLines": "Плавающие линии",
-      "galaxy": "Галактика"
+      "galaxy": "Галактика",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Бесплатные аккаунты и истёкшие пробные периоды используют экран по умолчанию. Лицензия открывает все сцены."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "Неисправный терминал",
       "ferrofluid": "Ферромагнитная жидкость",
       "floatingLines": "Плавающие линии",
-      "galaxy": "Галактика"
+      "galaxy": "Галактика",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

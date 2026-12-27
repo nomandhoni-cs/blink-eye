@@ -116,6 +116,19 @@ const CanvasShapes: React.FC<CanvasShapesProps> = ({
       return gradient;
     };
 
+    // Preload the optional particle image once. Previously a new Image was
+    // created (and reloaded) for every particle on every frame.
+    let loadedImage: HTMLImageElement | null = null;
+    if (image) {
+      loadedImage = new Image();
+      loadedImage.src = image;
+    }
+
+    // Background gradient, rebuilt only on resize. Previously a fresh
+    // CanvasGradient was allocated and the whole screen repainted with it
+    // on every frame.
+    let backgroundGradient: CanvasGradient | null = null;
+
     class Particle implements IParticle {
       x: number;
       y: number;
@@ -181,11 +194,8 @@ const CanvasShapes: React.FC<CanvasShapesProps> = ({
         ctx: CanvasRenderingContext2D,
         config: CanvasDrawConfig
       ): void {
-        if (image) {
-          const img = new Image();
-          img.src = image;
-          img.onload = () =>
-            ctx.drawImage(img, config.x, config.y, config.size, config.size);
+        if (loadedImage && loadedImage.complete && loadedImage.naturalWidth > 0) {
+          ctx.drawImage(loadedImage, config.x, config.y, config.size, config.size);
         }
       }
 
@@ -218,9 +228,9 @@ const CanvasShapes: React.FC<CanvasShapesProps> = ({
         }
       }
 
-      update(bounds: CanvasSize): void {
-        this.x += this.vx;
-        this.y += this.vy;
+      update(bounds: CanvasSize, step = 1): void {
+        this.x += this.vx * step;
+        this.y += this.vy * step;
         if (this.x < 0 || this.x > bounds.width) this.vx = -this.vx;
         if (this.y < 0 || this.y > bounds.height) this.vy = -this.vy;
       }
@@ -231,31 +241,79 @@ const CanvasShapes: React.FC<CanvasShapesProps> = ({
       particles.push(new Particle());
     }
 
+    // Mousemove used to spawn a particle per event (hundreds per second).
+    // Throttle by distance/time and keep the cap at the documented 250.
+    let lastSpawnX = 0;
+    let lastSpawnY = 0;
+    let lastSpawnAt = 0;
     const drawCircle = (event: MouseEvent): void => {
       const cursorX = event.pageX;
       const cursorY = event.pageY;
+      const now = performance.now();
+      const moved = Math.hypot(cursorX - lastSpawnX, cursorY - lastSpawnY);
+      if (moved < 24 && now - lastSpawnAt < 50) return;
+      lastSpawnX = cursorX;
+      lastSpawnY = cursorY;
+      lastSpawnAt = now;
       particles.unshift(new Particle(cursorX, cursorY));
-      if (particles.length > 500) particles.pop();
+      if (particles.length > 250) particles.pop();
+      wake();
     };
 
-    const loop = (): void => {
-      if (!ctx) return;
+    const reducedMotion =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    let raf = 0;
+    let lastDraw = 0;
+    let visible = true;
+
+    const renderFrame = (now: number): void => {
       ctx.clearRect(0, 0, canvasSize.width, canvasSize.height);
 
-      // Apply gradient background
-      const gradient = createGradient(ctx, canvasSize);
-      configureContext(ctx, { fillStyle: gradient });
+      // Apply gradient background (cached; rebuilt only on resize)
+      if (!backgroundGradient) backgroundGradient = createGradient(ctx, canvasSize);
+      configureContext(ctx, { fillStyle: backgroundGradient });
       ctx.fillRect(0, 0, canvasSize.width, canvasSize.height);
 
+      // Delta-time step in 60fps-frame units, so motion is identical at
+      // any refresh rate and at the capped frame rate.
+      const step = lastDraw ? Math.min(0.1, (now - lastDraw) / 1000) * 60 : 0;
+      lastDraw = now;
       particles.forEach((particle) => {
-        particle.update(canvasSize);
+        particle.update(canvasSize, step);
         particle.draw(ctx);
       });
-
-      requestAnimationFrame(loop);
     };
 
-    loop();
+    const loop = (now: number): void => {
+      raf = requestAnimationFrame(loop);
+      if (document.hidden || !visible) {
+        lastDraw = 0;
+        return;
+      }
+      // 60 fps cap: high-refresh WebViews don't need 120+ fps of the same
+      // scene (delta-time keeps the motion identical).
+      if (now - lastDraw < 1000 / 60) return;
+      renderFrame(now);
+    };
+
+    const wake = (): void => {
+      if (!raf && !reducedMotion) {
+        lastDraw = 0;
+        raf = requestAnimationFrame(loop);
+      } else if (reducedMotion) {
+        renderFrame(performance.now());
+      }
+    };
+    const onVisibility = (): void => wake();
+    const intersection = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible) wake();
+    });
+    intersection.observe(canvas);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    if (reducedMotion) renderFrame(performance.now());
+    else wake();
 
     canvas.addEventListener("click", drawCircle);
     canvas.addEventListener("mousemove", drawCircle);
@@ -266,11 +324,17 @@ const CanvasShapes: React.FC<CanvasShapesProps> = ({
         canvasSize.height = window.innerHeight;
         canvas.width = canvasSize.width;
         canvas.height = canvasSize.height;
+        backgroundGradient = null;
+        if (reducedMotion) renderFrame(performance.now());
       }
     };
     window.addEventListener("resize", handleResize);
 
     return () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      intersection.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", handleResize);
       canvas.removeEventListener("click", drawCircle);
       canvas.removeEventListener("mousemove", drawCircle);

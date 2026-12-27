@@ -444,7 +444,9 @@
       "faultyTerminal": "طرفية معطوبة",
       "ferrofluid": "سائل مغناطيسي",
       "floatingLines": "خطوط عائمة",
-      "galaxy": "مجرة"
+      "galaxy": "مجرة",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "الحسابات المجانية والفترات التجريبية المنتهية تستخدم الشاشة الافتراضية. الترخيص يفتح كل المشاهد."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "طرفية معطوبة",
       "ferrofluid": "سائل مغناطيسي",
       "floatingLines": "خطوط عائمة",
-      "galaxy": "مجرة"
+      "galaxy": "مجرة",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

@@ -444,7 +444,9 @@
       "faultyTerminal": "Terminal defect",
       "ferrofluid": "Ferofluid",
       "floatingLines": "Linii plutitoare",
-      "galaxy": "Galaxie"
+      "galaxy": "Galaxie",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "soon": {
@@ -603,7 +605,9 @@
       "faultyTerminal": "Terminal defect",
       "ferrofluid": "Ferofluid",
       "floatingLines": "Linii plutitoare",
-      "galaxy": "Galaxie"
+      "galaxy": "Galaxie",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

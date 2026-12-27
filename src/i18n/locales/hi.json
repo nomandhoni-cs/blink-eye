@@ -444,7 +444,9 @@
       "faultyTerminal": "दोषपूर्ण टर्मिनल",
       "ferrofluid": "फ़ेरोफ़्लूइड",
       "floatingLines": "तैरती रेखाएँ",
-      "galaxy": "आकाशगंगा"
+      "galaxy": "आकाशगंगा",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "निःशुल्क और समाप्त परीक्षण खाते ब्लैंक डिफ़ॉल्ट स्क्रीन पर ब्रेक करते हैं। लाइसेंस हर दृश्य अनलॉक करता है।"
   },
@@ -608,7 +610,9 @@
       "faultyTerminal": "दोषपूर्ण टर्मिनल",
       "ferrofluid": "फ़ेरोफ़्लूइड",
       "floatingLines": "तैरती रेखाएँ",
-      "galaxy": "आकाशगंगा"
+      "galaxy": "आकाशगंगा",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

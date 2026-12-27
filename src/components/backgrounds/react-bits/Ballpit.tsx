@@ -353,7 +353,7 @@ const Ballpit = ({
       antialias: false,
       depth: true,
       stencil: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     if (!container || !canvas) return undefined;
     if (!gl) {

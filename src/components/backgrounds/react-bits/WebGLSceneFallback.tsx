@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 type WebGLSceneFallbackProps = {
-  scene: "darkVeil" | "dither" | "dotGrid" | "faultyTerminal" | "ferrofluid" | "floatingLines" | "galaxy" | "ballpit" | "acidSquares" | "antigravity" | "balatro" | "crtWarp" | "iridescence";
+  scene: "darkVeil" | "dither" | "dotGrid" | "faultyTerminal" | "ferrofluid" | "floatingLines" | "galaxy" | "ballpit" | "acidSquares" | "antigravity" | "balatro" | "crtWarp" | "iridescence" | "lightfall" | "lineWaves";
   isDark: boolean;
 };
 
@@ -76,6 +76,18 @@ const sceneStyles: Record<WebGLSceneFallbackProps["scene"], (isDark: boolean) =>
     backgroundImage: isDark
       ? "repeating-linear-gradient(0deg, transparent 0 3px, rgba(127, 255, 210, .11) 4px), radial-gradient(ellipse at 50% 50%, rgba(28, 133, 99, .4), transparent 70%)"
       : "repeating-linear-gradient(0deg, transparent 0 3px, rgba(36, 95, 199, .08) 4px), radial-gradient(ellipse at 50% 50%, rgba(77, 129, 220, .3), transparent 70%)",
+  }),
+  lineWaves: (isDark) => ({
+    backgroundColor: isDark ? "#0a0f1e" : "#eef1f6",
+    backgroundImage: isDark
+      ? "repeating-linear-gradient(123deg, transparent 0 13px, rgba(255,255,255,.34) 14px 15px, transparent 16px 29px), radial-gradient(ellipse at 50% 55%, rgba(129,140,248,.35), transparent 60%), linear-gradient(135deg, #0a0f1e, #131a2e 55%, #0a0f1e)"
+      : "repeating-linear-gradient(123deg, transparent 0 13px, rgba(71,85,105,.38) 14px 15px, transparent 16px 29px), radial-gradient(ellipse at 50% 55%, rgba(99,102,241,.22), transparent 60%), linear-gradient(135deg, #eef1f6, #ffffff 55%, #e6ebf5)",
+  }),
+  lightfall: (isDark) => ({
+    backgroundColor: isDark ? "#0b1120" : "#94a3b8",
+    backgroundImage: isDark
+      ? "repeating-linear-gradient(97deg, transparent 0 34px, rgba(255,255,255,.28) 35px 36px, transparent 37px 78px), radial-gradient(ellipse at 50% 0%, rgba(148,163,184,.5), transparent 55%), linear-gradient(180deg, #1e293b, #0b1120 70%)"
+      : "repeating-linear-gradient(97deg, transparent 0 34px, rgba(71,85,105,.3) 35px 36px, transparent 37px 78px), radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.55), transparent 55%), linear-gradient(180deg, #cbd5e1, #94a3b8 75%)",
   }),
   iridescence: (isDark) => ({
     backgroundColor: isDark ? "#0d1027" : "#f4f5ff",

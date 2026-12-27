@@ -424,7 +424,9 @@
       "faultyTerminal": "Faulty Terminal",
       "ferrofluid": "Ferrofluid",
       "floatingLines": "Floating Lines",
-      "galaxy": "Galaxy"
+      "galaxy": "Galaxy",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "soon": {
@@ -579,7 +581,9 @@
       "faultyTerminal": "Faulty Terminal",
       "ferrofluid": "Ferrofluid",
       "floatingLines": "Floating Lines",
-      "galaxy": "Galaxy"
+      "galaxy": "Galaxy",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

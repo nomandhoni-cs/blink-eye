@@ -444,7 +444,9 @@
       "faultyTerminal": "Arızalı terminal",
       "ferrofluid": "Ferro sıvı",
       "floatingLines": "Yüzen çizgiler",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Ücretsiz ve süresi dolmuş hesaplar varsayılan ekranı kullanır. Lisans tüm sahneleri açar."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "Arızalı terminal",
       "ferrofluid": "Ferro sıvı",
       "floatingLines": "Yüzen çizgiler",
-      "galaxy": "Galaksi"
+      "galaxy": "Galaksi",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

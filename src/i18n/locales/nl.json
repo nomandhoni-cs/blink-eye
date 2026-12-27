@@ -444,7 +444,9 @@
       "faultyTerminal": "Defecte terminal",
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Zwevende lijnen",
-      "galaxy": "Sterrenstelsel"
+      "galaxy": "Sterrenstelsel",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Gratis accounts en verlopen proefperiodes gebruiken het standaardscherm. Een licentie ontgrendelt alle scènes."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "Defecte terminal",
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Zwevende lijnen",
-      "galaxy": "Sterrenstelsel"
+      "galaxy": "Sterrenstelsel",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

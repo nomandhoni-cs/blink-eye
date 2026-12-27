@@ -444,7 +444,9 @@
       "faultyTerminal": "ত্রুটিপূর্ণ টার্মিনাল",
       "ferrofluid": "ফেরোফ্লুইড",
       "floatingLines": "ভাসমান রেখা",
-      "galaxy": "ছায়াপথ"
+      "galaxy": "ছায়াপথ",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "ফ্রি ও মেয়াদোত্তীর্ণ অ্যাকাউন্ট ডিফল্ট পর্দা ব্যবহার করে। লাইসেন্স সব দৃশ্য আনলক করে।"
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "ত্রুটিপূর্ণ টার্মিনাল",
       "ferrofluid": "ফেরোফ্লুইড",
       "floatingLines": "ভাসমান রেখা",
-      "galaxy": "ছায়াপথ"
+      "galaxy": "ছায়াপথ",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

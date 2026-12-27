@@ -130,6 +130,7 @@
     }
     /*Aurora Background Stop */
 
+
     /* Premium button hover shine — plays once per hover */
     --animate-shine: shine 1.1s ease-in-out forwards;
     @keyframes shine {
@@ -139,6 +140,14 @@
         to {
             background-position: -200% 0;
         }
+    }
+}
+
+/* Aurora is a slow ambient loop; freeze it entirely for reduced motion
+   (it is otherwise a perpetual fullscreen repaint, costly in WebKit). */
+@media (prefers-reduced-motion: reduce) {
+    .animate-aurora {
+        animation: none;
     }
 }
 

@@ -444,7 +444,9 @@
       "faultyTerminal": "Defektes Terminal",
       "ferrofluid": "Ferrofluid",
       "floatingLines": "Schwebende Linien",
-      "galaxy": "Galaxie"
+      "galaxy": "Galaxie",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Kostenlose Konten und abgelaufene Testphasen nutzen den leeren Standardbildschirm. Eine Lizenz schaltet alle Szenen frei."
   },
@@ -608,7 +610,9 @@
       "faultyTerminal": "Defektes Terminal",
       "ferrofluid": "Ferrofluid",
       "floatingLines": "Schwebende Linien",
-      "galaxy": "Galaxie"
+      "galaxy": "Galaxie",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

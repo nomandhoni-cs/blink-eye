@@ -444,7 +444,9 @@
       "faultyTerminal": "خراب ٹرمینل",
       "ferrofluid": "فیرو فلوئڈ",
       "floatingLines": "تیرتی لکیریں",
-      "galaxy": "کہکشاں"
+      "galaxy": "کہکشاں",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "مفت اور ختم شدہ آزمائشی اکاؤنٹس خالی ڈیفالٹ اسکرین استعمال کرتے ہیں۔ لائسنس تمام مناظر کھولتا ہے۔"
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "خراب ٹرمینل",
       "ferrofluid": "فیرو فلوئڈ",
       "floatingLines": "تیرتی لکیریں",
-      "galaxy": "کہکشاں"
+      "galaxy": "کہکشاں",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

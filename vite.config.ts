@@ -55,6 +55,8 @@ export default defineConfig(async () => ({
         "reminder-ferrofluid": "reminder-ferrofluid.html",
         "reminder-floatinglines": "reminder-floatinglines.html",
         "reminder-galaxy": "reminder-galaxy.html",
+        "reminder-lightfall": "reminder-lightfall.html",
+        "reminder-linewaves": "reminder-linewaves.html",
       },
     },
   },

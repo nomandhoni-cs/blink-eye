@@ -444,7 +444,9 @@
       "faultyTerminal": "Wadliwy terminal",
       "ferrofluid": "Ferrociecz",
       "floatingLines": "Pływające linie",
-      "galaxy": "Galaktyka"
+      "galaxy": "Galaktyka",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Darmowe konta i wygasłe wersje próbne korzystają z domyślnego ekranu. Licencja odblokowuje wszystkie sceny."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "Wadliwy terminal",
       "ferrofluid": "Ferrociecz",
       "floatingLines": "Pływające linie",
-      "galaxy": "Galaktyka"
+      "galaxy": "Galaktyka",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

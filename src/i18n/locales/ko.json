@@ -444,7 +444,9 @@
       "faultyTerminal": "고장 난 터미널",
       "ferrofluid": "자성 유체",
       "floatingLines": "떠다니는 선",
-      "galaxy": "은하"
+      "galaxy": "은하",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "무료 계정과 만료된 평가판은 기본 화면을 사용합니다. 라이선스로 모든 장면을 해제하세요."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "고장 난 터미널",
       "ferrofluid": "자성 유체",
       "floatingLines": "떠다니는 선",
-      "galaxy": "은하"
+      "galaxy": "은하",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

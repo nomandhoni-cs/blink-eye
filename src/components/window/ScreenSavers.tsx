@@ -45,6 +45,10 @@ import floatingLinesLight from "../../assets/thumbnails/floating-lines-light.web
 import floatingLinesDark from "../../assets/thumbnails/floating-lines-dark.webp";
 import galaxyLight from "../../assets/thumbnails/galaxy-light.webp";
 import galaxyDark from "../../assets/thumbnails/galaxy-dark.webp";
+import lightfallLight from "../../assets/thumbnails/lightfall-light.webp";
+import lightfallDark from "../../assets/thumbnails/lightfall-dark.webp";
+import lineWavesLight from "../../assets/thumbnails/line-waves-light.webp";
+import lineWavesDark from "../../assets/thumbnails/line-waves-dark.webp";
 
 type ThemeThumbnail = string | { light: string; dark: string };
 
@@ -71,6 +75,8 @@ const thumbMap: Record<string, ThemeThumbnail> = {
   ferrofluid: { light: ferrofluidLight, dark: ferrofluidDark },
   floatingLines: { light: floatingLinesLight, dark: floatingLinesDark },
   galaxy: { light: galaxyLight, dark: galaxyDark },
+  lightfall: { light: lightfallLight, dark: lightfallDark },
+  lineWaves: { light: lineWavesLight, dark: lineWavesDark },
 };
 
 const styles = [
@@ -96,6 +102,8 @@ const styles = [
   { value: "ferrofluid", labelKey: "ferrofluid" },
   { value: "floatingLines", labelKey: "floatingLines" },
   { value: "galaxy", labelKey: "galaxy" },
+  { value: "lightfall", labelKey: "lightfall" },
+  { value: "lineWaves", labelKey: "lineWaves" },
 ];
 
 const openScreenSaverWindow = () => {

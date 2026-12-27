@@ -33,7 +33,9 @@ export type BackgroundStyle =
   | "faultyTerminal"
   | "ferrofluid"
   | "floatingLines"
-  | "galaxy";
+  | "galaxy"
+  | "lightfall"
+  | "lineWaves";
 
 export interface BackgroundEntry {
   /** Style key persisted in appconfig.db (`reminderBackgroundStyle`). */
@@ -67,6 +69,8 @@ export const BACKGROUND_REGISTRY: BackgroundEntry[] = [
   { style: "ferrofluid",              entry: "reminder-ferrofluid.html",          label: "Ferrofluid" },
   { style: "floatingLines",           entry: "reminder-floatinglines.html",       label: "Floating Lines" },
   { style: "galaxy",                  entry: "reminder-galaxy.html",              label: "Galaxy" },
+  { style: "lightfall",               entry: "reminder-lightfall.html",           label: "Lightfall" },
+  { style: "lineWaves",               entry: "reminder-linewaves.html",           label: "Line Waves" },
 ];
 
 export const DEFAULT_BACKGROUND_ENTRY = "reminder-default.html";

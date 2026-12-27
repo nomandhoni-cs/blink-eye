@@ -445,7 +445,9 @@
       "faultyTerminal": "Hibás terminál",
       "ferrofluid": "Fero-folyadék",
       "floatingLines": "Lebegő vonalak",
-      "galaxy": "Galaxis"
+      "galaxy": "Galaxis",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "soon": {
@@ -604,7 +606,9 @@
       "faultyTerminal": "Hibás terminál",
       "ferrofluid": "Fero-folyadék",
       "floatingLines": "Lebegő vonalak",
-      "galaxy": "Galaxis"
+      "galaxy": "Galaxis",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

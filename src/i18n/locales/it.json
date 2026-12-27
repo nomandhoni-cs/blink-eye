@@ -444,7 +444,9 @@
       "faultyTerminal": "Terminale difettoso",
       "ferrofluid": "Ferrofluido",
       "floatingLines": "Linee fluttuanti",
-      "galaxy": "Galassia"
+      "galaxy": "Galassia",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Account gratuiti e prove scadute usano lo schermo predefinito. Una licenza sblocca tutte le scene."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "Terminale difettoso",
       "ferrofluid": "Ferrofluido",
       "floatingLines": "Linee fluttuanti",
-      "galaxy": "Galassia"
+      "galaxy": "Galassia",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

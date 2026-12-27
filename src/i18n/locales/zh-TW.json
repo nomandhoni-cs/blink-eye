@@ -447,7 +447,9 @@
       "faultyTerminal": "故障終端機",
       "ferrofluid": "鐵磁流體",
       "floatingLines": "漂浮線條",
-      "galaxy": "星系"
+      "galaxy": "星系",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "免费和试用已过期的账号使用空白默认屏幕。许可证解锁所有场景。"
   },
@@ -611,7 +613,9 @@
       "faultyTerminal": "故障終端機",
       "ferrofluid": "鐵磁流體",
       "floatingLines": "漂浮線條",
-      "galaxy": "星系"
+      "galaxy": "星系",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

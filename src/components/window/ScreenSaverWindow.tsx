@@ -102,6 +102,8 @@ const ScreenSaverWindow: React.FC = () => {
       case "ferrofluid":
       case "floatingLines":
       case "galaxy":
+      case "lightfall":
+      case "lineWaves":
         return <ScreenSaverScene style={backgroundStyle} />;
       default:
         return <AuroraBackground />;

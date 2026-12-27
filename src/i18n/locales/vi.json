@@ -444,7 +444,9 @@
       "faultyTerminal": "Thiết bị cuối hỏng",
       "ferrofluid": "Chất lỏng từ",
       "floatingLines": "Đường nổi",
-      "galaxy": "Thiên hà"
+      "galaxy": "Thiên hà",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "Tài khoản miễn phí và bản thử hết hạn dùng màn hình mặc định. Giấy phép mở khoá mọi cảnh."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "Thiết bị cuối hỏng",
       "ferrofluid": "Chất lỏng từ",
       "floatingLines": "Đường nổi",
-      "galaxy": "Thiên hà"
+      "galaxy": "Thiên hà",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

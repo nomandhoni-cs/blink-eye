@@ -20,7 +20,7 @@ import auroraThumb from "../assets/thumbnails/aurora-clean.webp";
 import freespritThumb from "../assets/thumbnails/free-spirit-clean.webp";
 import particleThumb from "../assets/thumbnails/particle-wave-clean.webp";
 import starryThumb from "../assets/thumbnails/starry-background-clean.webp";
-import beamThumb from "../assets/thumbnails/beam-of-life-clean.webp";
+import beamThumb from "../assets/thumbnails/beam-of-life-waves-clean.webp";
 import meteorThumb from "../assets/thumbnails/shooting-meteor-clean.webp";
 import gradientThumb from "../assets/thumbnails/plain-gradient-clean.webp";
 import canvasThumb from "../assets/thumbnails/canvas-shapes-clean.webp";
@@ -50,6 +50,10 @@ import floatingLinesLight from "../assets/thumbnails/floating-lines-light.webp";
 import floatingLinesDark from "../assets/thumbnails/floating-lines-dark.webp";
 import galaxyLight from "../assets/thumbnails/galaxy-light.webp";
 import galaxyDark from "../assets/thumbnails/galaxy-dark.webp";
+import lightfallLight from "../assets/thumbnails/lightfall-light.webp";
+import lightfallDark from "../assets/thumbnails/lightfall-dark.webp";
+import lineWavesLight from "../assets/thumbnails/line-waves-light.webp";
+import lineWavesDark from "../assets/thumbnails/line-waves-dark.webp";
 
 type ThemeThumbnail = string | { light: string; dark: string };
 
@@ -76,6 +80,8 @@ const thumbMap: Record<string, ThemeThumbnail> = {
   ferrofluid: { light: ferrofluidLight, dark: ferrofluidDark },
   floatingLines: { light: floatingLinesLight, dark: floatingLinesDark },
   galaxy: { light: galaxyLight, dark: galaxyDark },
+  lightfall: { light: lightfallLight, dark: lightfallDark },
+  lineWaves: { light: lineWavesLight, dark: lineWavesDark },
 };
 
 const styles = [
@@ -104,6 +110,8 @@ const styles = [
   { value: "ferrofluid", labelKey: "ferrofluid" },
   { value: "floatingLines", labelKey: "floatingLines" },
   { value: "galaxy", labelKey: "galaxy" },
+  { value: "lightfall", labelKey: "lightfall" },
+  { value: "lineWaves", labelKey: "lineWaves" },
 ];
 
 /** Two-by-two collage of scene thumbnails, hinting at the shuffle rotation. */

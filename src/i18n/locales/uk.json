@@ -444,7 +444,9 @@
       "faultyTerminal": "Несправний термінал",
       "ferrofluid": "Феромагнітна рідина",
       "floatingLines": "Плаваючі лінії",
-      "galaxy": "Галактика"
+      "galaxy": "Галактика",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "soon": {
@@ -603,7 +605,9 @@
       "faultyTerminal": "Несправний термінал",
       "ferrofluid": "Феромагнітна рідина",
       "floatingLines": "Плаваючі лінії",
-      "galaxy": "Галактика"
+      "galaxy": "Галактика",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

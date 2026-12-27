@@ -444,7 +444,9 @@
       "faultyTerminal": "מסוף פגום",
       "ferrofluid": "נוזל פרומגנטי",
       "floatingLines": "קווים צפים",
-      "galaxy": "גלקסיה"
+      "galaxy": "גלקסיה",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "חשבונות חינמיים וניסיונות שפגו משתמשים במסך ברירת המחדל. רישיון פותר את כל הסצנות."
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "מסוף פגום",
       "ferrofluid": "נוזל פרומגנטי",
       "floatingLines": "קווים צפים",
-      "galaxy": "גלקסיה"
+      "galaxy": "גלקסיה",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

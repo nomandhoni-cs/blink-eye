@@ -444,7 +444,9 @@
       "faultyTerminal": "เทอร์มินัลเสีย",
       "ferrofluid": "ของไหลแม่เหล็ก",
       "floatingLines": "เส้นลอย",
-      "galaxy": "กาแล็กซี"
+      "galaxy": "กาแล็กซี",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     },
     "freeNote": "บัญชีฟรีและการทดลองที่หมดอายุใช้หน้าจอเริ่มต้น ใบอนุญาตปลดล็อกทุกฉาก"
   },
@@ -607,7 +609,9 @@
       "faultyTerminal": "เทอร์มินัลเสีย",
       "ferrofluid": "ของไหลแม่เหล็ก",
       "floatingLines": "เส้นลอย",
-      "galaxy": "กาแล็กซี"
+      "galaxy": "กาแล็กซี",
+      "lightfall": "Lightfall",
+      "lineWaves": "Line Waves"
     }
   },
   "support": {

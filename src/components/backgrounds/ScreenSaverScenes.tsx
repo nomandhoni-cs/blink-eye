@@ -26,6 +26,8 @@ const Ferrofluid = React.lazy(() => import("./react-bits/Ferrofluid"));
 const FloatingLines = React.lazy(() => import("./react-bits/FloatingLines"));
 const Galaxy = React.lazy(() => import("./react-bits/Galaxy"));
 const Iridescence = React.lazy(() => import("./react-bits/Iridescence"));
+const Lightfall = React.lazy(() => import("./react-bits/Lightfall"));
+const LineWaves = React.lazy(() => import("./react-bits/LineWaves"));
 
 const FULLSCREEN: React.CSSProperties = {
   position: "fixed",
@@ -437,6 +439,66 @@ export function ScreenSaverScene({ style }: { style: string }) {
           clickSwirl
           grain={0.025}
           resolution={0.8}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "lightfall":
+      scene = (
+        <Lightfall
+          colors={isDark ? ["#ffffff"] : ["#475569"]}
+          backgroundColor={isDark ? "#334155" : "#94a3b8"}
+          speed={0.6}
+          streakCount={2}
+          streakWidth={0.8}
+          streakLength={1}
+          glow={1}
+          density={0.6}
+          twinkle={0.3}
+          zoom={3}
+          backgroundGlow={isDark ? 0.25 : 0.1}
+          headGlow={0.6}
+          depth={0.5}
+          bloom={isDark ? 0.35 : 0.15}
+          mouseInteraction
+          mouseStrength={0.65}
+          mouseRadius={0.45}
+          lens={0.5}
+          intro
+          lightMode={!isDark}
+          dpr={1}
+          maxFps={60}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "lineWaves":
+      scene = (
+        <LineWaves
+          color1={isDark ? "#ffffff" : "#475569"}
+          color2={isDark ? "#ffffff" : "#6366f1"}
+          color3={isDark ? "#ffffff" : "#0ea5e9"}
+          colorCycleSpeed={1}
+          speed={0.5}
+          lineCount={72}
+          lineWidth={1.3}
+          glow={0.6}
+          brightness={isDark ? 1 : 0.95}
+          highlight={1}
+          highlightWidth={1}
+          warpIntensity={1}
+          warpScale={1}
+          rotation={-33}
+          edgeFade={0.12}
+          enableMouseInteraction
+          mouseInfluence={2}
+          clickRipple
+          intro
+          lightMode={!isDark}
+          opacity={1}
+          maxDevicePixelRatio={1}
           onRendererError={handleRendererError}
           style={FULLSCREEN}
         />

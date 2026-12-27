@@ -349,7 +349,7 @@ const Balatro = ({
       antialias: false,
       depth: false,
       stencil: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     const paintProgram = gl ? link(gl, PAINT) : null;
     const screenProgram = gl ? link(gl, SCREEN) : null;
