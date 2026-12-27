@@ -146,7 +146,7 @@ export function dialDigitSize(width: number, height: number): string {
   // ticks keep clear air around the digits on any aspect ratio.
   const byWidth = (width * 0.62) / CLOCK_WIDTH_EM;
   const byHeight = height * 0.3;
-  return `clamp(1.75rem, ${Math.min(preferred, byWidth, byHeight)}px, 20rem)`;
+  return `clamp(1.75rem, ${Math.min(preferred, byWidth, byHeight)}px, 24rem)`;
 }
 
 /** Digits for the vertical timer, sitting beside the draining bar. */
@@ -157,7 +157,7 @@ export function verticalDigitSize(width: number, height: number): string {
   // digits get a little over a fifth of the width.
   const byWidth = (width * 0.22) / CLOCK_WIDTH_EM;
   const byHeight = height * 0.24;
-  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 18rem)`;
+  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 20rem)`;
 }
 
 /**
@@ -178,7 +178,23 @@ export function barDigitSize(
   const stringEm = glyphs * DIGIT_ADV_EM + 0.45;
   const byWidth = (width * 0.52) / stringEm;
   const byHeight = height * 0.27;
-  return `clamp(2rem, ${Math.min(preferred, byWidth, byHeight)}px, 16rem)`;
+  return `clamp(2rem, ${Math.min(preferred, byWidth, byHeight)}px, 18rem)`;
+}
+
+/**
+ * Ring diameter for the circle timer, in px.
+ *
+ * Sized to hug the digits instead of dominating them: roughly a third of
+ * the short side (the 19-inch-laptop benchmark and up), also capped by
+ * width and by the top section's share of the height. The digit sizing
+ * below is derived from this ring, so a three-character break (`300`)
+ * still fits comfortably inside it.
+ */
+export function circleRingSize(width: number, height: number): number {
+  const vmin = Math.min(width, height);
+  return Math.round(
+    Math.min(vmin * 0.36, width * 0.66, height * 0.44, 544),
+  );
 }
 
 /** Digits inside the circle timer's ring; `glyphs` as in `barDigitSize`. */
@@ -187,13 +203,13 @@ export function circleDigitSize(
   height: number,
   glyphs = 2,
 ): string {
-  // The ring is half the short side (capped at 420px), leaving clear room
-  // below for the message, time row and skip button; digits sit inside it.
-  const ring = Math.min(Math.min(width, height) * 0.5, 420);
-  const preferred = ring * 0.3;
-  const byWidth = (ring * 0.8) / (glyphs * DIGIT_ADV_EM);
-  const byHeight = height * 0.22;
-  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 11rem)`;
+  const ring = circleRingSize(width, height);
+  // Digits fill a good share of the ring (cap height ≈ 28% of its diameter)
+  // while the width cap guarantees even `300` fits inside the ring stroke.
+  const preferred = ring * 0.4;
+  const byWidth = (ring * 0.82) / (glyphs * DIGIT_ADV_EM);
+  const byHeight = height * 0.17;
+  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 13rem)`;
 }
 
 /** The "Ready?" splash shown while the overlay loads. Deliberately giant:
@@ -208,7 +224,7 @@ export function splashSize(width: number, height: number): string {
 export function messageSize(width: number, height: number): string {
   const preferred = Math.min(width, height) * 0.036;
   const cap = Math.min(width * 0.04, height * 0.06);
-  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 2.75rem)`;
+  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 3rem)`;
 }
 
 /** Current-time / screen-on-time row: well below the message in size (and
@@ -217,5 +233,5 @@ export function messageSize(width: number, height: number): string {
 export function metaSize(width: number, height: number): string {
   const preferred = Math.min(width, height) * 0.0165;
   const cap = Math.min(width * 0.016, height * 0.028);
-  return `clamp(0.875rem, ${Math.min(preferred, cap)}px, 1.125rem)`;
+  return `clamp(0.875rem, ${Math.min(preferred, cap)}px, 1.25rem)`;
 }
