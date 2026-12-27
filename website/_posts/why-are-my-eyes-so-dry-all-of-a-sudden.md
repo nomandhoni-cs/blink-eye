@@ -25,7 +25,7 @@ keywords:
 coverImage: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdeYuyUwAGUrMQKVoXBI75tih4E9gWPzmLdf16"
 date: "2025-01-17T10:00:00Z"
 author:
-  name: Noman Dhoni
+  name: Dhoni Labs
   picture: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdZT8ddjm1DAJj4rLcIU0t8PKSXMxTZOyQYdbC"
 ogImage:
   url: "https://p2myfh92qq.ufs.sh/f/93hqarYp4cDdeYuyUwAGUrMQKVoXBI75tih4E9gWPzmLdf16"

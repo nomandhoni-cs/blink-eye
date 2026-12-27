@@ -53,13 +53,13 @@ const Privacy = async ({
         GPL v3 + Additional Commercial Use Restrictions
       </p>
       <p className="text-lg mb-4">
-        Commercial License: For business purposes. Contact Noman Dhoni at{" "}
+        Commercial License: For business purposes. Contact Dhoni Labs at{" "}
         <a href="mailto:alnoman.dhoni@gmail.com">alnoman.dhoni@gmail.com</a> for
         licensing options.
       </p>
       <h3 className="text-xl font-bold mb-2">Contact</h3>
       <p className="text-lg mb-4">
-        For inquiries and support, please contact Noman Dhoni:
+        For inquiries and support, please contact Dhoni Labs:
       </p>
       <ul className="list-disc ml-6">
         <li>

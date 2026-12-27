@@ -309,7 +309,7 @@ const AboutPage = () => {
               onClick={() => open("https://github.com/nomandhoni-cs")}
               className="font-semibold text-foreground/70 hover:text-foreground transition-colors"
             >
-              Noman Dhoni
+              Dhoni Labs
             </button>
           </p>
           <p className="font-heading text-[10px] text-muted-foreground/50 mt-0.5">
