@@ -21,6 +21,7 @@ import freespritThumb from "../assets/thumbnails/free-spirit-clean.webp";
 import particleThumb from "../assets/thumbnails/particle-wave-clean.webp";
 import starryThumb from "../assets/thumbnails/starry-background-clean.webp";
 import beamThumb from "../assets/thumbnails/beam-of-life-waves-clean.webp";
+import beamThumbLight from "../assets/thumbnails/beam-of-life-waves-light.webp";
 import meteorThumb from "../assets/thumbnails/shooting-meteor-clean.webp";
 import gradientThumb from "../assets/thumbnails/plain-gradient-clean.webp";
 import canvasThumb from "../assets/thumbnails/canvas-shapes-clean.webp";
@@ -63,7 +64,7 @@ const thumbMap: Record<string, ThemeThumbnail> = {
   freesprit: freespritThumb,
   particleBackground: particleThumb,
   starryBackground: starryThumb,
-  beamoflife: beamThumb,
+  beamoflife: { light: beamThumbLight, dark: beamThumb },
   shootingmeteor: meteorThumb,
   plainGradientAnimation: gradientThumb,
   canvasShapes: canvasThumb,
