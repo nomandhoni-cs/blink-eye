@@ -414,8 +414,11 @@
   font-family: "Quicksand Variable", "Quicksand", "Outfit Variable", sans-serif;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  /* The SVG preview in the timer-style picker renders a plain text run. */
-  letter-spacing: -0.04em;
+  /* Full line box plus a breath of padding, so tall glyphs (6, 9) and the
+     rolling-digit animation are never squeezed against the box edges. */
+  line-height: 1.08;
+  padding: 0.06em 0.03em;
+  overflow: visible;
 }
 /* Same face as the countdown digits, for the reminder message and the
    current-time / screen-on-time row, so the whole overlay reads in one
@@ -426,14 +429,23 @@
   font-variant-numeric: tabular-nums;
 }
 /* Quicksand's digits carry wide sidebearings, which reads as loose tracking
-   across a counter. Tighten each glyph so the digits sit close together.
-   (The counter is a flex row, so spacing has to be applied per digit —
-   `letter-spacing` on the row itself would not reach the flex items.) */
-.countdown-numerals > span {
-  letter-spacing: normal;
+   across a counter, so each glyph wrapper pulls the next one slightly closer
+   with a negative right margin.
+ *
+ * Do NOT tighten with `letter-spacing` on the digit itself: negative
+ * letter-spacing shrinks the digit's inline-block box below its ink width
+ * (at 600 weight a "7" advances 0.537em but its ink reaches 0.511em, so
+ * -0.06em tracking made the box 0.477em wide) and the glyph was sliced
+ * flat at the box edge — the cut-off corner of the 7 (also 4, 6, 9) on
+ * every timer skin. A margin lives outside the box, so it can tighten
+ * tracking without ever clipping ink. The small right padding on the
+ * digit keeps a safety buffer inside the box for fallback fonts. */
+.countdown-numerals > span:not(:last-child) {
+  margin-right: -0.07em;
 }
 .countdown-digit {
-  letter-spacing: -0.06em;
+  letter-spacing: normal;
+  padding-right: 0.035em;
 }
 
 @keyframes countdown-digit-in {

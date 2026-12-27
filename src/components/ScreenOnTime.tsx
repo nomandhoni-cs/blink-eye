@@ -13,7 +13,7 @@ const ScreenOnTime: React.FC<TimeDisplayProps> = ({ timeCount }) => {
   const { t } = useTranslation();
   const { hours, minutes } = timeCount;
   return (
-    <div className="text-xl ">
+    <div>
       <span className="">
         {t("common.screenOnTime", { hours, minutes })}
       </span>

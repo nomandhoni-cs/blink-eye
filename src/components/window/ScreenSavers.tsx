@@ -16,7 +16,8 @@ import freeSpiritDark from "../../assets/thumbnails/free-spirit-dark.webp";
 import particleThumb from "../../assets/thumbnails/particle-wave-clean.webp";
 import starryThumb from "../../assets/thumbnails/starry-background-clean.webp";
 import beamThumb from "../../assets/thumbnails/beam-of-life-clean.webp";
-import meteorThumb from "../../assets/thumbnails/shooting-meteor-clean.webp";
+import meteorLight from "../../assets/thumbnails/shooting-meteor-light.webp";
+import meteorDark from "../../assets/thumbnails/shooting-meteor-dark.webp";
 import gradientLight from "../../assets/thumbnails/plain-gradient-light.webp";
 import gradientDark from "../../assets/thumbnails/plain-gradient-dark.webp";
 import polygonThumb from "../../assets/thumbnails/polygon-animation-clean.webp";
@@ -67,7 +68,7 @@ const thumbMap: Record<string, ThemeThumbnail> = {
   particleBackground: particleThumb,
   starryBackground: starryThumb,
   beamoflife: beamThumb,
-  shootingmeteor: meteorThumb,
+  shootingmeteor: { light: meteorLight, dark: meteorDark },
   plainGradientAnimation: { light: gradientLight, dark: gradientDark },
   polygonAnimation: polygonThumb,
   canvasShapes: { light: canvasLight, dark: canvasDark },

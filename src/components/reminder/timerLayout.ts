@@ -112,47 +112,51 @@ export function layoutBar(height: number, vmin: number) {
 /**
  * Fluid, screen-relative type sizes for the break overlay.
  *
- * Digits used to be fixed pixel sizes (`text-[240px]`), which overflowed on
- * smaller displays and scaled-down windows. Each size is now a `clamp()` over
- * viewport units, bounded by BOTH width and height so the countdown always
- * fits the screen it is drawn on:
+ * The countdown used to consume most of the screen height, crowding the
+ * message and controls out. Sizes are now set from a deliberate type
+ * hierarchy (font-size, as a share of the short viewport side):
+ * countdown ≈ 0.18–0.21, message ≈ 0.036, time/meta row ≈ 0.021 — roughly
+ * a 6:1 step from digits to message and 1.7:1 from message to meta, which
+ * keeps the timer the hero without letting it swallow the composition.
+ * (Font-size overstates the visible height: Quicksand's cap height is
+ * ≈0.70em, so a dial font of 0.21·vmin renders digits ≈0.15·vmin tall.)
  *
- * - `vmin`-based preferred size keeps the digits proportional to the display.
- * - `8vw` / `8vh`-based caps stop a full `MM:SS` (5 glyphs) from running past
- *   the edge on narrow or short screens.
- * - The rem floor keeps them legible; the rem ceiling stops 4K ballooning.
+ * Each size is a `clamp()` bounded by BOTH width and height so the string
+ * always fits the screen it is drawn on, however narrow or short:
+ * - width caps use real string widths at 600 weight (digits advance
+ *   ≈0.51–0.61em, the colon ≈0.24em; `MM:SS` ≈ 2.6em all-in), keeping the
+ *   digits within their share of the width with air to spare,
+ * - height caps keep the digit cap-height a modest share of the screen,
+ * - the rem floor keeps text legible; the rem ceiling stops 4K ballooning.
  */
 
-/** Widest countdown string we must fit: `MM:SS` = 5 tabular glyphs. */
-const CLOCK_GLYPHS = 5;
-/** Quicksand tabular digits advance ~0.62em; leave a little breathing room. */
-const GLYPH_WIDTH_EM = 0.62;
-/** Footer/controls below the digits, as a fraction of the viewport height. */
-const DIGIT_HEIGHT_SHARE = 0.44;
-
-/**
- * Cap a font size so `glyphs` glyphs fit across the viewport width, and the
- * digits stay within their share of the viewport height.
- */
-function capFor(width: number, height: number, glyphs: number): number {
-  const byWidth = width / (glyphs * GLYPH_WIDTH_EM);
-  const byHeight = height * DIGIT_HEIGHT_SHARE;
-  return Math.min(byWidth, byHeight);
-}
+/** Conservative per-digit advance at 600 weight, incl. the digit padding. */
+const DIGIT_ADV_EM = 0.6;
+/** Colon advance at 600 weight under tabular figures, plus its padding. */
+const COLON_ADV_EM = 0.27;
+/** Full `MM:SS` string width in em (4 digits + colon). */
+const CLOCK_WIDTH_EM = DIGIT_ADV_EM * 4 + COLON_ADV_EM;
 
 /** Digits for the dial timer, centered inside the tick frame. */
 export function dialDigitSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.34;
-  const cap = capFor(width * 0.8, height, CLOCK_GLYPHS);
-  return `clamp(1.75rem, ${Math.min(preferred, cap)}px, 30rem)`;
+  const vmin = Math.min(width, height);
+  const preferred = vmin * 0.21;
+  // Centered in the frame: cap the string at 62% of the width so the dial
+  // ticks keep clear air around the digits on any aspect ratio.
+  const byWidth = (width * 0.62) / CLOCK_WIDTH_EM;
+  const byHeight = height * 0.3;
+  return `clamp(1.75rem, ${Math.min(preferred, byWidth, byHeight)}px, 20rem)`;
 }
 
 /** Digits for the vertical timer, sitting beside the draining bar. */
 export function verticalDigitSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.3;
-  // The bar and message take the middle and right third of the screen.
-  const cap = capFor(width * 0.34, height, CLOCK_GLYPHS);
-  return `clamp(1.5rem, ${Math.min(preferred, cap)}px, 26rem)`;
+  const vmin = Math.min(width, height);
+  const preferred = vmin * 0.17;
+  // The bar and message take the middle and right of the screen, so the
+  // digits get a little over a fifth of the width.
+  const byWidth = (width * 0.22) / CLOCK_WIDTH_EM;
+  const byHeight = height * 0.24;
+  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 18rem)`;
 }
 
 /**
@@ -166,14 +170,14 @@ export function barDigitSize(
   height: number,
   glyphs = 2,
 ): string {
-  const preferred = Math.min(width, height) * 0.28;
-  // Bar digits sit alone and centered, so they may use most of the width,
-  // minus room for the small "s" suffix.
-  const cap = Math.min(
-    (width * 0.8) / (glyphs * GLYPH_WIDTH_EM + 0.6),
-    height * 0.46,
-  );
-  return `clamp(2rem, ${Math.min(preferred, cap)}px, 20rem)`;
+  const vmin = Math.min(width, height);
+  const preferred = vmin * 0.175;
+  // Digits plus the small "s" suffix stay within half the viewport width,
+  // so a Pomodoro-length break (`300`) shrinks instead of overflowing.
+  const stringEm = glyphs * DIGIT_ADV_EM + 0.45;
+  const byWidth = (width * 0.52) / stringEm;
+  const byHeight = height * 0.27;
+  return `clamp(2rem, ${Math.min(preferred, byWidth, byHeight)}px, 16rem)`;
 }
 
 /** Digits inside the circle timer's ring; `glyphs` as in `barDigitSize`. */
@@ -182,26 +186,32 @@ export function circleDigitSize(
   height: number,
   glyphs = 2,
 ): string {
-  // The ring is 62% of the short side (capped at 480px); digits sit inside it.
-  const ring = Math.min(Math.min(width, height) * 0.62, 480);
-  const preferred = ring * 0.34;
-  const cap = Math.min(
-    (ring * 0.82) / (glyphs * GLYPH_WIDTH_EM),
-    height * 0.3,
-  );
-  return `clamp(1.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
+  // The ring is half the short side (capped at 420px), leaving clear room
+  // below for the message, time row and skip button; digits sit inside it.
+  const ring = Math.min(Math.min(width, height) * 0.5, 420);
+  const preferred = ring * 0.3;
+  const byWidth = (ring * 0.8) / (glyphs * DIGIT_ADV_EM);
+  const byHeight = height * 0.22;
+  return `clamp(1.5rem, ${Math.min(preferred, byWidth, byHeight)}px, 11rem)`;
 }
 
 /** The "Ready?" splash shown while the overlay loads. */
 export function splashSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.16;
-  const cap = Math.min(width * 0.6, height * 0.4);
-  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 12rem)`;
+  const preferred = Math.min(width, height) * 0.105;
+  const cap = Math.min(width * 0.5, height * 0.28);
+  return `clamp(2.5rem, ${Math.min(preferred, cap)}px, 9rem)`;
 }
 
 /** Reminder message under the timer; long copy stays readable on any screen. */
 export function messageSize(width: number, height: number): string {
-  const preferred = Math.min(width, height) * 0.048;
-  const cap = Math.min(width * 0.055, height * 0.09);
-  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 3.25rem)`;
+  const preferred = Math.min(width, height) * 0.036;
+  const cap = Math.min(width * 0.04, height * 0.06);
+  return `clamp(1.125rem, ${Math.min(preferred, cap)}px, 2.75rem)`;
+}
+
+/** Current-time / screen-on-time row: one step below the message. */
+export function metaSize(width: number, height: number): string {
+  const preferred = Math.min(width, height) * 0.021;
+  const cap = Math.min(width * 0.02, height * 0.035);
+  return `clamp(0.9375rem, ${Math.min(preferred, cap)}px, 1.375rem)`;
 }

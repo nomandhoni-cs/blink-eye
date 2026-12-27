@@ -79,7 +79,7 @@ const ScreenSaverWindow: React.FC = () => {
       case "starryBackground":
         return <StarryBackground />;
       case "shootingmeteor":
-        return <ShootingMeteor number={40} />;
+        return <ShootingMeteor number={8} />;
       // The react-bits WebGL scenes — the same themes the break reminder can
       // use, now selectable as screen savers too.
       case "iridescence":

@@ -24,7 +24,7 @@ const CurrentTime = () => {
   }, [i18n.language]);
 
   return (
-    <div className="text-xl ">
+    <div>
       {t("common.currentTime")} <span className="">{time}</span>
     </div>
   );
