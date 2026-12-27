@@ -26,7 +26,7 @@ changing the behavior.
 
 A small, quiet hint sits **directly above the current-time /
 screen-on-time row** on every skin: “Press Esc twice to skip”
-(`reminderOverlay.escapeHintShort`), rendered at 0.72× the time-row
+(`reminderOverlay.escapeHintShort`), rendered at 0.8× the time-row
 size with a subtle shimmer (a slow gradient sweep where supported, a
 gentle opacity pulse otherwise; completely static under
 `prefers-reduced-motion`). It is shown **only while skipping is

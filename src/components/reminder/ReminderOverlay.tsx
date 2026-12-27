@@ -460,7 +460,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
       {countdownStarted && !isStrictMode && canSnooze && (
         <p
           className="escape-hint-shimmer mb-[0.8em] text-center"
-          style={{ fontSize: "0.72em", letterSpacing: "0.04em" }}
+          style={{ fontSize: "0.8em", letterSpacing: "0.04em" }}
         >
           {t("reminderOverlay.escapeHintShort")}
         </p>

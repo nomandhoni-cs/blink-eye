@@ -497,24 +497,29 @@
   animation: reminder-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .escape-hint-shimmer {
-  opacity: 0.6;
+  opacity: 0.55;
   animation: escape-hint-pulse 2.8s ease-in-out infinite;
 }
 @keyframes escape-hint-pulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.7; }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
 }
 @supports (background-clip: text) {
   @supports (color: color-mix(in srgb, red, blue)) {
     .escape-hint-shimmer {
+      /* Gradient alpha carries the visibility here, so the element
+         opacity must reset to 1 — stacking 0.55 on top of the 45%
+         dim stops made the hint nearly invisible. */
+      opacity: 1;
       background-image: linear-gradient(
         110deg,
-        color-mix(in srgb, currentColor 38%, transparent) 25%,
-        color-mix(in srgb, currentColor 100%, transparent) 50%,
-        color-mix(in srgb, currentColor 38%, transparent) 75%
+        color-mix(in srgb, currentColor 45%, transparent 55%) 30%,
+        color-mix(in srgb, currentColor 100%, transparent 0%) 50%,
+        color-mix(in srgb, currentColor 45%, transparent 55%) 70%
       );
-      background-size: 220% 100%;
+      background-size: 200% 100%;
       -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       background-clip: text;
       color: transparent;
       animation: escape-hint-shimmer 2.8s ease-in-out infinite;
@@ -522,8 +527,8 @@
   }
 }
 @keyframes escape-hint-shimmer {
-  from { background-position: 130% 0; }
-  to { background-position: -130% 0; }
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .countdown-digit-in { animation: none; }
