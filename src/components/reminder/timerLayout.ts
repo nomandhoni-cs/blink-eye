@@ -184,16 +184,16 @@ export function barDigitSize(
 /**
  * Ring diameter for the circle timer, in px.
  *
- * Sized to hug the digits instead of dominating them: roughly a third of
- * the short side (the 19-inch-laptop benchmark and up), also capped by
- * width and by the top section's share of the height. The digit sizing
- * below is derived from this ring, so a three-character break (`300`)
- * still fits comfortably inside it.
+ * Sized to hug the digits instead of dominating them: about 0.30 of the
+ * short side (the reference design sits near 0.28), also capped by width
+ * and by the top section's share of the height. The digit sizing below is
+ * derived from this ring, so a three-character break (`300`) still fits
+ * comfortably inside it.
  */
 export function circleRingSize(width: number, height: number): number {
   const vmin = Math.min(width, height);
   return Math.round(
-    Math.min(vmin * 0.36, width * 0.66, height * 0.44, 544),
+    Math.min(vmin * 0.3, width * 0.52, height * 0.4, 520),
   );
 }
 

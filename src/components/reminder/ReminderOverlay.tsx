@@ -297,12 +297,12 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
     </div>
   );
 
-  // Circle and bar use a three-section composition — timer (top),
-  // message (middle), controls (bottom) — so they keep the same calm,
-  // uncrowded layout from a 1366x768 laptop up to the largest displays:
-  // the timer centers in its own zone instead of competing with the text,
-  // and zones shrink/grow with the viewport. (Dial has its own
-  // reference-based placement below; vertical is a side triptych.)
+  // Bar uses a three-section composition — timer (top), message
+  // (middle), controls (bottom) — so it keeps the same calm, uncrowded
+  // layout from a 1366x768 laptop up to the largest displays: the timer
+  // centers in its own zone instead of competing with the text, and
+  // zones shrink/grow with the viewport. (Dial and circle have their own
+  // reference-based placements below; vertical is a side triptych.)
   const threeSection = (timer: React.ReactNode, controls: React.ReactNode) => (
     <div className="grid h-full w-full grid-rows-[minmax(0,1.15fr)_auto_minmax(0,0.65fr)]">
       <div className="flex min-h-0 items-center justify-center">{timer}</div>
@@ -431,43 +431,68 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
         );
 
       default:
-        return threeSection(
-          <div
-            className="reminder-pop relative"
-            style={{ height: ringSize, width: ringSize }}
-          >
-            <svg className="h-full w-full -rotate-90" viewBox="0 0 110 110">
-              <circle
-                className="stroke-black/10 transition-colors dark:stroke-white/10"
-                strokeWidth="6"
-                fill="transparent"
-                r="50"
-                cx="55"
-                cy="55"
-              />
-              <circle
-                className="stroke-black transition-colors dark:stroke-white"
-                strokeWidth="6"
-                strokeDasharray={314.16}
-                strokeDashoffset={314.16 * ((100 - progressPercentage) / 100)}
-                strokeLinecap="round"
-                fill="transparent"
-                r="50"
-                cx="55"
-                cy="55"
-              />
-            </svg>
-            <div
-              className="absolute inset-0 flex flex-col items-center justify-center"
-              style={{ fontSize: digitSize.circle }}
-            >
-              <CountdownNumerals
-                value={paddedTime}
-                previous={paddedLastSecond}
-              />
+        // Reference placement for circle: ring, divider and message form
+        // one side-by-side row in the upper section (ring ≈0.30 of the
+        // short side, divider ≈55% of the ring's height, message
+        // left-aligned beside it), with the skip button and time row
+        // anchored at the bottom like dial.
+        return (
+          <div className="grid h-full w-full grid-rows-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            <div className="flex min-h-0 items-center justify-center px-4">
+              <div className="reminder-pop flex items-center justify-center gap-[clamp(1.25rem,5vmin,3.5rem)]">
+                <div
+                  className="relative shrink-0"
+                  style={{ height: ringSize, width: ringSize }}
+                >
+                  <svg className="h-full w-full -rotate-90" viewBox="0 0 110 110">
+                    <circle
+                      className="stroke-black/10 transition-colors dark:stroke-white/10"
+                      strokeWidth="6"
+                      fill="transparent"
+                      r="50"
+                      cx="55"
+                      cy="55"
+                    />
+                    <circle
+                      className="stroke-black transition-colors dark:stroke-white"
+                      strokeWidth="6"
+                      strokeDasharray={314.16}
+                      strokeDashoffset={314.16 * ((100 - progressPercentage) / 100)}
+                      strokeLinecap="round"
+                      fill="transparent"
+                      r="50"
+                      cx="55"
+                      cy="55"
+                    />
+                  </svg>
+                  <div
+                    className="absolute inset-0 flex flex-col items-center justify-center"
+                    style={{ fontSize: digitSize.circle }}
+                  >
+                    <CountdownNumerals
+                      value={paddedTime}
+                      previous={paddedLastSecond}
+                    />
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="w-px shrink-0 bg-foreground/25"
+                  style={{ height: ringSize * 0.55 }}
+                />
+                <p
+                  className="reminder-rise w-[min(38vw,32rem)] text-balance countdown-font leading-snug tracking-tight"
+                  style={{ fontSize: messageFontSize, animationDelay: "150ms" }}
+                >
+                  {displayText}
+                </p>
+              </div>
             </div>
-          </div>,
-          controlsBlock(glassSkipButton),
+            <div className="flex min-h-0 flex-col items-center justify-end pb-[clamp(2.25rem,8vh,5rem)]">
+              {glassSkipButton}
+              {metaRow("center", "mt-[clamp(0.75rem,2vh,1.25rem)]")}
+            </div>
+          </div>
         );
     }
   };
