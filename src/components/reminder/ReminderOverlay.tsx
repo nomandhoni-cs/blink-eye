@@ -1,4 +1,4 @@
-import React, { lazy, useEffect, useState } from "react";
+import React, { lazy, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getCurrentWebviewWindow, WebviewWindow } from "@tauri-apps/api/webviewWindow";
 import toast, { Toaster } from "react-hot-toast";
@@ -35,6 +35,10 @@ const TodayTodoTasks = lazy(() =>
     default: module.TodayTodoTasks,
   })),
 );
+
+/** Double-Escape skip: second press must land within this window. */
+const ESCAPE_SKIP_WINDOW_MS = 2500;
+const ESCAPE_HINT_ID = "escape-skip-hint";
 
 type WindowConfig = {
   reminderText?: string;
@@ -118,6 +122,80 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
 
   const handleSnooze = () => finishBreak(true);
   const handleBreakComplete = () => finishBreak(false);
+
+  // Double-Escape to skip — see docs/escape-to-skip.md for the full spec.
+  // The shortcut mirrors the skip button's permission exactly: it is only
+  // armed while skipping is allowed (`!isStrictMode && canSnooze`), so in
+  // Strict Mode, or once the snooze limit is reached, Escape does nothing.
+  // First press shows a hint toast; a second press inside the window
+  // snoozes/skips exactly like the button. Held-key repeats and
+  // modified presses (Ctrl/Cmd/Alt) are ignored, and a finishing guard
+  // prevents double-invoking `skip_reminder`.
+  const escapeArmedRef = useRef(false);
+  const escapeTimerRef = useRef<number | null>(null);
+  const finishingRef = useRef(false);
+  const finishBreakRef = useRef(finishBreak);
+  useEffect(() => {
+    finishBreakRef.current = finishBreak;
+  });
+
+  useEffect(() => {
+    if (!countdownStarted || isStrictMode || !canSnooze) return;
+
+    const disarm = () => {
+      if (escapeTimerRef.current !== null) {
+        window.clearTimeout(escapeTimerRef.current);
+        escapeTimerRef.current = null;
+      }
+      escapeArmedRef.current = false;
+      toast.dismiss(ESCAPE_HINT_ID);
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.key !== "Escape" ||
+        event.repeat ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        finishingRef.current
+      ) {
+        return;
+      }
+      if (escapeArmedRef.current) {
+        finishingRef.current = true;
+        disarm();
+        void finishBreakRef.current(true);
+        return;
+      }
+      escapeArmedRef.current = true;
+      toast(t("reminderOverlay.pressEscapeAgain"), {
+        id: ESCAPE_HINT_ID,
+        duration: ESCAPE_SKIP_WINDOW_MS,
+        position: "bottom-center",
+        style: {
+          background: "rgba(20, 20, 24, 0.92)",
+          color: "#fff",
+          fontFamily: '"Quicksand Variable", "Quicksand", sans-serif',
+          fontWeight: 600,
+        },
+      });
+      escapeTimerRef.current = window.setTimeout(
+        disarm,
+        ESCAPE_SKIP_WINDOW_MS,
+      );
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (escapeTimerRef.current !== null) {
+        window.clearTimeout(escapeTimerRef.current);
+        escapeTimerRef.current = null;
+      }
+      toast.dismiss(ESCAPE_HINT_ID);
+    };
+  }, [countdownStarted, isStrictMode, canSnooze, t]);
 
   useEffect(() => {
     const load = async () => {

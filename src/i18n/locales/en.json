@@ -876,7 +876,8 @@
     "defaultMessage": "Pause! Look into the distance, and best if you walk a bit.",
     "skipThisTime": "Skip this Time",
     "snoozeLimit": "Snooze limit reached for this session or today.",
-    "updateAvailable": "Update available!"
+    "updateAvailable": "Update available!",
+    "pressEscapeAgain": "Press Escape again to skip this break"
   },
   "tray": {
     "dashboard": "Dashboard",
