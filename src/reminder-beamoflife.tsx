@@ -22,7 +22,8 @@ import {
  * style's 2), higher density, much longer tails, slower graceful fall,
  * stronger twinkle/bloom, and the original beam gradient colours
  * (cyan -> violet -> purple, one colour picked per streak) under a violet
- * top glow. The plain "Lightfall" style stays sparse, white and faster.
+ * top glow. There is no standalone Lightfall style anymore — this tuned
+ * variant is the only place the Lightfall engine runs.
  *
  * The screen saver keeps the original SVG beam animation from
  * `components/backgrounds/BeamOfLife` (`ScreenSaverWindow` still imports
@@ -66,7 +67,7 @@ const BeamOfLifeReminderScene: React.FC<{ isPremium: boolean; minimal: boolean }
         onRendererError={handleRendererError}
         style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh" }}
       />
-      {rendererError && <WebGLSceneFallback scene="lightfall" isDark={isDark} />}
+      {rendererError && <WebGLSceneFallback scene="beamOfLife" isDark={isDark} />}
       {!minimal && <DeferredReminderOverlay isPremium={isPremium} />}
     </div>
   );

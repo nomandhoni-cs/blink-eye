@@ -445,11 +445,11 @@
       "ferrofluid": "फ़ेरोफ़्लूइड",
       "floatingLines": "तैरती रेखाएँ",
       "galaxy": "आकाशगंगा",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "निःशुल्क और समाप्त परीक्षण खाते ब्लैंक डिफ़ॉल्ट स्क्रीन पर ब्रेक करते हैं। लाइसेंस हर दृश्य अनलॉक करता है।"
   },
@@ -614,11 +614,11 @@
       "ferrofluid": "फ़ेरोफ़्लूइड",
       "floatingLines": "तैरती रेखाएँ",
       "galaxy": "आकाशगंगा",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

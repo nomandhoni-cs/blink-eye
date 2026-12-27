@@ -13,12 +13,15 @@ These TypeScript/CSS components are ported from React Bits and used under the in
 - [Faulty Terminal](https://reactbits.dev/c/backgrounds/faulty-terminal)
 - [Ferrofluid](https://reactbits.dev/c/backgrounds/ferrofluid)
 - [Floating Lines](https://reactbits.dev/c/backgrounds/floating-lines)
+- [FluxLines](https://reactbits.dev/c/backgrounds/flux-lines) — standalone style (Free Spirit); light Tauri adaptations as with the other scenes.
 - [Galaxy](https://reactbits.dev/c/backgrounds/galaxy)
+- [Grainient](https://reactbits.dev/c/backgrounds/grainient) — standalone style (Gradient Animation); light Tauri adaptations as with the other scenes.
 - [Heatwave](https://reactbits.dev/c/backgrounds/heatwave) — standalone style; light Tauri adaptations as with Lightfall.
 - [Iridescence](https://reactbits.dev/c/backgrounds/iridescence)
 - [Line Spiral](https://reactbits.dev/c/backgrounds/line-spiral) — standalone style; light Tauri adaptations as with Lightfall.
 - [Line Waves](https://reactbits.dev/c/backgrounds/line-waves) — standalone style; light Tauri adaptations as with Lightfall.
-- [Lightfall](https://reactbits.dev/c/backgrounds/lightfall) — adapted for Tauri WebViews (WebKit-safe adaptive resolution/bloom governor, 1x render cap, Canvas-2D fallback when WebGL2 is unavailable); see the header comment in `Lightfall.tsx`. The Beam of Life *reminder* screen also uses Lightfall, tuned denser/longer/slower in the cyan-to-violet beam colours so it is visually distinct from both the plain white Lightfall style and Line Waves (see `src/reminder-beamoflife.tsx`).
+- Beam of Life *reminder* screen — powered by the [Lightfall](https://reactbits.dev/c/backgrounds/lightfall) engine, tuned denser/longer/slower in the cyan-to-violet beam colours (see `src/reminder-beamoflife.tsx`). The standalone Lightfall style was removed in 2.9.5; the engine now runs only there.
+- Cosmic Singularity (Lightswind) — standalone style; WebGL1 shader kept verbatim, light Tauri adaptations (low-power context, render caps, error fallback).
 - [Silk](https://reactbits.dev/c/backgrounds/silk) — standalone style; light Tauri adaptations as with Lightfall.
 
 The components are bundled as part of Blink Eye, not distributed as a standalone component package. Their upstream license is in `LICENSE.md`.

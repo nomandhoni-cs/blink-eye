@@ -445,11 +445,11 @@
       "ferrofluid": "فیرو فلوئڈ",
       "floatingLines": "تیرتی لکیریں",
       "galaxy": "کہکشاں",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "مفت اور ختم شدہ آزمائشی اکاؤنٹس خالی ڈیفالٹ اسکرین استعمال کرتے ہیں۔ لائسنس تمام مناظر کھولتا ہے۔"
   },
@@ -613,11 +613,11 @@
       "ferrofluid": "فیرو فلوئڈ",
       "floatingLines": "تیرتی لکیریں",
       "galaxy": "کہکشاں",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

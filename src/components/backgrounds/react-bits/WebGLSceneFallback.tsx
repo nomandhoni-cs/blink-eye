@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 type WebGLSceneFallbackProps = {
-  scene: "darkVeil" | "dither" | "dotGrid" | "faultyTerminal" | "ferrofluid" | "floatingLines" | "galaxy" | "ballpit" | "acidSquares" | "antigravity" | "balatro" | "crtWarp" | "iridescence" | "lightfall" | "lineWaves" | "heatwave" | "lineSpiral" | "silk";
+  scene: "darkVeil" | "dither" | "dotGrid" | "faultyTerminal" | "ferrofluid" | "floatingLines" | "galaxy" | "ballpit" | "acidSquares" | "antigravity" | "balatro" | "crtWarp" | "iridescence" | "lineWaves" | "heatwave" | "lineSpiral" | "silk" | "beamOfLife" | "plainGradientAnimation" | "freesprit" | "cosmicSingularity";
   isDark: boolean;
 };
 
@@ -101,7 +101,25 @@ const sceneStyles: Record<WebGLSceneFallbackProps["scene"], (isDark: boolean) =>
       ? "repeating-linear-gradient(115deg, rgba(139,132,150,.3) 0 26px, rgba(90,84,104,.28) 26px 58px, rgba(255,255,255,.16) 58px 66px, rgba(60,54,74,.3) 66px 96px), radial-gradient(ellipse at 30% 18%, rgba(255,255,255,.14), transparent 55%), linear-gradient(160deg, #1b1722, #141118 60%, #100d14)"
       : "repeating-linear-gradient(115deg, rgba(164,157,184,.4) 0 26px, rgba(205,200,220,.35) 26px 58px, rgba(255,255,255,.75) 58px 66px, rgba(180,173,200,.3) 66px 96px), radial-gradient(ellipse at 30% 18%, rgba(255,255,255,.8), transparent 55%), linear-gradient(160deg, #ffffff, #f4f2f8 60%, #ece9f3)",
   }),
-  lightfall: (isDark) => ({
+  plainGradientAnimation: (isDark) => ({
+    backgroundColor: isDark ? "#120f17" : "#fdf9f4",
+    backgroundImage: isDark
+      ? "radial-gradient(ellipse at 72% 62%, rgba(254,215,170,.5), transparent 55%), radial-gradient(ellipse at 30% 35%, rgba(249,115,22,.45), transparent 60%), linear-gradient(55deg, #120f17, #2a0f0a 34%, #9a3412 58%, #f97316 82%, #fed7aa)"
+      : "radial-gradient(ellipse at 72% 62%, rgba(249,115,22,.35), transparent 55%), radial-gradient(ellipse at 30% 35%, rgba(154,52,18,.28), transparent 60%), linear-gradient(55deg, #ffffff, #fed7aa 38%, #f97316 68%, #c2410c 88%, #7c2d12)",
+  }),
+  freesprit: (isDark) => ({
+    backgroundColor: isDark ? "#120f17" : "#f5f6ff",
+    backgroundImage: isDark
+      ? "repeating-linear-gradient(93deg, transparent 0 24px, rgba(255,255,255,.4) 25px 26px, transparent 27px 52px), radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.12), transparent 60%), linear-gradient(180deg, #120f17, #171221)"
+      : "repeating-linear-gradient(93deg, transparent 0 24px, rgba(30,41,59,.35) 25px 26px, transparent 27px 52px), radial-gradient(ellipse at 50% 40%, rgba(99,102,241,.14), transparent 60%), linear-gradient(180deg, #f5f6ff, #ffffff)",
+  }),
+  cosmicSingularity: (isDark) => ({
+    backgroundColor: isDark ? "#050505" : "#f4f4f5",
+    backgroundImage: isDark
+      ? "radial-gradient(circle at 50% 50%, #000000 0 7%, rgba(255,255,255,.95) 8%, rgba(255,255,255,.35) 9.5%, transparent 13%), radial-gradient(circle at 50% 50%, transparent 13%, rgba(255,255,255,.28) 16%, transparent 24%), radial-gradient(1px 1px at 18% 22%, rgba(255,255,255,.8) 99%, transparent), radial-gradient(1px 1px at 76% 30%, rgba(255,255,255,.7) 99%, transparent), radial-gradient(1.5px 1.5px at 62% 74%, rgba(255,255,255,.8) 99%, transparent), radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,.6) 99%, transparent), linear-gradient(#050505, #050505)"
+      : "radial-gradient(circle at 50% 50%, #f4f4f5 0 7%, rgba(10,10,10,.85) 8%, rgba(10,10,10,.3) 9.5%, transparent 13%), radial-gradient(circle at 50% 50%, transparent 13%, rgba(10,10,10,.25) 16%, transparent 24%), radial-gradient(1px 1px at 18% 22%, rgba(10,10,10,.45) 99%, transparent), radial-gradient(1px 1px at 76% 30%, rgba(10,10,10,.4) 99%, transparent), radial-gradient(1.5px 1.5px at 62% 74%, rgba(10,10,10,.45) 99%, transparent), radial-gradient(1px 1px at 30% 80%, rgba(10,10,10,.35) 99%, transparent), linear-gradient(#f4f4f5, #f4f4f5)",
+  }),
+  beamOfLife: (isDark) => ({
     backgroundColor: isDark ? "#0b1120" : "#94a3b8",
     backgroundImage: isDark
       ? "repeating-linear-gradient(97deg, transparent 0 34px, rgba(255,255,255,.28) 35px 36px, transparent 37px 78px), radial-gradient(ellipse at 50% 0%, rgba(148,163,184,.5), transparent 55%), linear-gradient(180deg, #1e293b, #0b1120 70%)"

@@ -448,11 +448,11 @@
       "ferrofluid": "铁磁流体",
       "floatingLines": "漂浮线条",
       "galaxy": "星系",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "免费和试用已过期的账号使用空白默认屏幕。许可证解锁所有场景。"
   },
@@ -617,11 +617,11 @@
       "ferrofluid": "铁磁流体",
       "floatingLines": "漂浮线条",
       "galaxy": "星系",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

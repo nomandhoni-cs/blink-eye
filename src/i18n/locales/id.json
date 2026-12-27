@@ -445,11 +445,11 @@
       "ferrofluid": "Ferrofluida",
       "floatingLines": "Garis Melayang",
       "galaxy": "Galaksi",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Akun gratis dan uji coba kedaluwarsa memakai layar bawaan. Lisensi membuka semua adegan."
   },
@@ -613,11 +613,11 @@
       "ferrofluid": "Ferrofluida",
       "floatingLines": "Garis Melayang",
       "galaxy": "Galaksi",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

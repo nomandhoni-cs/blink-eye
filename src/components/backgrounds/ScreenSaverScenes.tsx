@@ -26,8 +26,10 @@ const Ferrofluid = React.lazy(() => import("./react-bits/Ferrofluid"));
 const FloatingLines = React.lazy(() => import("./react-bits/FloatingLines"));
 const Galaxy = React.lazy(() => import("./react-bits/Galaxy"));
 const Iridescence = React.lazy(() => import("./react-bits/Iridescence"));
-const Lightfall = React.lazy(() => import("./react-bits/Lightfall"));
 const LineWaves = React.lazy(() => import("./react-bits/LineWaves"));
+const Grainient = React.lazy(() => import("./react-bits/Grainient"));
+const FluxLines = React.lazy(() => import("./react-bits/FluxLines"));
+const CosmicSingularity = React.lazy(() => import("./react-bits/CosmicSingularity"));
 const Heatwave = React.lazy(() => import("./react-bits/Heatwave"));
 const LineSpiral = React.lazy(() => import("./react-bits/LineSpiral"));
 const Silk = React.lazy(() => import("./react-bits/Silk"));
@@ -70,7 +72,19 @@ export function ScreenSaverScene({ style }: { style: string }) {
               ? isDark
                 ? "#141118"
                 : "#f4f2f8"
-              : isDark
+              : style === "plainGradientAnimation"
+                ? isDark
+                  ? "#120f17"
+                  : "#fdf9f4"
+                : style === "freesprit"
+                  ? isDark
+                    ? "#120f17"
+                    : "#f5f6ff"
+                  : style === "cosmicSingularity"
+                    ? isDark
+                      ? "#050505"
+                      : "#f4f4f5"
+                    : isDark
                 ? "#080a1b"
                 : "#f5f6ff";
 
@@ -459,36 +473,6 @@ export function ScreenSaverScene({ style }: { style: string }) {
         />
       );
       break;
-    case "lightfall":
-      scene = (
-        <Lightfall
-          colors={isDark ? ["#ffffff"] : ["#475569"]}
-          backgroundColor={isDark ? "#334155" : "#94a3b8"}
-          speed={0.6}
-          streakCount={2}
-          streakWidth={0.8}
-          streakLength={1}
-          glow={1}
-          density={0.6}
-          twinkle={0.3}
-          zoom={3}
-          backgroundGlow={isDark ? 0.25 : 0.1}
-          headGlow={0.6}
-          depth={0.5}
-          bloom={isDark ? 0.35 : 0.15}
-          mouseInteraction
-          mouseStrength={0.65}
-          mouseRadius={0.45}
-          lens={0.5}
-          intro
-          lightMode={!isDark}
-          dpr={1}
-          maxFps={60}
-          onRendererError={handleRendererError}
-          style={FULLSCREEN}
-        />
-      );
-      break;
     case "lineWaves":
       scene = (
         <LineWaves
@@ -547,6 +531,28 @@ export function ScreenSaverScene({ style }: { style: string }) {
           sheenColor="#ffffff"
           speed={3}
           lightMode={!isDark}
+          dpr={1}
+          onRendererError={handleRendererError}
+          style={FULLSCREEN}
+        />
+      );
+      break;
+    case "plainGradientAnimation":
+      scene = (
+        <Grainient lightMode={!isDark} dpr={1} onRendererError={handleRendererError} style={FULLSCREEN} />
+      );
+      break;
+    case "freesprit":
+      scene = (
+        <FluxLines lightMode={!isDark} dpr={1} onRendererError={handleRendererError} style={FULLSCREEN} />
+      );
+      break;
+    case "cosmicSingularity":
+      scene = (
+        <CosmicSingularity
+          color={isDark ? "#f5f5f4" : "#0a0a0a"}
+          background={isDark ? "#050505" : "#f4f4f5"}
+          spin={0.7}
           dpr={1}
           onRendererError={handleRendererError}
           style={FULLSCREEN}

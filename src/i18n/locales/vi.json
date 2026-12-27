@@ -445,11 +445,11 @@
       "ferrofluid": "Chất lỏng từ",
       "floatingLines": "Đường nổi",
       "galaxy": "Thiên hà",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Tài khoản miễn phí và bản thử hết hạn dùng màn hình mặc định. Giấy phép mở khoá mọi cảnh."
   },
@@ -613,11 +613,11 @@
       "ferrofluid": "Chất lỏng từ",
       "floatingLines": "Đường nổi",
       "galaxy": "Thiên hà",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

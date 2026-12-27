@@ -446,11 +446,11 @@
       "ferrofluid": "Fero-folyadék",
       "floatingLines": "Lebegő vonalak",
       "galaxy": "Galaxis",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "soon": {
@@ -610,11 +610,11 @@
       "ferrofluid": "Fero-folyadék",
       "floatingLines": "Lebegő vonalak",
       "galaxy": "Galaxis",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

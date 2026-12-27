@@ -17,14 +17,17 @@ import { cn } from "../lib/utils";
 // Clean scene previews — static artwork with no reminder overlay
 import defaultThumb from "../assets/thumbnails/default-clean.webp";
 import auroraThumb from "../assets/thumbnails/aurora-clean.webp";
-import freespritThumb from "../assets/thumbnails/free-spirit-clean.webp";
+import freeSpiritLight from "../assets/thumbnails/free-spirit-light.webp";
+import freeSpiritDark from "../assets/thumbnails/free-spirit-dark.webp";
 import particleThumb from "../assets/thumbnails/particle-wave-clean.webp";
 import starryThumb from "../assets/thumbnails/starry-background-clean.webp";
 import beamThumb from "../assets/thumbnails/beam-of-life-lightfall-dark.webp";
 import beamThumbLight from "../assets/thumbnails/beam-of-life-lightfall-light.webp";
 import meteorThumb from "../assets/thumbnails/shooting-meteor-clean.webp";
-import gradientThumb from "../assets/thumbnails/plain-gradient-clean.webp";
-import canvasThumb from "../assets/thumbnails/canvas-shapes-clean.webp";
+import gradientLight from "../assets/thumbnails/plain-gradient-light.webp";
+import gradientDark from "../assets/thumbnails/plain-gradient-dark.webp";
+import canvasLight from "../assets/thumbnails/canvas-shapes-light.webp";
+import canvasDark from "../assets/thumbnails/canvas-shapes-dark.webp";
 import iridescenceLight from "../assets/thumbnails/iridescence-light.webp";
 import iridescenceDark from "../assets/thumbnails/iridescence-dark.webp";
 import balatroLight from "../assets/thumbnails/balatro-light.webp";
@@ -51,8 +54,6 @@ import floatingLinesLight from "../assets/thumbnails/floating-lines-light.webp";
 import floatingLinesDark from "../assets/thumbnails/floating-lines-dark.webp";
 import galaxyLight from "../assets/thumbnails/galaxy-light.webp";
 import galaxyDark from "../assets/thumbnails/galaxy-dark.webp";
-import lightfallLight from "../assets/thumbnails/lightfall-light.webp";
-import lightfallDark from "../assets/thumbnails/lightfall-dark.webp";
 import lineWavesLight from "../assets/thumbnails/line-waves-light.webp";
 import lineWavesDark from "../assets/thumbnails/line-waves-dark.webp";
 import heatwaveLight from "../assets/thumbnails/heatwave-light.webp";
@@ -61,19 +62,21 @@ import lineSpiralLight from "../assets/thumbnails/line-spiral-light.webp";
 import lineSpiralDark from "../assets/thumbnails/line-spiral-dark.webp";
 import silkLight from "../assets/thumbnails/silk-light.webp";
 import silkDark from "../assets/thumbnails/silk-dark.webp";
+import cosmicLight from "../assets/thumbnails/cosmic-singularity-light.webp";
+import cosmicDark from "../assets/thumbnails/cosmic-singularity-dark.webp";
 
 type ThemeThumbnail = string | { light: string; dark: string };
 
 const thumbMap: Record<string, ThemeThumbnail> = {
   default: defaultThumb,
   aurora: auroraThumb,
-  freesprit: freespritThumb,
+  freesprit: { light: freeSpiritLight, dark: freeSpiritDark },
   particleBackground: particleThumb,
   starryBackground: starryThumb,
   beamoflife: { light: beamThumbLight, dark: beamThumb },
   shootingmeteor: meteorThumb,
-  plainGradientAnimation: gradientThumb,
-  canvasShapes: canvasThumb,
+  plainGradientAnimation: { light: gradientLight, dark: gradientDark },
+  canvasShapes: { light: canvasLight, dark: canvasDark },
   iridescence: { light: iridescenceLight, dark: iridescenceDark },
   balatro: { light: balatroLight, dark: balatroDark },
   acidSquares: { light: acidSquaresLight, dark: acidSquaresDark },
@@ -87,11 +90,11 @@ const thumbMap: Record<string, ThemeThumbnail> = {
   ferrofluid: { light: ferrofluidLight, dark: ferrofluidDark },
   floatingLines: { light: floatingLinesLight, dark: floatingLinesDark },
   galaxy: { light: galaxyLight, dark: galaxyDark },
-  lightfall: { light: lightfallLight, dark: lightfallDark },
   lineWaves: { light: lineWavesLight, dark: lineWavesDark },
   heatwave: { light: heatwaveLight, dark: heatwaveDark },
   lineSpiral: { light: lineSpiralLight, dark: lineSpiralDark },
   silk: { light: silkLight, dark: silkDark },
+  cosmicSingularity: { light: cosmicLight, dark: cosmicDark },
 };
 
 const styles = [
@@ -120,11 +123,11 @@ const styles = [
   { value: "ferrofluid", labelKey: "ferrofluid" },
   { value: "floatingLines", labelKey: "floatingLines" },
   { value: "galaxy", labelKey: "galaxy" },
-  { value: "lightfall", labelKey: "lightfall" },
   { value: "lineWaves", labelKey: "lineWaves" },
   { value: "heatwave", labelKey: "heatwave" },
   { value: "lineSpiral", labelKey: "lineSpiral" },
   { value: "silk", labelKey: "silk" },
+  { value: "cosmicSingularity", labelKey: "cosmicSingularity" },
 ];
 
 /** Two-by-two collage of scene thumbnails, hinting at the shuffle rotation. */

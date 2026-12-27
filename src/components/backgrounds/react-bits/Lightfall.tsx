@@ -27,6 +27,11 @@
  * Everything else (shaders, tunnel math, pointer lens, hold-to-warp,
  * intro, visibility/IntersectionObserver pausing, reduced-motion) is the
  * upstream behaviour.
+ *
+ * Note (2.9.5): the standalone "Lightfall" background style was removed;
+ * this component now only powers the Beam of Life *reminder* screen,
+ * tuned denser/longer/slower in the beam colours (see
+ * `src/reminder-beamoflife.tsx`).
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';

@@ -445,11 +445,11 @@
       "ferrofluid": "Ferrofluide",
       "floatingLines": "Lignes flottantes",
       "galaxy": "Galaxie",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Les comptes gratuits et essais expirés utilisent l'écran par défaut. Une licence débloque toutes les scènes."
   },
@@ -614,11 +614,11 @@
       "ferrofluid": "Ferrofluide",
       "floatingLines": "Lignes flottantes",
       "galaxy": "Galaxie",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

@@ -445,11 +445,11 @@
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Zwevende lijnen",
       "galaxy": "Sterrenstelsel",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "Gratis accounts en verlopen proefperiodes gebruiken het standaardscherm. Een licentie ontgrendelt alle scènes."
   },
@@ -613,11 +613,11 @@
       "ferrofluid": "Ferrovloeistof",
       "floatingLines": "Zwevende lijnen",
       "galaxy": "Sterrenstelsel",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {

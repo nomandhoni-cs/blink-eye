@@ -445,11 +445,11 @@
       "ferrofluid": "フェロフルイド",
       "floatingLines": "浮遊ライン",
       "galaxy": "銀河",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     },
     "freeNote": "無料・期限切れアカウントは既定の画面です。ライセンスですべてのシーンを解放。"
   },
@@ -613,11 +613,11 @@
       "ferrofluid": "フェロフルイド",
       "floatingLines": "浮遊ライン",
       "galaxy": "銀河",
-      "lightfall": "Lightfall",
       "lineWaves": "Line Waves",
       "heatwave": "Heatwave",
       "lineSpiral": "Line Spiral",
-      "silk": "Silk"
+      "silk": "Silk",
+      "cosmicSingularity": "Cosmic Singularity"
     }
   },
   "support": {
