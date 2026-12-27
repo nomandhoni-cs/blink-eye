@@ -46,11 +46,11 @@ The **20-20-20 rule** is a guideline to reduce eye strain caused by staring at s
 ## License
 
 - **GNU General Public License (GPL) v3 + Additional Commercial Restrictions:** Open-source use. [GNU General Public License (GPL) v3 + Additional Commercial Restrictions](./LICENSE.txt)
-- **Commercial License:** For business purposes. Contact Dhoni Labs at [alnoman.dhoni@gmail.com](mailto:alnoman.dhoni@gmail.com?subject=Blink%20Eye:%20) for licensing options.
+- **Commercial License:** For business purposes. Contact [Dhoni Labs](https://github.com/DhoniLabs) at [alnoman.dhoni@gmail.com](mailto:alnoman.dhoni@gmail.com?subject=Blink%20Eye:%20) for licensing options.
 
 ## Contact
 
-For inquiries and support, please contact Dhoni Labs:
+For inquiries and support, please contact [Dhoni Labs](https://github.com/DhoniLabs):
 
 - Email: [alnoman.dhoni@gmail.com](mailto:alnoman.dhoni@gmail.com?subject=Blink%20Eye:%20)
 - Twitter: [@nomandhoni](https://twitter.com/nomandhoni/)

@@ -171,8 +171,16 @@ export const Footer = () => {
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
             <p className="flex items-center gap-2.5 rounded-full border border-border/60 bg-background/60 py-2 pl-4 pr-5 text-sm text-muted-foreground">
               A product of
-              <img src="/dhoni-labs.svg" alt="Dhoni Labs" width={49} height={24} className="h-6 w-auto dark:hidden" />
-              <img src="/dhoni-labs-white.svg" alt="Dhoni Labs" width={49} height={24} className="hidden h-6 w-auto dark:block" />
+              <Link
+                href="https://github.com/DhoniLabs"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Dhoni Labs on GitHub"
+                className="transition-opacity hover:opacity-80"
+              >
+                <img src="/dhoni-labs.svg" alt="Dhoni Labs" width={49} height={24} className="h-6 w-auto dark:hidden" />
+                <img src="/dhoni-labs-white.svg" alt="Dhoni Labs" width={49} height={24} className="hidden h-6 w-auto dark:block" />
+              </Link>
             </p>
             <span className="text-sm text-muted-foreground">© {currentYear} All rights reserved.</span>
           </div>

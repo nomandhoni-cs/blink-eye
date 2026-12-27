@@ -306,7 +306,7 @@ const AboutPage = () => {
           <p className="font-heading text-[11px] text-muted-foreground">
             {t("about.builtBy")}{" "}
             <button
-              onClick={() => open("https://github.com/nomandhoni-cs")}
+              onClick={() => open("https://github.com/DhoniLabs")}
               className="font-semibold text-foreground/70 hover:text-foreground transition-colors"
             >
               Dhoni Labs
