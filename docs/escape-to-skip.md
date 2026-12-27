@@ -28,8 +28,8 @@ A small, quiet line sits **directly above the current-time /
 screen-on-time row** on every skin, in three parts split by thin
 vertical separators, all in the same small static type (no shimmer):
 “Press Esc twice to skip” (`reminderOverlay.escapeHintShort`) │
-“N skipped this session” (`skipsDoneThisSession`, from
-`get_break_stats`’ `snoozesSession`) │ “N left”
+“N escaped” (`skipsEscaped`, from `get_break_stats`’
+`snoozesSession`) │ “N left”
 (`skipsLeft` / `skipsUnlimited` — the tighter of the remaining session
 and daily snooze budgets, or “Unlimited left” when both limits are 0).
 It is shown **only while skipping is allowed**

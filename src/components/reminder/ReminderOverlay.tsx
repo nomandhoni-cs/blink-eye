@@ -508,7 +508,7 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
                   className="h-[1.05em] w-[1.05em] shrink-0"
                   aria-hidden="true"
                 />
-                {t("reminderOverlay.skipsDoneThisSession", {
+                {t("reminderOverlay.skipsEscaped", {
                   count: skipStats.snoozesSession,
                 })}
               </span>
