@@ -60,7 +60,7 @@ const RootPage = async () => {
       <HeroSection />
       <div className="flex flex-col space-y-12">
         {/* Download & Install Group */}
-        <div className="flex flex-col space-y-8 pt-16">
+        <div className="flex flex-col space-y-8 pt-6">
           <DownloadApp latestRelease={latestRelease} />
           <Command tagName={tagName} totalDownloads={totalDownloads} />
         </div>

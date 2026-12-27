@@ -24,7 +24,7 @@ const HeroSection = () => {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-8">
         <div className="flex flex-col items-center text-center space-y-8">
           {/* Badge: layered app icon beside a separate text rectangle */}
           <div className="inline-flex items-center gap-3">
