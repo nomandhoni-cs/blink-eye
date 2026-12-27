@@ -128,7 +128,7 @@ const DownloadPage = async ({
           />
         </div>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 lg:pt-40 pb-16 sm:pb-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-10 sm:pb-12">
           <div className="flex flex-col items-center text-center space-y-6">
             {/* Version Badge */}
             {tagName && (
@@ -180,12 +180,12 @@ const DownloadPage = async ({
       </section>
 
       {/* ===== Platform Cards ===== */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12">
         <PlatformAwareCards downloadLinks={downloadLinks} />
       </section>
 
       {/* ===== Apple Notarized Badge ===== */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12">
         <NotarizedBadge />
       </section>
 
@@ -203,14 +203,14 @@ const DownloadPage = async ({
           />
         </div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10 sm:pb-12">
           <Command />
         </div>
       </section>
 
       {/* ===== System Requirements ===== */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <h2 className="text-2xl sm:text-3xl font-heading font-bold text-center mb-12">
+      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-16 sm:pb-20">
+        <h2 className="text-2xl sm:text-3xl font-heading font-bold text-center mb-8">
           System Requirements
         </h2>
 
