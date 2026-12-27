@@ -26,30 +26,18 @@ const HeroSection = () => {
       {/* Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-28 pb-8">
         <div className="flex flex-col items-center text-center space-y-8">
-          {/* Badge: layered app icon beside a separate text rectangle */}
-          <div className="inline-flex items-center gap-3">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2.5 rounded-full border bg-background/80 px-4 py-2 shadow-sm backdrop-blur-sm transition-colors hover:bg-muted/80">
             <Image
-              src="/app-icon-light.webp"
-              alt="Blink Eye logo"
-              width={512}
-              height={512}
-              className="h-10 w-10 shrink-0 rounded-[24%] shadow-[0_4px_10px_-4px_rgba(15,18,25,0.35)] ring-1 ring-black/10 dark:hidden"
+              src="/newlogo.svg"
+              alt="Blink Eye Logo"
+              width={24}
+              height={24}
+              className="rounded-md"
             />
-            <Image
-              src="/app-icon-dark.webp"
-              alt="Blink Eye logo"
-              width={512}
-              height={512}
-              className="hidden h-10 w-10 shrink-0 rounded-[24%] shadow-[0_4px_10px_-4px_rgba(0,0,0,0.6)] ring-1 ring-white/10 dark:block"
-            />
-            <div className="inline-flex flex-col justify-center rounded-2xl border bg-background/80 px-4 py-2 text-left shadow-sm backdrop-blur-sm transition-colors hover:bg-muted/80">
-              <span className="text-sm font-medium leading-snug text-muted-foreground">
-                Introducing blinkeye
-              </span>
-              <span className="text-sm font-medium leading-snug text-muted-foreground">
-                The Open Source
-              </span>
-            </div>
+            <span className="text-sm font-semibold text-muted-foreground">
+              Introducing blinkeye - The Open Source
+            </span>
           </div>
 
           {/* Headline */}
