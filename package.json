@@ -7,7 +7,7 @@
   "categories": [
     "Other"
   ],
-  "description": "A minimalist eye care reminder app for Windows, macOS, and Linux.",
+  "description": "A minimalist eye care and break reminder app for Windows, macOS, and Linux.",
   "license": "GPL-3.0-only",
   "scripts": {
     "dev": "vite",
