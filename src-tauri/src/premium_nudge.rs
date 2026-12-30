@@ -520,7 +520,7 @@ fn spawn_nudge_window(app_handle: &AppHandle, variant: &str) -> Result<(), Strin
     let builder = WebviewWindowBuilder::new(
         app_handle,
         "premium_nudge",
-        WebviewUrl::App(format!("premium-nudge.html?variant={variant}").into()),
+        WebviewUrl::App(format!("html/premium-nudge.html?variant={variant}").into()),
     )
     .title("Blink Eye Premium")
     .inner_size(NUDGE_WIDTH, NUDGE_HEIGHT)

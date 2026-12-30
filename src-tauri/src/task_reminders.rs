@@ -32,7 +32,7 @@ const ALERT_WIDTH: f64 = 430.0;
 const ALERT_HEIGHT: f64 = 104.0;
 const ALERT_TOP_OFFSET: f64 = 88.0;
 
-/// Payload passed to `task-alert.html` through its URL query. `messageKey` is
+/// Payload passed to `html/task-alert.html` through its URL query. `messageKey` is
 /// translated by the popup, so reminders follow the app's selected language.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -625,7 +625,7 @@ fn spawn_task_alert(app_handle: &AppHandle, payload: &TaskAlertPayload) -> Resul
         .unwrap_or((0.0, 0.0));
 
     let json = serde_json::to_string(payload).map_err(|error| error.to_string())?;
-    let url = format!("task-alert.html?payload={}", percent_encode(&json));
+    let url = format!("html/task-alert.html?payload={}", percent_encode(&json));
 
     WebviewWindowBuilder::new(app_handle, ALERT_LABEL, WebviewUrl::App(url.into()))
         .title("Task reminder - Blink Eye")

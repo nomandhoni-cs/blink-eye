@@ -540,7 +540,7 @@ interface WeeklyBreakReport {
 
 ## premium_nudge.rs
 
-Standalone `premium_nudge` window (`premium-nudge.html`, 420×600, single-instance, overlay title bar on macOS) for the premium purchase reminder. Evaluation lives in Rust so triggers fire even when the main window is hidden in the tray. Never evaluated at launch — only post-activity triggers (`skip_reminder` post-break hook plus frontend hints).
+Standalone `premium_nudge` window (`html/premium-nudge.html`, 420×600, single-instance, overlay title bar on macOS) for the premium purchase reminder. Evaluation lives in Rust so triggers fire even when the main window is hidden in the tray. Never evaluated at launch — only post-activity triggers (`skip_reminder` post-break hook plus frontend hints).
 
 ### `get_premium_nudge_state`
 
@@ -592,7 +592,7 @@ Records a nudge lifecycle event. `snoozed` sets a 7-day snooze.
 invoke("maybe_show_premium_nudge", { trigger: string }) → NudgeTriggerResult
 ```
 
-Evaluates a post-activity trigger and schedules the nudge window (~5s grace delay, one 60s conflict re-check). Returns immediately; never blocks. An open break, `before_alert`, `support_reminder`, or existing nudge window suppresses the spawn, and a break starting later closes the nudge. The chosen variant is passed to the window as `premium-nudge.html?variant=<variant>`.
+Evaluates a post-activity trigger and schedules the nudge window (~5s grace delay, one 60s conflict re-check). Returns immediately; never blocks. An open break, `before_alert`, `support_reminder`, or existing nudge window suppresses the spawn, and a break starting later closes the nudge. The chosen variant is passed to the window as `html/premium-nudge.html?variant=<variant>`.
 
 **Parameters:**
 - `trigger` — `break_completed` | `break_dismissed` | `stats_viewed` | `settings_saved` | `support_closed`
