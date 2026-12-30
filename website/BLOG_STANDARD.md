@@ -110,10 +110,10 @@ Write like a person explaining something to a colleague.
 
 Banned phrasing (these read as generated text):
 
-> in today's fast-paced world, delve, dive into, seamless, seamlessly, leverage, <!-- slop-ok -->
-> robust, elevate, unlock the power, game changer, landscape, realm, tapestry, <!-- slop-ok -->
-> testament to, it is not just X, it is Y, furthermore, moreover, that said as a <!-- slop-ok -->
-> filler, "in conclusion" as a section. <!-- slop-ok -->
+> in today's fast-paced world, delve, dive into, seamless, seamlessly, leverage,
+> robust, elevate, unlock the power, game changer, landscape, realm, tapestry,
+> testament to, it is not just X, it is Y, furthermore, moreover, that said as a
+> filler, "in conclusion" as a section.
 
 Also avoid: three item lists everywhere, every paragraph the same length, and
 rhetorical questions stacked one after another.
