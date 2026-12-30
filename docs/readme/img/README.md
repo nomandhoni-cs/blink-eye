@@ -17,8 +17,15 @@ blob page UI and keeps a local checkout of the repo self-contained.
 | File | Source | Used as |
 | --- | --- | --- |
 | `logo.png` | `website/public/logo.png` (copy) | Header logo (128px display) |
-| `dashboard.webp` | `website/public/features/light/dashboard-1.webp` (resized) | Dashboard screenshot (hero) |
+| `banner-reminder-popup.gif` | captured (see below) | Hero banner: dashboard, then the reminder popping up and counting down |
+| `dashboard.webp` | `website/public/features/light/dashboard-1.webp` (resized) | Dashboard screenshot |
 | `reminder-themes.webp` | `website/public/features/light/reminder-themes-4.webp` (resized) | Reminder theme picker |
+| `reminder-default.webp` | captured (see below) | Reminder theme gallery: Default |
+| `reminder-aurora.webp` | captured (see below) | Reminder theme gallery: Aurora |
+| `reminder-meteor.webp` | captured (see below) | Reminder theme gallery: Shooting Meteor |
+| `reminder-freesprit.webp` | captured (see below) | Reminder theme gallery: Free Sprit |
+| `reminder-galaxy.webp` | captured (see below) | Reminder theme gallery: Galaxy |
+| `reminder-silk.webp` | captured (see below) | Reminder theme gallery: Silk |
 | `screen-savers.webp` | `website/public/features/light/screen-savers-8.webp` (resized) | Screen saver gallery |
 | `break-screen.webp` | `website/public/blogs-banner/blinkeye-break-screen-scene.webp` (resized) | Full-screen break illustration |
 | `badge-download-windows.svg` | generated | Download button (Windows) |
@@ -33,6 +40,23 @@ convert website/public/features/light/reminder-themes-4.webp -resize 1800x -qual
 convert website/public/features/light/screen-savers-8.webp -resize 1800x -quality 80 docs/readme/img/screen-savers.webp
 convert website/public/blogs-banner/blinkeye-break-screen-scene.webp -resize 1600x -quality 82 docs/readme/img/break-screen.webp
 cp website/public/logo.png docs/readme/img/logo.png
+```
+
+The reminder screens and the hero GIF are captured from the real reminder
+windows. Serve the app with `bun run dev` and screenshot the
+`html/reminder-<name>.html` entries (the same pages Tauri opens at break time)
+in a headless Chromium at 1440x900, then convert:
+
+```console
+convert reminder-default.png -quality 82 docs/readme/img/reminder-default.webp   # one per theme
+```
+
+The GIF chains a `dashboard.webp` frame, a fade-in ladder, and eight countdown
+frames of `html/reminder-default.html`:
+
+```console
+convert -delay 50 dash.png x6 -delay 10 fade-20..80.png -delay 80 frame-00..07.png \
+  -delay 100 frame-07.png -loop 0 -resize 960x600 docs/readme/img/banner-reminder-popup.gif
 ```
 
 The download badge SVGs (`badge-download-*.svg`, 48 files: 3 platforms x 16

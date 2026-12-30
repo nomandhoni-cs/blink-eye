@@ -45,7 +45,7 @@ Blink Eye adalah aplikasi perawatan mata yang minimalis untuk mengurangi kelelah
 
 **[Situs web](https://blinkeye.app)** · **[Unduh](https://blinkeye.app/en/download)** · **[Catatan perubahan](https://blinkeye.app/en/changelog)** · **[Berkontribusi](../../CONTRIBUTING.md)** · **[Donasi](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="Dasbor Blink Eye di macOS yang menampilkan hitung mundur jeda berikutnya, laporan jeda mingguan, waktu pakai, dan tugas yang tertunda." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="Dasbor Blink Eye di macOS, lalu pengingat jeda layar penuh dengan hitungan mundur 20 detik muncul di atas pekerjaan yang sedang berlangsung." />
 
 </div>
 
@@ -105,6 +105,11 @@ Semua penginstal lama tetap tersedia di halaman [Releases](https://github.com/no
 ### Layar jeda sesuai suasana hati
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Pemilih tema pengingat Blink Eye dengan gaya latar belakang seperti Default, Aurora, Free Sprit, dan Bouncy Balls." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Layar jeda dengan tema Default." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Layar jeda dengan tema Aurora." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Layar jeda dengan tema Shooting Meteor." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Layar jeda dengan tema Free Sprit." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Layar jeda dengan tema Galaxy." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Layar jeda dengan tema Silk." /> |
 
 ### Screen saver untuk jeda lebih lama
 

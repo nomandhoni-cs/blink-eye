@@ -45,7 +45,7 @@ Blink Eye — минималистичное приложение для заб�
 
 **[Сайт](https://blinkeye.app)** · **[Загрузить](https://blinkeye.app/en/download)** · **[Список изменений](https://blinkeye.app/en/changelog)** · **[Участие](../../CONTRIBUTING.md)** · **[Поддержать](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="Обзор (Dashboard) Blink Eye на macOS: обратный отсчёт до следующего перерыва, недельный отчёт по перерывам, экранное время и ожидающие задачи." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="Панель Blink Eye в macOS, а затем полноэкранное напоминание о перерыве с 20-секундным обратным отсчётом, которое появляется поверх работы." />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### Экраны перерывов под настроение
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Выбор тем перерывов Blink Eye со стилями фона: Default, Aurora, Free Sprit, Bouncy Balls." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Экран перерыва с темой Default." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Экран перерыва с темой Aurora." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Экран перерыва с темой Shooting Meteor." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Экран перерыва с темой Free Sprit." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Экран перерыва с темой Galaxy." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Экран перерыва с темой Silk." /> |
 
 ### Заставки для долгих пауз
 

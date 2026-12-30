@@ -45,7 +45,7 @@ Blink Eye ist eine minimalistische Augenpflege-App, die digitale Augenbelastung 
 
 **[Website](https://blinkeye.app)** · **[Download](https://blinkeye.app/en/download)** · **[Changelog](https://blinkeye.app/en/changelog)** · **[Mitwirken](../../CONTRIBUTING.md)** · **[Spenden](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="Blink Eye Übersicht (Dashboard) unter macOS mit dem Countdown der nächsten Pause, einem wöchentlichen Pausenbericht, Bildschirmzeit und offenen Aufgaben." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="Blink Eye Dashboard unter macOS, danach erscheint über der laufenden Arbeit eine Vollbild-Pausenerinnerung mit 20-Sekunden-Countdown." />
 
 </div>
 
@@ -105,6 +105,11 @@ Alle älteren Installer bleiben auf der [Releases](https://github.com/nomandhoni
 ### Pausenbilder, die zu deiner Stimmung passen
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye Auswahl der Pausen-Designs mit Hintergründen wie Standard, Aurora, Free Sprit und Bouncy Balls." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Pausenbildschirm mit dem Design Default." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Pausenbildschirm mit dem Design Aurora." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Pausenbildschirm mit dem Design Shooting Meteor." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Pausenbildschirm mit dem Design Free Sprit." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Pausenbildschirm mit dem Design Galaxy." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Pausenbildschirm mit dem Design Silk." /> |
 
 ### Bildschirmschoner für längere Pausen
 

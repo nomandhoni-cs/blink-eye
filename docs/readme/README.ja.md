@@ -45,7 +45,7 @@ Blink Eye は、長時間の画面作業で目が疲れるのを防ぐミニマ�
 
 **[ウェブサイト](https://blinkeye.app)** · **[ダウンロード](https://blinkeye.app/en/download)** · **[変更履歴](https://blinkeye.app/en/changelog)** · **[コントリビュート](../../CONTRIBUTING.md)** · **[寄付](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="macOS での Blink Eye ダッシュボード。次の休憩までのカウントダウン、週間休憩レポート、利用時間、未完了タスクを表示。" />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="macOS の Blink Eye ダッシュボード。作業中の画面に、20 秒のカウントダウン付きフルスクリーンの休憩リマインダーがポップアップで表示されます。" />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### 気分に合わせられる休憩画面
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye のリマインダーテーマ選択画面。Default・Aurora・Free Sprit・Bouncy Balls などの背景スタイル。" />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Default テーマの休憩画面。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Aurora テーマの休憩画面。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Shooting Meteor テーマの休憩画面。" /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Free Sprit テーマの休憩画面。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Galaxy テーマの休憩画面。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Silk テーマの休憩画面。" /> |
 
 ### 長めの休憩のためのスクリーンセーバー
 

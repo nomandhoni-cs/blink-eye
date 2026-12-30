@@ -45,7 +45,7 @@ Blink Eye is a minimalist eye care reminder app that reduces eye strain during l
 
 **[Website](https://blinkeye.app)** · **[Download](https://blinkeye.app/en/download)** · **[Changelog](https://blinkeye.app/en/changelog)** · **[Contributing](CONTRIBUTING.md)** · **[Donate](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="docs/readme/img/dashboard.webp" width="100%" alt="Blink Eye dashboard on macOS showing the next break countdown, a weekly break report, screen time, and pending tasks." />
+<img src="docs/readme/img/banner-reminder-popup.gif" width="100%" alt="Blink Eye dashboard on macOS, then a full-screen break reminder with a 20-second countdown popping up over the work in progress." />
 
 </div>
 
@@ -105,6 +105,13 @@ All previous installers remain available on the [Releases](https://github.com/no
 ### Reminder screens that fit your mood
 
 <img src="docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye reminder theme picker with background styles such as Default, Aurora, Free Sprit, and Bouncy Balls." />
+
+Every theme is a full-screen break with a live countdown and your own reminder text. Pick a look for your breaks:
+
+| | | |
+| --- | --- | --- |
+| <img src="docs/readme/img/reminder-default.webp" width="100%" alt="Default reminder theme: a dark screen with a white countdown ring." /> | <img src="docs/readme/img/reminder-aurora.webp" width="100%" alt="Aurora reminder theme: soft blue and grey light bands behind the countdown." /> | <img src="docs/readme/img/reminder-meteor.webp" width="100%" alt="Shooting Meteor reminder theme: meteors crossing a starry night sky." /> |
+| <img src="docs/readme/img/reminder-freesprit.webp" width="100%" alt="Free Sprit reminder theme: glowing white squiggles flowing over a dark background." /> | <img src="docs/readme/img/reminder-galaxy.webp" width="100%" alt="Galaxy reminder theme: colorful star streaks racing outward from the center." /> | <img src="docs/readme/img/reminder-silk.webp" width="100%" alt="Silk reminder theme: flowing silver fabric waves behind the countdown." /> |
 
 ### Screen savers for longer pauses
 

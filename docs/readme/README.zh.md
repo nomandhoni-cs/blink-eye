@@ -45,7 +45,7 @@ Blink Eye 是一款极简的护眼提醒应用，能在长时间使用屏幕时�
 
 **[官网](https://blinkeye.app)** · **[下载](https://blinkeye.app/en/download)** · **[更新日志](https://blinkeye.app/en/changelog)** · **[参与贡献](../../CONTRIBUTING.md)** · **[捐赠](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="macOS 上的 Blink Eye 仪表盘，显示下次休息倒计时、每周休息报告、屏幕使用时间和待办任务。" />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="macOS 上的 Blink Eye 仪表盘，随后全屏休息提醒带着 20 秒倒计时弹出到正在进行的工作上方。" />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### 契合心情的休息画面
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye 休息主题选择界面，包含 Default、Aurora、Free Sprit、Bouncy Balls 等背景样式。" />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="使用 Default 主题的休息屏幕。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="使用 Aurora 主题的休息屏幕。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="使用 Shooting Meteor 主题的休息屏幕。" /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="使用 Free Sprit 主题的休息屏幕。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="使用 Galaxy 主题的休息屏幕。" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="使用 Silk 主题的休息屏幕。" /> |
 
 ### 适合长休息的屏保
 

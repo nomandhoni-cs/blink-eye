@@ -45,7 +45,7 @@ Blink Eye একটি মিনিমাল চোখের যত্নের 
 
 **[ওয়েবসাইট](https://blinkeye.app)** · **[ডাউনলোড](https://blinkeye.app/en/download)** · **[পরিবর্তনের তালিকা](https://blinkeye.app/en/changelog)** · **[অবদান](../../CONTRIBUTING.md)** · **[দান](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="macOS-এ Blink Eye ড্যাশবোর্ড, যেখানে পরবর্তী ব্রেকের কাউন্টডাউন, সাপ্তাহিক ব্রেক রিপোর্ট, স্ক্রিন টাইম এবং বাকি থাকা কাজ দেখা যাচ্ছে।" />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="macOS-এ Blink Eye ড্যাশবোর্ড, তারপর চলমান কাজের ওপর ভেসে ওঠে ২০ সেকেন্ডের কাউন্টডাউনসহ ফুল-স্ক্রিন ব্রেক রিমাইন্ডার।" />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### মুড অনুযায়ী ব্রেক স্ক্রিন
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye-এর রিমাইন্ডার থিম নির্বাচক, যেখানে Default, Aurora, Free Sprit ও Bouncy Balls-এর মতো ব্যাকগ্রাউন্ড স্টাইল আছে।" />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Default থিমসহ ব্রেক স্ক্রিন।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Aurora থিমসহ ব্রেক স্ক্রিন।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Shooting Meteor থিমসহ ব্রেক স্ক্রিন।" /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Free Sprit থিমসহ ব্রেক স্ক্রিন।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Galaxy থিমসহ ব্রেক স্ক্রিন।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Silk থিমসহ ব্রেক স্ক্রিন।" /> |
 
 ### দীর্ঘ ব্রেকের জন্য স্ক্রিনসেভার
 

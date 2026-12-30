@@ -45,7 +45,7 @@ Blink Eye, uzun ekran başı oturumlarında dijital göz yorgunluğunu (digital 
 
 **[Web sitesi](https://blinkeye.app)** · **[İndir](https://blinkeye.app/en/download)** · **[Değişiklik günlüğü](https://blinkeye.app/en/changelog)** · **[Katkı](../../CONTRIBUTING.md)** · **[Bağış](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="macOS'ta Blink Eye panosu: sıradaki mola geri sayımı, haftalık mola raporu, ekran süresi ve bekleyen görevler." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="macOS'ta Blink Eye panosu; ardından devam eden işin üzerine çıkan, 20 saniyelik geri sayımlı tam ekran mola hatırlatıcısı." />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### Ruh halinize uyan mola ekranları
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye mola teması seçicisi; Default, Aurora, Free Sprit ve Bouncy Balls gibi arka plan stilleri." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Default temasıyla mola ekranı." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Aurora temasıyla mola ekranı." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Shooting Meteor temasıyla mola ekranı." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Free Sprit temasıyla mola ekranı." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Galaxy temasıyla mola ekranı." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Silk temasıyla mola ekranı." /> |
 
 ### Daha uzun molalar için ekran koruyucular
 

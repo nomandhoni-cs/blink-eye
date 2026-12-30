@@ -45,7 +45,7 @@ Blink Eye ایک سادہ آنکھوں کی دیکھ بھال کی ایپ ہے �
 
 **[ویب سائٹ](https://blinkeye.app)** · **[ڈاؤن لوڈ](https://blinkeye.app/en/download)** · **[تبدیلیوں کا ریکارڈ](https://blinkeye.app/en/changelog)** · **[تعاون](../../CONTRIBUTING.md)** · **[عطیہ](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="macOS پر Blink Eye کا ڈیش بورڈ، جس میں اگلی بریک کا کاؤنٹ ڈاؤن، ہفتہ وار بریک رپورٹ، اسکرین ٹائم اور زیرِ التوا کام نظر آ رہے ہیں۔" />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="macOS پر Blink Eye ڈیش بورڈ، پھر جاری کام کے اوپر 20 سیکنڈ کی کاؤنٹ ڈاؤن کے ساتھ مکمل اسکرین بریک ریمائنڈر ابھرتا ہے۔" />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### موڈ کے مطابق بریک اسکرین
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye کا یاددہانی تھیم منتخب کنندہ، جس میں Default، Aurora، Free Sprit اور Bouncy Balls جیسے بیک گراؤنڈ اسٹائل ہیں۔" />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Default تھیم کے ساتھ بریک اسکرین۔" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Aurora تھیم کے ساتھ بریک اسکرین۔" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Shooting Meteor تھیم کے ساتھ بریک اسکرین۔" /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Free Sprit تھیم کے ساتھ بریک اسکرین۔" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Galaxy تھیم کے ساتھ بریک اسکرین۔" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Silk تھیم کے ساتھ بریک اسکرین۔" /> |
 
 ### طویل بریک کے لیے اسکرین سیورز
 

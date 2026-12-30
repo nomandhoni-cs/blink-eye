@@ -45,7 +45,7 @@ Blink Eye là ứng dụng chăm sóc mắt tối giản giúp giảm mỏi mắ
 
 **[Trang web](https://blinkeye.app)** · **[Tải xuống](https://blinkeye.app/en/download)** · **[Nhật ký thay đổi](https://blinkeye.app/en/changelog)** · **[Đóng góp](../../CONTRIBUTING.md)** · **[Ủng hộ](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="Bảng điều khiển của Blink Eye trên macOS, hiển thị bộ đếm ngược đến giờ nghỉ kế tiếp, báo cáo nghỉ hằng tuần, thời gian dùng màn hình và việc cần làm còn lại." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="Bảng điều khiển Blink Eye trên macOS, rồi lời nhắc nghỉ toàn màn hình với bộ đếm ngược 20 giây hiện lên trên công việc đang làm." />
 
 </div>
 
@@ -105,6 +105,11 @@ Toàn bộ trình cài đặt cũ vẫn có trên trang [Releases](https://githu
 ### Màn hình nghỉ hợp tâm trạng của bạn
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Bộ chọn chủ đề nhắc nhở của Blink Eye với các kiểu hình nền như Default, Aurora, Free Sprit và Bouncy Balls." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Màn hình nghỉ với giao diện Default." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Màn hình nghỉ với giao diện Aurora." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Màn hình nghỉ với giao diện Shooting Meteor." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Màn hình nghỉ với giao diện Free Sprit." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Màn hình nghỉ với giao diện Galaxy." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Màn hình nghỉ với giao diện Silk." /> |
 
 ### Trình bảo vệ màn hình cho quãng nghỉ dài hơn
 

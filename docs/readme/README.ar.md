@@ -45,7 +45,7 @@ Blink Eye هو تطبيق بسيط للعناية بالعيون يقلل إجه
 
 **[الموقع](https://blinkeye.app)** · **[التنزيل](https://blinkeye.app/en/download)** · **[سجل التغييرات](https://blinkeye.app/en/changelog)** · **[المساهمة](../../CONTRIBUTING.md)** · **[التبرع](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="لوحة التحكم في Blink Eye على macOS تعرض العدّ التنازلي للاستراحة القادمة وتقرير الاستراحات الأسبوعي ووقت الشاشة والمهام المعلّقة." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="لوحة تحكم Blink Eye على macOS، ثم ينبثق فوق العمل الجاري تذكير كامل الشاشة بالاستراحة مع عدّ تنازلي مدته 20 ثانية." />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### شاشات استراحة تناسب مزاجك
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="منتقي سمات التذكير في Blink Eye مع أنماط خلفيات مثل Default وAurora وFree Sprit وBouncy Balls." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="شاشة استراحة بنمط Default." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="شاشة استراحة بنمط Aurora." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="شاشة استراحة بنمط Shooting Meteor." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="شاشة استراحة بنمط Free Sprit." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="شاشة استراحة بنمط Galaxy." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="شاشة استراحة بنمط Silk." /> |
 
 ### شاشات توقف للاستراحات الأطول
 

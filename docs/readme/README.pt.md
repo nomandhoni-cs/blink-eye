@@ -45,7 +45,7 @@ O Blink Eye é uma aplicação minimalista de cuidado ocular que reduz a fadiga 
 
 **[Site](https://blinkeye.app)** · **[Download](https://blinkeye.app/en/download)** · **[Novidades](https://blinkeye.app/en/changelog)** · **[Contribuir](../../CONTRIBUTING.md)** · **[Doar](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="Painel (dashboard) do Blink Eye no macOS com a contagem decrescente da próxima pausa, um relatório semanal de pausas, tempo de ecrã e tarefas pendentes." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="O painel do Blink Eye no macOS e, em seguida, um lembrete de pausa em ecrã inteiro com contagem decrescente de 20 segundos que surge sobre o trabalho em curso." />
 
 </div>
 
@@ -105,6 +105,11 @@ Todos os instaladores anteriores continuam disponíveis na página de [Releases]
 ### Ecrãs de pausa ao teu humor
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Seletor de temas de pausa do Blink Eye com estilos de fundo como Default, Aurora, Free Sprit e Bouncy Balls." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Ecrã de pausa com o tema Default." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Ecrã de pausa com o tema Aurora." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Ecrã de pausa com o tema Shooting Meteor." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Ecrã de pausa com o tema Free Sprit." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Ecrã de pausa com o tema Galaxy." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Ecrã de pausa com o tema Silk." /> |
 
 ### Protectores de ecrã para pausas mais longas
 

@@ -45,7 +45,7 @@ Blink Eye एक मिनिमल आई केयर रिमाइंडर
 
 **[वेबसाइट](https://blinkeye.app)** · **[डाउनलोड](https://blinkeye.app/en/download)** · **[बदलाव लॉग](https://blinkeye.app/en/changelog)** · **[योगदान](../../CONTRIBUTING.md)** · **[दान](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="macOS पर Blink Eye डैशबोर्ड, जिसमें अगले ब्रेक का काउंटडाउन, साप्ताहिक ब्रेक रिपोर्ट, स्क्रीन टाइम और लंबित काम दिख रहे हैं।" />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="macOS पर Blink Eye डैशबोर्ड, और फिर चल रहे काम के ऊपर उभरता 20 सेकंड की काउंटडाउन के साथ फुल-स्क्रीन ब्रेक रिमाइंडर।" />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### मूड के हिसाब से ब्रेक स्क्रीन
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye का रिमाइंडर थीम पिकर, जिसमें Default, Aurora, Free Sprit और Bouncy Balls जैसे बैकग्राउंड स्टाइल हैं।" />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Default थीम के साथ ब्रेक स्क्रीन।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Aurora थीम के साथ ब्रेक स्क्रीन।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Shooting Meteor थीम के साथ ब्रेक स्क्रीन।" /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Free Sprit थीम के साथ ब्रेक स्क्रीन।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Galaxy थीम के साथ ब्रेक स्क्रीन।" /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Silk थीम के साथ ब्रेक स्क्रीन।" /> |
 
 ### लंबे ब्रेक के लिए स्क्रीनसेवर
 

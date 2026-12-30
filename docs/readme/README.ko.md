@@ -45,7 +45,7 @@ Blink Eye는 긴 화면 사용 시간 동안 디지털 눈 피로(digital eye st
 
 **[웹사이트](https://blinkeye.app)** · **[다운로드](https://blinkeye.app/en/download)** · **[변경 로그](https://blinkeye.app/en/changelog)** · **[기여하기](../../CONTRIBUTING.md)** · **[후원](https://www.buymeacoffee.com/nomandhoni)**
 
-<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/dashboard.webp" width="100%" alt="macOS의 Blink Eye 대시보드. 다음 휴식 카운트다운, 주간 휴식 리포트, 사용 시간, 대기 중인 할 일을 표시합니다." />
+<img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/banner-reminder-popup.gif" width="100%" alt="macOS의 Blink Eye 대시보드, 이어서 작업 중 화면 위로 20초 카운트다운이 있는 전체 화면 휴식 알림이 나타납니다." />
 
 </div>
 
@@ -105,6 +105,11 @@ winget install NomanDhoni.BlinkEye
 ### 기분에 맞는 휴식 화면
 
 <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-themes.webp" width="100%" alt="Blink Eye 알림 테마 선택 화면. Default, Aurora, Free Sprit, Bouncy Balls 등의 배경 스타일." />
+
+| | | |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-default.webp" width="100%" alt="Default 테마의 휴식 화면." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-aurora.webp" width="100%" alt="Aurora 테마의 휴식 화면." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-meteor.webp" width="100%" alt="Shooting Meteor 테마의 휴식 화면." /> |
+| <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-freesprit.webp" width="100%" alt="Free Sprit 테마의 휴식 화면." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-galaxy.webp" width="100%" alt="Galaxy 테마의 휴식 화면." /> | <img src="https://raw.githubusercontent.com/nomandhoni-cs/blink-eye/master/docs/readme/img/reminder-silk.webp" width="100%" alt="Silk 테마의 휴식 화면." /> |
 
 ### 긴 휴식을 위한 화면 보호기
 
