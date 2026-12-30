@@ -54,7 +54,7 @@ Blink Eye, uzun ekran başı oturumlarında dijital göz yorgunluğunu (digital 
 
 ## ✨ Neden Blink Eye?
 
-Blink Eye, Windows, macOS ve Linux için açık kaynaklı bir mola hatırlatma uygulamasıdır. Belirlediğiniz programa göre 20 saniyelik geri sayımlı tam ekran molası (full-screen break) gösterir; böylece gözleriniz yok sayılan bir bildirim yerine gerçek bir mola alır. Tauri ile geliştirildiği için bütün gün açık kalabilecek kadar hafiftir.
+Blink Eye, Windows, macOS ve Linux için açık kaynaklı bir mola hatırlatma uygulamasıdır. Belirlediğiniz programa göre 20 saniyelik geri sayımlı tam ekran molası (full-screen break) gösterir; böylece gözleriniz yok sayılan bir bildirim yerine gerçek bir mola alır. Tauri ile geliştirildiği için bütün gün açık kalabilecek kadar hafiftir. Geliştiriciler, ofis çalışanları, öğrenciler ve ekran başında uzun saatler geçiren herkes için tasarlandı.
 
 - **🫁 Sağlıklı molalar varsayılan olarak.** Görünür geri sayımlı tam ekran molası sizin programınıza göre gelir. Bir görevin ortasında mısınız? <kbd>Esc</kbd>'ye iki kez basarak molası atlayın (**Katı mod**da devre dışı) ve mola ekranından bilgisayarınızı kilitleyin.
 - **🎨 Ruh halinize uyan molalar.** Mola teması seçin, kendi hatırlatma metninizi yazın ve daha uzun molalar için animasyonlu ekran koruyucular ekleyin.
@@ -136,6 +136,12 @@ Blink Eye, Windows, macOS ve Linux için ücretsiz, açık kaynaklı bir göz sa
 </details>
 
 <details>
+<summary><b>Blink Eye mola hatırlatıcısı mı, göz sağlığı uygulaması mı?</b></summary>
+
+İkisi de. Blink Eye bir mola hatırlatma uygulamasıdır: seçtiğiniz aralıkta tam ekran molalar planlar, tıpkı diğer iş molası hatırlatıcıları gibi. Bu tür içindeki uzmanlığı göz sağlığıdır; her mola 20-20-20 kuralını uygular ve göz kırpmayı ile odağı yenilemeyi hatırlatır. Mola hatırlatıcısı da arasanız göz sağlığı uygulaması da, sonuç aynı uygulama.
+</details>
+
+<details>
 <summary><b>Blink Eye ücretsiz mi?</b></summary>
 
 Evet. Blink Eye, GPLv3 ve ek ticari kısıtlamalar altında açık kaynaklıdır; mola hatırlatmanın temel özellikleri sonsuza dek ücretsizdir. İsteğe bağlı tek seferlik Premium lisans; tam tema koleksiyonu, ekran koruyucular, kullanım süresi istatistikleri, çalışma günü kurulumu ve çoklu monitör arka planları gibi ekstraları açar ve geliştiriciyi destekler.
@@ -194,7 +200,7 @@ Uygulama arayüzü, Arapça, Farsça, Urduca ve İbranice gibi sağdan sola yaz�
 
 Uygulamanın kendisi 38 dil konuşur. Her çeviri, teknik terimlerden oluşan küçük bir **sözlüğü** (uygulama ve platform adları, `winget`, `AppImage`, `20-20-20 rule`, klavye kısayolları vb.) özgün biçimiyle korur; böylece komutlar kopyalanabilir, terimler aranabilir kalır. Ortak sözlük [docs/readme/GLOSSARY.md](GLOSSARY.md) dosyasındadır.
 
-Geliştirilebilecek bir çeviri mi gördünüz, yoksa diliniz mi eksik? [Issue](https://github.com/nomandhoni-cs/blink-eye/issues) veya pull request açın — çeviri katkıları özellikle memnuniyetle karşılanır.
+Geliştirilebilecek bir çeviri mi gördünüz, yoksa diliniz mi eksik? [Issue](https://github.com/nomandhoni-cs/blink-eye/issues) veya pull request açın. Çeviri katkıları özellikle memnuniyetle karşılanır.
 
 ## 🛠️ Kaynaktan derleme
 

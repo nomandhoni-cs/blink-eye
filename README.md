@@ -54,7 +54,7 @@ Blink Eye is a minimalist eye care reminder app that reduces eye strain during l
 
 ## ✨ Why Blink Eye?
 
-Blink Eye is an open-source break reminder app for Windows, macOS, and Linux. It shows a full-screen reminder with a 20-second countdown on a schedule you choose, so your eyes get a real break instead of an ignored notification. It is built with Tauri, so it is lightweight enough to leave running all day.
+Blink Eye is an open-source break reminder app for Windows, macOS, and Linux. It shows a full-screen reminder with a 20-second countdown on a schedule you choose, so your eyes get a real break instead of an ignored notification. It is built with Tauri, so it is lightweight enough to leave running all day. It is made for developers, office workers, students, and anyone who spends long hours in front of a screen.
 
 - **🫁 Healthy breaks by default.** A full-screen break with a visible countdown lands on your schedule. Skip it with a double press of <kbd>Esc</kbd> when you are mid-task (disabled in **Strict Mode**), and lock your computer straight from the break screen.
 - **🎨 Breaks that fit your mood.** Pick a reminder theme, write your own reminder text, and add animated screen savers for longer pauses.
@@ -136,6 +136,12 @@ Blink Eye is a free, open-source eye care and break reminder app for Windows, ma
 </details>
 
 <details>
+<summary><b>Is Blink Eye a break reminder app or an eye care app?</b></summary>
+
+Both. Blink Eye is a break reminder app: it schedules full-screen breaks at an interval you choose, the way other work break reminders do. Its specialty within that genre is eye care, so every break follows the 20-20-20 rule and prompts you to blink and refocus. If you searched for a break reminder or an eye care reminder, it is the same app.
+</details>
+
+<details>
 <summary><b>Is Blink Eye free?</b></summary>
 
 Yes. Blink Eye is open source under GPLv3 with additional commercial restrictions, and the core break reminder features are free forever. An optional one-time Premium license unlocks extras such as the full theme collection, screen savers, screen-time tracking, workday setup, and multi-monitor backgrounds, and it supports the developer.
@@ -194,7 +200,7 @@ The app interface ships in 38 languages, including right-to-left scripts such as
 
 The app itself speaks 38 languages. Every translation keeps a small **glossary of technical terms** (app and platform names, `winget`, `AppImage`, `20-20-20 rule`, keyboard shortcuts, and similar) in its original form, so commands stay copy-pasteable and terms stay searchable. The shared glossary lives in [docs/readme/GLOSSARY.md](docs/readme/GLOSSARY.md).
 
-Found a translation that could be better, or missing your language? [Open an issue](https://github.com/nomandhoni-cs/blink-eye/issues) or a pull request — translation contributions are especially welcome.
+Found a translation that could be better, or missing your language? [Open an issue](https://github.com/nomandhoni-cs/blink-eye/issues) or a pull request. Translation contributions are especially welcome.
 
 ## 🛠️ Building from Source
 

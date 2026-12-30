@@ -54,7 +54,7 @@ Blink Eye es una app minimalista de cuidado ocular que reduce la fatiga digital 
 
 ## ✨ ¿Por qué Blink Eye?
 
-Blink Eye es una app de recordatorios de descanso de código abierto para Windows, macOS y Linux. Muestra a pantalla completa, según el programador que tú elijas, un descanso con cuenta atrás de 20 segundos, de modo que tus ojos reciben un descanso de verdad en lugar de una notificación ignorada. Está construida con Tauri, así que es ligera y puede estar ejecutándose todo el día.
+Blink Eye es una app de recordatorios de descanso de código abierto para Windows, macOS y Linux. Muestra a pantalla completa, según el programador que tú elijas, un descanso con cuenta atrás de 20 segundos, de modo que tus ojos reciben un descanso de verdad en lugar de una notificación ignorada. Está construida con Tauri, así que es ligera y puede estar ejecutándose todo el día. Está pensada para desarrolladores, oficinistas, estudiantes y cualquier persona que pase muchas horas frente a una pantalla.
 
 - **🫁 Descansos saludables por defecto.** Un descanso a pantalla completa (full-screen break) con cuenta atrás visible llega según tu programación. ¿Estás en mitad de una tarea? Sáltalo con una doble pulsación de <kbd>Esc</kbd> (desactivado en el **Modo estricto**) y bloquea tu equipo directamente desde la pantalla de descanso.
 - **🎨 Descansos que encajan con tu estado de ánimo.** Elige un tema de descanso, escribe tu propio texto de recordatorio y añade salvapantallas animados para pausas más largas.
@@ -133,6 +133,12 @@ La **regla 20-20-20** es una pauta para reducir la fatiga ocular causada por mir
 <summary><b>¿Qué es Blink Eye?</b></summary>
 
 Blink Eye es una app gratuita y de código abierto de cuidado ocular y recordatorios de descanso para Windows, macOS y Linux. Muestra una cuenta atrás a pantalla completa en el intervalo que elijas (por defecto, la 20-20-20 rule), mide tu tiempo de pantalla y te recuerda mirar a lo lejos, parpadear y estirarte.
+</details>
+
+<details>
+<summary><b>¿Es Blink Eye una app de recordatorio de descansos o de cuidado ocular?</b></summary>
+
+Ambas cosas. Blink Eye es una app de recordatorio de descansos: programa descansos a pantalla completa en el intervalo que elijas, como hacen los demás recordatorios de pausas de trabajo. Su especialidad dentro de ese género es el cuidado ocular: cada descanso sigue la 20-20-20 rule y te invita a parpadear y mirar a lo lejos. Si buscabas un recordatorio de descansos o un recordatorio de cuidado ocular, es la misma app.
 </details>
 
 <details>

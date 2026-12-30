@@ -54,7 +54,7 @@ O Blink Eye é uma aplicação minimalista de cuidado ocular que reduz a fadiga 
 
 ## ✨ Porquê o Blink Eye?
 
-O Blink Eye é uma aplicação open source de lembretes de pausa para Windows, macOS e Linux. Mostra, segundo o agendamento que escolheres, uma pausa em ecrã inteiro (full-screen break) com contagem decrescente de 20 segundos, para que os teus olhos tenham uma pausa a sério em vez de uma notificação ignorada. É construída com Tauri, por isso é leve o suficiente para correr o dia inteiro.
+O Blink Eye é uma aplicação open source de lembretes de pausa para Windows, macOS e Linux. Mostra, segundo o agendamento que escolheres, uma pausa em ecrã inteiro (full-screen break) com contagem decrescente de 20 segundos, para que os teus olhos tenham uma pausa a sério em vez de uma notificação ignorada. É construída com Tauri, por isso é leve o suficiente para correr o dia inteiro. É feita para developers, trabalhadores de escritório, estudantes e qualquer pessoa que passa muitas horas em frente ao ecrã.
 
 - **🫁 Pausas saudáveis por predefinição.** Uma pausa em ecrã inteiro com contagem visível chega conforme o teu agendamento. Estás no meio de uma tarefa? Salta-a com um duplo toque em <kbd>Esc</kbd> (desativado no **Modo estrito**) e bloqueia o computador diretamente a partir do ecrã de pausa.
 - **🎨 Pausas ao teu humor.** Escolhe um tema de pausa, escreve o teu próprio texto de lembrete e acrescenta protectores de ecrã animados para pausas mais longas.
@@ -136,6 +136,12 @@ O Blink Eye é uma aplicação gratuita e open source de cuidado ocular e lembre
 </details>
 
 <details>
+<summary><b>O Blink Eye é uma app de lembrete de pausas ou de cuidado ocular?</b></summary>
+
+Ambas. O Blink Eye é uma app de lembrete de pausas: agenda pausas em ecrã inteiro no intervalo que escolheres, como fazem os outros lembretes de pausas de trabalho. A sua especialidade dentro desse género é o cuidado ocular: cada pausa segue a 20-20-20 rule e lembra-te de pestanejar e olhar para longe. Se procuravas um lembrete de pausas ou um lembrete de cuidado ocular, é a mesma app.
+</details>
+
+<details>
 <summary><b>O Blink Eye é gratuito?</b></summary>
 
 Sim. O Blink Eye é open source sob GPLv3 com restrições comerciais adicionais, e as funções essenciais de lembrete de pausa são gratuitas para sempre. Uma licença Premium opcional de pagamento único desbloqueia extras como a coleção completa de temas, protectores de ecrã, estatísticas de tempo de uso, o Dia de trabalho e fundos multimonitor, e apoia o developer.
@@ -194,7 +200,7 @@ A interface da app está disponível em 38 idiomas, incluindo escritas da direit
 
 A própria app fala 38 idiomas. Cada tradução mantém um pequeno **glossário de termos técnicos** (nomes da app e das plataformas, `winget`, `AppImage`, `20-20-20 rule`, atalhos de teclado e semelhantes) na sua forma original, para que os comandos continuem copiáveis e os termos pesquisáveis. O glossário comum está em [docs/readme/GLOSSARY.md](GLOSSARY.md).
 
-Vês uma tradução a melhorar ou falta o teu idioma? [Abre um issue](https://github.com/nomandhoni-cs/blink-eye/issues) ou um pull request — contribuições de tradução são especialmente bem-vindas.
+Vês uma tradução a melhorar ou falta o teu idioma? [Abre um issue](https://github.com/nomandhoni-cs/blink-eye/issues) ou um pull request. Contribuições de tradução são especialmente bem-vindas.
 
 ## 🛠️ Compilar a partir do código-fonte
 

@@ -54,7 +54,7 @@ Blink Eye adalah aplikasi perawatan mata yang minimalis untuk mengurangi kelelah
 
 ## ✨ Mengapa Blink Eye?
 
-Blink Eye adalah aplikasi pengingat jeda sumber terbuka untuk Windows, macOS, dan Linux. Sesuai jadwal yang Anda atur, ia menampilkan jeda layar penuh (full-screen break) dengan hitung mundur 20 detik, sehingga mata Anda mendapatkan jeda sungguhan alih-alih sebuah notifikasi yang diabaikan. Dibangun dengan Tauri, aplikasinya cukup ringan untuk berjalan sepanjang hari.
+Blink Eye adalah aplikasi pengingat jeda sumber terbuka untuk Windows, macOS, dan Linux. Sesuai jadwal yang Anda atur, ia menampilkan jeda layar penuh (full-screen break) dengan hitung mundur 20 detik, sehingga mata Anda mendapatkan jeda sungguhan alih-alih sebuah notifikasi yang diabaikan. Dibangun dengan Tauri, aplikasinya cukup ringan untuk berjalan sepanjang hari. Aplikasi ini dibuat untuk pengembang, pekerja kantor, mahasiswa, dan siapa pun yang menghabiskan banyak waktu di depan layar.
 
 - **🫁 Jeda sehat sejak bawaan.** Jeda layar penuh dengan hitung mundur yang terlihat datang sesuai jadwal Anda. Sedang di tengah tugas? Lewati dengan menekan <kbd>Esc</kbd> dua kali (nonaktif dalam **Mode ketat**) dan kunci komputer langsung dari layar jeda.
 - **🎨 Jeda yang cocok dengan suasana hatimu.** Pilih tema pengingat, tulis teks pengingat sendiri, dan tambahkan screen saver animasi untuk jeda yang lebih lama.
@@ -136,6 +136,12 @@ Blink Eye adalah aplikasi perawatan mata dan pengingat jeda yang gratis dan sumb
 </details>
 
 <details>
+<summary><b>Apakah Blink Eye aplikasi pengingat jeda atau aplikasi perawatan mata?</b></summary>
+
+Keduanya. Blink Eye adalah aplikasi pengingat jeda: ia menjadwalkan jeda layar penuh sesuai interval yang Anda pilih, seperti pengingat jeda kerja pada umumnya. Kekhasannya dalam genre ini adalah perawatan mata, sehingga setiap jeda mengikuti aturan 20-20-20 dan mengingatkan Anda untuk berkedip dan memusatkan kembali pandangan. Baik Anda mencari pengingat jeda maupun pengingat perawatan mata, aplikasinya sama.
+</details>
+
+<details>
 <summary><b>Apakah Blink Eye gratis?</b></summary>
 
 Ya. Blink Eye sumber terbuka di bawah GPLv3 dengan pembatasan komersial tambahan, dan fitur inti pengingat jeda gratis selamanya. Lisensi Premium opsional sekali bayi membuka ekstra seperti koleksi tema lengkap, screen saver, statistik waktu pakai, penyiapan hari kerja, dan latar belakang multi-monitor, sekaligus mendukung pengembang.
@@ -194,7 +200,7 @@ Antarmuka aplikasi tersedia dalam 38 bahasa, termasuk tulisan dari kanan ke kiri
 
 Aplikasinya sendiri berbicara 38 bahasa. Setiap terjemahan mempertahankan **glosarium kecil** istilah teknis (nama aplikasi dan platform, `winget`, `AppImage`, `20-20-20 rule`, pintasan papan ketik dan sejenisnya) dalam bentuk aslinya, agar perintah tetap dapat disalin dan istilah tetap dapat dicari. Glosarium bersama ada di [docs/readme/GLOSSARY.md](GLOSSARY.md).
 
-Menemukan terjemahan yang bisa diperbaiki atau bahasamu belum ada? [Buka issue](https://github.com/nomandhoni-cs/blink-eye/issues) atau pull request — kontribusi terjemahan sangat kami hargai.
+Menemukan terjemahan yang bisa diperbaiki atau bahasamu belum ada? [Buka issue](https://github.com/nomandhoni-cs/blink-eye/issues) atau pull request. Kontribusi terjemahan sangat kami hargai.
 
 ## 🛠️ Membangun dari kode sumber
 

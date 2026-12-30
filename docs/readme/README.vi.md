@@ -54,7 +54,7 @@ Blink Eye là ứng dụng chăm sóc mắt tối giản giúp giảm mỏi mắ
 
 ## ✨ Tại sao chọn Blink Eye?
 
-Blink Eye là ứng dụng nhắc nghỉ ngơi mã nguồn mở cho Windows, macOS và Linux. Theo lịch bạn đã chọn, nó hiển thị giờ nghỉ toàn màn hình (full-screen break) với bộ đếm ngược 20 giây, để đôi mắt bạn có được quãng nghỉ thật thay vì một thông báo bị bỏ qua. Ứng dụng được xây bằng Tauri nên đủ nhẹ để chạy cả ngày.
+Blink Eye là ứng dụng nhắc nghỉ ngơi mã nguồn mở cho Windows, macOS và Linux. Theo lịch bạn đã chọn, nó hiển thị giờ nghỉ toàn màn hình (full-screen break) với bộ đếm ngược 20 giây, để đôi mắt bạn có được quãng nghỉ thật thay vì một thông báo bị bỏ qua. Ứng dụng được xây bằng Tauri nên đủ nhẹ để chạy cả ngày. Ứng dụng dành cho nhà phát triển, nhân viên văn phòng, sinh viên và bất kỳ ai dành nhiều giờ trước màn hình.
 
 - **🫁 Giờ nghỉ lành mạnh ngay mặc định.** Giờ nghỉ toàn màn hình với bộ đếm hiển thị rõ đến đúng theo lịch của bạn. Đang giữa một việc? Nhấn <kbd>Esc</kbd> hai lần để bỏ qua (tắt trong **Chế độ nghiêm ngặt**) và khóa máy tính ngay từ màn hình nghỉ.
 - **🎨 Giờ nghỉ hợp tâm trạng.** Chọn chủ đề nhắc nhở, tự viết nội dung nhắc nhở và thêm trình bảo vệ màn hình động cho những quãng nghỉ dài hơn.
@@ -136,6 +136,12 @@ Blink Eye là ứng dụng chăm sóc mắt và nhắc nghỉ ngơi miễn phí,
 </details>
 
 <details>
+<summary><b>Blink Eye là ứng dụng nhắc nghỉ ngơi hay ứng dụng chăm sóc mắt?</b></summary>
+
+Cả hai. Blink Eye là ứng dụng nhắc nghỉ ngơi: nó lên lịch giờ nghỉ toàn màn hình theo khoảng thời gian bạn chọn, giống các công cụ nhắc nghỉ khi làm việc khác. Chuyên môn của nó trong thể loại này là chăm sóc mắt, nên mỗi giờ nghỉ đều theo quy tắc 20-20-20 và nhắc bạn chớp mắt, lấy lại tiêu điểm. Dù bạn tìm ứng dụng nhắc nghỉ ngơi hay ứng dụng chăm sóc mắt, kết quả vẫn là cùng một ứng dụng.
+</details>
+
+<details>
 <summary><b>Blink Eye có miễn phí không?</b></summary>
 
 Có. Blink Eye là mã nguồn mở theo GPLv3 với thêm các hạn chế thương mại, và các tính năng nhắc nghỉ cốt lõi miễn phí vĩnh viễn. Giấy phép Premium tùy chọn trả một lần mở khóa các phần phụ như bộ sưu tập chủ đề đầy đủ, trình bảo vệ màn hình, thống kê thời gian dùng, thiết lập ngày làm việc và hình nền đa màn hình, đồng thời hỗ trợ nhà phát triển.
@@ -194,7 +200,7 @@ Giao diện ứng dụng có 38 ngôn ngữ, gồm cả chữ viết từ phải
 
 Ứng dụng tự nó nói 38 ngôn ngữ. Mỗi bản dịch giữ một **bảng thuật ngữ** nhỏ về các từ kỹ thuật (tên ứng dụng và nền tảng, `winget`, `AppImage`, `20-20-20 rule`, phím tắt và tương tự) ở dạng gốc, để lệnh vẫn chép được và thuật ngữ vẫn tra được. Bảng thuật ngữ chung nằm tại [docs/readme/GLOSSARY.md](GLOSSARY.md).
 
-Thấy bản dịch cần cải thiện hay thiếu ngôn ngữ của bạn? Hãy [mở issue](https://github.com/nomandhoni-cs/blink-eye/issues) hoặc pull request — đóng góp dịch thuật đặc biệt được hoan nghênh.
+Thấy bản dịch cần cải thiện hay thiếu ngôn ngữ của bạn? Hãy [mở issue](https://github.com/nomandhoni-cs/blink-eye/issues) hoặc pull request. Đóng góp dịch thuật đặc biệt được hoan nghênh.
 
 ## 🛠️ Biên dịch từ mã nguồn
 
