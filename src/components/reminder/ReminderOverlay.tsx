@@ -1,4 +1,4 @@
-import React, { lazy, useCallback, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getCurrentWebviewWindow, WebviewWindow } from "@tauri-apps/api/webviewWindow";
 import toast, { Toaster } from "react-hot-toast";
@@ -761,13 +761,18 @@ const ReminderOverlay: React.FC<{ isPremium: boolean }> = ({ isPremium }) => {
         )}
       </div>
 
-      {/* To-dos are free for everyone, including the break overlay. */}
+      {/* To-dos are free for everyone, including the break overlay. The local
+          Suspense boundary keeps the lazy chunk from hiding the whole overlay
+          while it loads (its suspension would otherwise bubble up to the
+          DeferredReminderOverlay boundary). */}
       {!isLoading && (
-        <TodayTodoTasks
-          className={
-            timerStyle === "dial" ? "bottom-[8vmin] right-[8vmin]" : undefined
-          }
-        />
+        <Suspense fallback={null}>
+          <TodayTodoTasks
+            className={
+              timerStyle === "dial" ? "bottom-[8vmin] right-[8vmin]" : undefined
+            }
+          />
+        </Suspense>
       )}
       <Toaster />
     </div>
