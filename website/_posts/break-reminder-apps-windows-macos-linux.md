@@ -51,7 +51,7 @@ Platform availability in this table follows the projects' own download or featur
 
 ## What a break reminder can and cannot do
 
-A timer can bring a break to your attention. It cannot make you take one, correct your desk setup, diagnose an eye problem, or guarantee that symptoms will go away. Think of it as a habit aid, not a treatment.
+A timer can bring a break to your attention. It cannot make you take one, correct your desk setup, diagnose an eye problem, or guarantee that symptoms will go away. It is a habit aid, not a treatment.
 
 The American Academy of Ophthalmology recommends taking regular screen breaks and describes the 20-20-20 rule: every 20 minutes, look at something at least 20 feet away for at least 20 seconds. It also recommends keeping the screen around arm's length away and positioning it so you look slightly downward. The Academy notes that many screen-related eye symptoms are temporary, and advises contacting an ophthalmologist if they continue. [AAO computer-use guidance](https://www.aao.org/eye-health/tips-prevention/computer-usage) and its [computer glasses guide](https://www.aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it) cover these tips.
 
@@ -99,7 +99,7 @@ Time Out is a macOS app with configurable micro and normal breaks. Its current p
 
 ### If you use Windows
 
-Start by deciding whether you want a gentle reminder or a more visible break screen. Blink Eye and Stretchly both work across desktop platforms, so they are convenient if you may switch computers later. Workrave is another Windows option if you want exercise prompts and separate micro-pause, rest-break, and daily-limit controls. Try one app at a time so two timers do not compete for your attention.
+Start by deciding whether you want a quiet reminder or a more visible break screen. Blink Eye and Stretchly both work across desktop platforms, so they are convenient if you may switch computers later. Workrave is another Windows option if you want exercise prompts and separate micro-pause, rest-break, and daily-limit controls. Try one app at a time so two timers do not compete for your attention.
 
 ### If you use macOS
 

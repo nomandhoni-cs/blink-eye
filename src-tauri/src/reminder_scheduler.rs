@@ -621,7 +621,7 @@ fn close_before_alert(app_handle: &AppHandle) {
 ///
 /// Monitor geometry is in physical pixels; window position expects logical
 /// points, so values are divided by the scale factor. The window is
-/// transparent so only the rounded pill card from `alert.html` is visible.
+/// transparent so only the rounded pill card from `html/alert.html` is visible.
 fn spawn_before_alert(app_handle: &AppHandle) {
     close_before_alert(app_handle);
 
@@ -643,7 +643,7 @@ fn spawn_before_alert(app_handle: &AppHandle) {
     let result = WebviewWindowBuilder::new(
         app_handle,
         "before_alert",
-        WebviewUrl::App("alert.html".into()),
+        WebviewUrl::App("html/alert.html".into()),
     )
     .title("Break soon - Blink Eye")
     .inner_size(320.0, 80.0)
@@ -823,7 +823,7 @@ fn reminder_url(
         .iter()
         .find(|(k, _)| *k == style)
         .map(|(_, v)| *v)
-        .unwrap_or("reminder-default.html");
+        .unwrap_or("html/reminder-default.html");
 
     let json = serde_json::to_string(config).map_err(|error| error.to_string())?;
     let config_param = url_encode(&json);
@@ -840,33 +840,33 @@ fn reminder_url(
 /// Mapping of background style key → Vite entry filename. Must mirror
 /// `ENTRY_NAME` in `src/backgrounds/registry.ts`.
 const BACKGROUND_STYLE_TO_ENTRY: &[(&str, &str)] = &[
-    ("default", "reminder-default.html"),
-    ("aurora", "reminder-aurora.html"),
-    ("freesprit", "reminder-freesprit.html"),
-    ("beamoflife", "reminder-beamoflife.html"),
-    ("particleBackground", "reminder-particles.html"),
-    ("starryBackground", "reminder-starry.html"),
-    ("shootingmeteor", "reminder-meteor.html"),
-    ("plainGradientAnimation", "reminder-gradient.html"),
-    ("canvasShapes", "reminder-canvas.html"),
-    ("iridescence", "reminder-iridescence.html"),
-    ("balatro", "reminder-balatro.html"),
-    ("acidSquares", "reminder-acidsquares.html"),
-    ("antigravity", "reminder-antigravity.html"),
-    ("ballpit", "reminder-ballpit.html"),
-    ("crtWarp", "reminder-crtwarp.html"),
-    ("darkVeil", "reminder-darkveil.html"),
-    ("dither", "reminder-dither.html"),
-    ("dotGrid", "reminder-dotgrid.html"),
-    ("faultyTerminal", "reminder-faultyterminal.html"),
-    ("ferrofluid", "reminder-ferrofluid.html"),
-    ("floatingLines", "reminder-floatinglines.html"),
-    ("galaxy", "reminder-galaxy.html"),
-    ("lineWaves", "reminder-linewaves.html"),
-    ("heatwave", "reminder-heatwave.html"),
-    ("lineSpiral", "reminder-linespiral.html"),
-    ("silk", "reminder-silk.html"),
-    ("cosmicSingularity", "reminder-cosmicsingularity.html"),
+    ("default", "html/reminder-default.html"),
+    ("aurora", "html/reminder-aurora.html"),
+    ("freesprit", "html/reminder-freesprit.html"),
+    ("beamoflife", "html/reminder-beamoflife.html"),
+    ("particleBackground", "html/reminder-particles.html"),
+    ("starryBackground", "html/reminder-starry.html"),
+    ("shootingmeteor", "html/reminder-meteor.html"),
+    ("plainGradientAnimation", "html/reminder-gradient.html"),
+    ("canvasShapes", "html/reminder-canvas.html"),
+    ("iridescence", "html/reminder-iridescence.html"),
+    ("balatro", "html/reminder-balatro.html"),
+    ("acidSquares", "html/reminder-acidsquares.html"),
+    ("antigravity", "html/reminder-antigravity.html"),
+    ("ballpit", "html/reminder-ballpit.html"),
+    ("crtWarp", "html/reminder-crtwarp.html"),
+    ("darkVeil", "html/reminder-darkveil.html"),
+    ("dither", "html/reminder-dither.html"),
+    ("dotGrid", "html/reminder-dotgrid.html"),
+    ("faultyTerminal", "html/reminder-faultyterminal.html"),
+    ("ferrofluid", "html/reminder-ferrofluid.html"),
+    ("floatingLines", "html/reminder-floatinglines.html"),
+    ("galaxy", "html/reminder-galaxy.html"),
+    ("lineWaves", "html/reminder-linewaves.html"),
+    ("heatwave", "html/reminder-heatwave.html"),
+    ("lineSpiral", "html/reminder-linespiral.html"),
+    ("silk", "html/reminder-silk.html"),
+    ("cosmicSingularity", "html/reminder-cosmicsingularity.html"),
 ];
 
 /// Creates the `config` table in `appconfig.db` and inserts default values if missing.

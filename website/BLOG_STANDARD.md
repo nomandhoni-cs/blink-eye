@@ -96,7 +96,7 @@ focused question. Never pad to hit a number.
 
 Write like a person explaining something to a colleague.
 
-- **No em dashes or en dashes.** Use a comma, a colon, a full stop or brackets.
+- **No em dashes or en dashes.** Use a comma, a colon, a period or brackets.
   This is a hard rule.
 - **US spelling:** license, behavior, color, organize, center.
 - **Plain words.** Say "use" instead of "utilize", "help" instead of "facilitate".

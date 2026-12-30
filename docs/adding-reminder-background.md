@@ -2,7 +2,7 @@
 
 Each break background is its own **Vite entry** (separate HTML + TSX bundle). That keeps the break window small and lets the animation paint immediately before the overlay loads.
 
-This guide walks through adding a new style end to end. Example style key: `sunset` → files `reminder-sunset.html` / `src/reminder-sunset.tsx`.
+This guide walks through adding a new style end to end. Example style key: `sunset` → files `html/reminder-sunset.html` / `src/reminder-sunset.tsx`.
 
 ---
 
@@ -15,8 +15,8 @@ Saved to appconfig.db → reminderBackgroundStyle
         ↓
 Rust scheduler (reminder_scheduler.rs) reads style on break
         ↓
-Opens reminder-sunset.html?config={...}  (primary)
-     or reminder-sunset.html?minimal=true&config={...}  (secondary monitors)
+Opens html/reminder-sunset.html?config={...}  (primary)
+          or html/reminder-sunset.html?minimal=true&config={...}  (secondary monitors)
         ↓
 Background paints first → DeferredReminderOverlay loads later (primary only)
 ```
@@ -47,7 +47,7 @@ animated scene on every break":
 | # | File / location | Required |
 |---|-----------------|----------|
 | 1 | `src/components/backgrounds/YourBackground.tsx` | Yes |
-| 2 | `reminder-{slug}.html` (repo root) | Yes |
+| 2 | `html/reminder-{slug}.html` (`html/` directory) | Yes |
 | 3 | `src/reminder-{slug}.tsx` | Yes |
 | 4 | `src/backgrounds/registry.ts` | Yes |
 | 5 | `vite.config.ts` → `build.rollupOptions.input` | Yes |
@@ -94,7 +94,7 @@ Copy an existing background (e.g. `Aurora.tsx`, `DefaultBackground.tsx`) as a st
 
 ## Step 2 — HTML entry (repo root)
 
-Duplicate `reminder-aurora.html` → `reminder-sunset.html`:
+Duplicate `html/reminder-aurora.html` → `html/reminder-sunset.html`:
 
 ```html
 <!doctype html>
@@ -169,7 +169,7 @@ export type BackgroundStyle =
 
 export const BACKGROUND_REGISTRY: BackgroundEntry[] = [
   // ...existing
-  { style: "sunset", entry: "reminder-sunset.html", label: "Sunset" },
+  { style: "sunset", entry: "html/reminder-sunset.html", label: "Sunset" },
 ];
 ```
 
@@ -182,7 +182,7 @@ export const BACKGROUND_REGISTRY: BackgroundEntry[] = [
 Edit `vite.config.ts` → `build.rollupOptions.input`:
 
 ```ts
-"reminder-sunset": "reminder-sunset.html",
+"reminder-sunset": "html/reminder-sunset.html",
 ```
 
 Without this, production builds will not include the new HTML bundle.
@@ -198,11 +198,11 @@ Add a row **with the same style key and HTML filename** as `registry.ts`:
 ```rust
 const BACKGROUND_STYLE_TO_ENTRY: &[(&str, &str)] = &[
     // ...existing
-    ("sunset", "reminder-sunset.html"),
+    ("sunset", "html/reminder-sunset.html"),
 ];
 ```
 
-Rust uses this when spawning break windows. If the key is missing, it falls back to `reminder-default.html`.
+Rust uses this when spawning break windows. If the key is missing, it falls back to `html/reminder-default.html`.
 
 No new Tauri command is required. The scheduler already reads `reminderBackgroundStyle` from `appconfig.db`.
 
@@ -263,7 +263,7 @@ For new work, prefer **Reminder Settings → Preview break** or selecting a them
 | Item | Convention | Example |
 |------|------------|---------|
 | Style key (DB) | camelCase, stable forever | `particleBackground`, `sunset` |
-| HTML file | `reminder-{short-slug}.html` | `reminder-sunset.html` |
+| HTML file | `html/reminder-{short-slug}.html` | `html/reminder-sunset.html` |
 | TSX entry | `src/reminder-{short-slug}.tsx` | `src/reminder-sunset.tsx` |
 | Vite input key | same as slug | `"reminder-sunset"` |
 
@@ -277,7 +277,7 @@ Once users save a style key to the database, **do not rename it** without a migr
 2. **Reminder Themes:** new card appears; select and save (premium).
 3. **Preview:** open preview from Reminder Themes or Reminder Settings — background loads instantly, overlay appears shortly after.
 4. **Real break:** wait for scheduler or call `show_reminder_now` from debug — correct background on primary; secondary monitors show background only (`minimal=true`).
-5. **Production build:** `bun run tauri build` — confirm `reminder-sunset.html` is in the dist output.
+5. **Production build:** `bun run tauri build` — confirm `html/reminder-sunset.html` is in the dist output.
 
 ---
 

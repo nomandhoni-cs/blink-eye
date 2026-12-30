@@ -6,7 +6,7 @@
  * background = append a row here + drop one HTML/TSX file pair + register
  * the entry in vite.config.ts.
  *
- * Format: `"aurora" -> "reminder-aurora.html"`. The Vite input must match
+ * Format: `"aurora" -> "html/reminder-aurora.html"`. The Vite input must match
  * the `entry_name` field in vite.config.ts.
  */
 
@@ -50,36 +50,36 @@ export interface BackgroundEntry {
 }
 
 export const BACKGROUND_REGISTRY: BackgroundEntry[] = [
-  { style: "default",               entry: "reminder-default.html",             label: "Default" },
-  { style: "aurora",                entry: "reminder-aurora.html",              label: "Aurora" },
-  { style: "freesprit",             entry: "reminder-freesprit.html",           label: "Free Spirit" },
-  { style: "beamoflife",            entry: "reminder-beamoflife.html",          label: "Beam of Life" },
-  { style: "particleBackground",    entry: "reminder-particles.html",           label: "Particle Wave" },
-  { style: "starryBackground",      entry: "reminder-starry.html",              label: "Starry Background" },
-  { style: "shootingmeteor",        entry: "reminder-meteor.html",              label: "Shooting Meteor" },
-  { style: "plainGradientAnimation", entry: "reminder-gradient.html",          label: "Gradient Animation" },
-  { style: "canvasShapes",          entry: "reminder-canvas.html",              label: "Bouncy Balls" },
-  { style: "iridescence",            entry: "reminder-iridescence.html",         label: "Iridescence" },
-  { style: "balatro",                entry: "reminder-balatro.html",             label: "Balatro" },
-  { style: "acidSquares",            entry: "reminder-acidsquares.html",         label: "Acid Squares" },
-  { style: "antigravity",             entry: "reminder-antigravity.html",         label: "Antigravity" },
-  { style: "ballpit",                 entry: "reminder-ballpit.html",             label: "Ballpit" },
-  { style: "crtWarp",                 entry: "reminder-crtwarp.html",             label: "CRT Warp" },
-  { style: "darkVeil",                entry: "reminder-darkveil.html",            label: "Dark Veil" },
-  { style: "dither",                  entry: "reminder-dither.html",              label: "Dither" },
-  { style: "dotGrid",                 entry: "reminder-dotgrid.html",             label: "Dot Grid" },
-  { style: "faultyTerminal",          entry: "reminder-faultyterminal.html",      label: "Faulty Terminal" },
-  { style: "ferrofluid",              entry: "reminder-ferrofluid.html",          label: "Ferrofluid" },
-  { style: "floatingLines",           entry: "reminder-floatinglines.html",       label: "Floating Lines" },
-  { style: "galaxy",                  entry: "reminder-galaxy.html",              label: "Galaxy" },
-  { style: "lineWaves",               entry: "reminder-linewaves.html",           label: "Line Waves" },
-  { style: "heatwave",                entry: "reminder-heatwave.html",            label: "Heatwave" },
-  { style: "lineSpiral",              entry: "reminder-linespiral.html",          label: "Line Spiral" },
-  { style: "silk",                    entry: "reminder-silk.html",                label: "Silk" },
-  { style: "cosmicSingularity",       entry: "reminder-cosmicsingularity.html",   label: "Cosmic Singularity" },
+  { style: "default",               entry: "html/reminder-default.html",             label: "Default" },
+  { style: "aurora",                entry: "html/reminder-aurora.html",              label: "Aurora" },
+  { style: "freesprit",             entry: "html/reminder-freesprit.html",           label: "Free Spirit" },
+  { style: "beamoflife",            entry: "html/reminder-beamoflife.html",          label: "Beam of Life" },
+  { style: "particleBackground",    entry: "html/reminder-particles.html",           label: "Particle Wave" },
+  { style: "starryBackground",      entry: "html/reminder-starry.html",              label: "Starry Background" },
+  { style: "shootingmeteor",        entry: "html/reminder-meteor.html",              label: "Shooting Meteor" },
+  { style: "plainGradientAnimation", entry: "html/reminder-gradient.html",          label: "Gradient Animation" },
+  { style: "canvasShapes",          entry: "html/reminder-canvas.html",              label: "Bouncy Balls" },
+  { style: "iridescence",            entry: "html/reminder-iridescence.html",         label: "Iridescence" },
+  { style: "balatro",                entry: "html/reminder-balatro.html",             label: "Balatro" },
+  { style: "acidSquares",            entry: "html/reminder-acidsquares.html",         label: "Acid Squares" },
+  { style: "antigravity",             entry: "html/reminder-antigravity.html",         label: "Antigravity" },
+  { style: "ballpit",                 entry: "html/reminder-ballpit.html",             label: "Ballpit" },
+  { style: "crtWarp",                 entry: "html/reminder-crtwarp.html",             label: "CRT Warp" },
+  { style: "darkVeil",                entry: "html/reminder-darkveil.html",            label: "Dark Veil" },
+  { style: "dither",                  entry: "html/reminder-dither.html",              label: "Dither" },
+  { style: "dotGrid",                 entry: "html/reminder-dotgrid.html",             label: "Dot Grid" },
+  { style: "faultyTerminal",          entry: "html/reminder-faultyterminal.html",      label: "Faulty Terminal" },
+  { style: "ferrofluid",              entry: "html/reminder-ferrofluid.html",          label: "Ferrofluid" },
+  { style: "floatingLines",           entry: "html/reminder-floatinglines.html",       label: "Floating Lines" },
+  { style: "galaxy",                  entry: "html/reminder-galaxy.html",              label: "Galaxy" },
+  { style: "lineWaves",               entry: "html/reminder-linewaves.html",           label: "Line Waves" },
+  { style: "heatwave",                entry: "html/reminder-heatwave.html",            label: "Heatwave" },
+  { style: "lineSpiral",              entry: "html/reminder-linespiral.html",          label: "Line Spiral" },
+  { style: "silk",                    entry: "html/reminder-silk.html",                label: "Silk" },
+  { style: "cosmicSingularity",       entry: "html/reminder-cosmicsingularity.html",   label: "Cosmic Singularity" },
 ];
 
-export const DEFAULT_BACKGROUND_ENTRY = "reminder-default.html";
+export const DEFAULT_BACKGROUND_ENTRY = "html/reminder-default.html";
 
 /**
  * Style key meaning "pick a random animated scene for every break".

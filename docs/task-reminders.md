@@ -62,7 +62,7 @@ each day, but never a slot machine, unlimited interruptions, or a reward loop.
 
 ## 4. Popup and animation
 
-The existing pre-break alert (`alert.html` → `src/alert.tsx`) is a **320×80
+The existing pre-break alert (`html/alert.html` → `src/alert.tsx` is a **320×80
 transparent window at the top center of the primary monitor**: dark 70% pill,
 thin white border, "All set!" text for ~2.5s, then a 13-second `00:NN`
 countdown and a close button. The new task popup reuses that placement and
