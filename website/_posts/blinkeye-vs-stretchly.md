@@ -44,7 +44,7 @@ faq:
 
 # Blink Eye vs Stretchly: Which Break Reminder Fits Your Workday
 
-Short answer: both apps remind you to look away from the screen, and both are small desktop tools you can leave running all day. The difference is what happens around the reminder. Blink Eye treats the break as part of a wider routine: it records how long you actually used the computer, runs a Pomodoro timer, keeps a task list, stays quiet outside your work hours, and takes over the screen with a visible countdown, in one of 22 break scenes if you license it. Stretchly keeps the reminder simple, free and open source, with break ideas and strict mode.
+The short version: both apps remind you to look away from the screen, and both are small desktop tools you can leave running all day. The difference is what happens around the reminder. Blink Eye treats the break as part of a wider routine: it records how long you actually used the computer, runs a Pomodoro timer, keeps a task list, stays quiet outside your work hours, and takes over the screen with a visible countdown, in one of 22 break scenes if you license it. Stretchly keeps the reminder simple, free and open source, with break ideas and strict mode.
 
 If you want proof of your habits and a single place for breaks, focus and tasks, Blink Eye is the better fit. If you want a free timer that asks almost nothing of you, Stretchly is enough, and this comparison will say so plainly.
 

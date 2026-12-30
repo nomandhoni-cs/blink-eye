@@ -96,7 +96,7 @@ focused question. Never pad to hit a number.
 
 Write like a person explaining something to a colleague.
 
-- **No em dashes or en dashes.** Use a comma, a colon, a full stop or brackets.
+- **No em dashes or en dashes.** Use a comma, a colon, a period or brackets.
   This is a hard rule.
 - **US spelling:** license, behavior, color, organize, center.
 - **Plain words.** Say "use" instead of "utilize", "help" instead of "facilitate".
@@ -110,10 +110,10 @@ Write like a person explaining something to a colleague.
 
 Banned phrasing (these read as generated text):
 
-> in today's fast-paced world, delve, dive into, seamless, seamlessly, leverage,
-> robust, elevate, unlock the power, game changer, landscape, realm, tapestry,
-> testament to, it is not just X, it is Y, furthermore, moreover, that said as a
-> filler, "in conclusion" as a section.
+> in today's fast-paced world, delve, dive into, seamless, seamlessly, leverage, <!-- slop-ok -->
+> robust, elevate, unlock the power, game changer, landscape, realm, tapestry, <!-- slop-ok -->
+> testament to, it is not just X, it is Y, furthermore, moreover, that said as a <!-- slop-ok -->
+> filler, "in conclusion" as a section. <!-- slop-ok -->
 
 Also avoid: three item lists everywhere, every paragraph the same length, and
 rhetorical questions stacked one after another.

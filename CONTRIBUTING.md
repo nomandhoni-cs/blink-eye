@@ -14,7 +14,7 @@ If you would like to contribute to Blink Eye, please follow these steps:
 
 ### Thank You!
 
-Thank you for your interest in contributing to Blink Eye! Your contributions help make Blink Eye a more effective and efficient tool for promoting eye health.
+Thanks for contributing to Blink Eye! Every contribution helps make Blink Eye a more effective tool for promoting eye health.
 
 # Contribution Guide
 
@@ -115,7 +115,7 @@ Contributions for improving the dashboard, enhancing customizability, and adding
 
 <!-- ## How to Use
 
-Here's how to get started with Blink Eye:
+To get started with Blink Eye:
 
 1. **Clone the repository**:
     ```bash
@@ -135,7 +135,7 @@ Here's how to get started with Blink Eye:
     ```
     This will create an executable file for Blink Eye.
 
-Feel free to reach out if you have any questions or need further assistance!
+If you have questions, open an issue on GitHub.
 
 ## Contributing with Translation 
 ### Adding or Improving Translations

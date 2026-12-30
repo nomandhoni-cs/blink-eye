@@ -15,6 +15,10 @@ for each translated README (the equivalent cliche vocabulary per language).
 Usage:
     python3 scripts/slop-check.py            # scan, print hits, exit 1 on hits
     python3 scripts/slop-check.py --quiet    # only summary counts
+
+Lines carrying an inline `<!-- slop-ok -->` marker are skipped: use it where a
+flagged phrase is quoted on purpose (for example the blog style guide's banned
+phrasing list).
 """
 
 from __future__ import annotations
@@ -27,13 +31,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES = ROOT / "scripts" / "slop-rules"
 
-# Files written for the README localization project (docs authored in this repo).
-SCAN_FILES = [
-    "README.md",
-    *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "docs" / "readme").glob("README.*.md")),
-    "docs/readme/GLOSSARY.md",
-    "docs/readme/img/README.md",
-]
+# Directories whose Markdown is not authored here (vendored upstream docs,
+# build output, tooling): their copy is out of scope for this audit.
+EXCLUDED_DIRS = {
+    ".git",
+    ".demo",
+    ".venv",
+    "coverage",
+    "dist",
+    "node_modules",
+    "target",
+    "src/components/backgrounds/react-bits",  # vendored react-bits docs
+}
 
 # Curated stock words for the translated READMEs (English rules only cover
 # English). Each entry is a cliche-marketing marker in that language; hits are
@@ -55,6 +64,22 @@ MULTILINGUAL_STOCK: dict[str, list[str]] = {
     "vi": ["liền mạch", "đột phá", "cách mạng hóa"],
     "zh": ["无缝", "赋能", "释放潜力", "革命性"],
 }
+
+
+def scan_files() -> list[str]:
+    """Every authored Markdown file in the repository."""
+    excluded = [tuple(d.split("/")) for d in EXCLUDED_DIRS]
+    found: list[str] = []
+    for path in sorted(ROOT.rglob("*.md")):
+        parts = path.relative_to(ROOT).parts
+        if any(
+            parts[i : i + len(segs)] == segs
+            for segs in excluded
+            for i in range(len(parts) - len(segs) + 1)
+        ):
+            continue
+        found.append(path.relative_to(ROOT).as_posix())
+    return found
 
 
 def template_to_regex(line: str) -> re.Pattern | None:
@@ -104,8 +129,9 @@ def main() -> int:
     args = parser.parse_args()
 
     rules = load_rules()
+    scan_files_list = scan_files()
     hits: list[tuple[str, int, str, str]] = []
-    for rel in SCAN_FILES:
+    for rel in scan_files_list:
         path = ROOT / rel
         if not path.exists():
             print(f"missing file: {rel}", file=sys.stderr)
@@ -119,6 +145,8 @@ def main() -> int:
             extra = MULTILINGUAL_STOCK.get(m.group(1), [])
         compiled_extra = [(w, re.compile(re.escape(w), re.IGNORECASE)) for w in extra]
         for lineno, line in enumerate(text.splitlines(), 1):
+            if "slop-ok" in line:
+                continue
             for label, rx in rules:
                 for match in rx.finditer(line):
                     hits.append((rel, lineno, match.group(0), label))
@@ -130,9 +158,9 @@ def main() -> int:
     for rel, _, _, _ in hits:
         by_file[rel] = by_file.get(rel, 0) + 1
     print(f"rules: {len(rules)} from Slop Sans + {sum(len(v) for v in MULTILINGUAL_STOCK.values())} stock words")
-    print(f"files scanned: {len(SCAN_FILES)}")
+    print(f"files scanned: {len(scan_files_list)}")
     print(f"hits: {len(hits)}")
-    for rel in SCAN_FILES:
+    for rel in scan_files_list:
         print(f"  {by_file.get(rel, 0):3}  {rel}")
     if hits and not args.quiet:
         print("\nhits:")

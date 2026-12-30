@@ -60,7 +60,7 @@ Any file added to `website/_posts/` must follow [`website/BLOG_STANDARD.md`](./w
 
 Non-negotiables, repeated here because they are easy to miss:
 
-- **No em dashes or en dashes** anywhere in an article. Use commas, colons or full stops.
+- **No em dashes or en dashes** anywhere in an article. Use commas, colons or periods.
 - **The FAQ goes in front matter**, never in the Markdown body. The post template renders it as a collapsible section and emits `FAQPage` structured data from the same entries.
 - **Do not write the same content twice** (FAQ, intro answer, title) across body and metadata.
 - **Do not claim a feature the app does not have**, and never describe a licence-only feature as free. Check `src/components/window/` and `website/components/pricing-section.tsx` first.
